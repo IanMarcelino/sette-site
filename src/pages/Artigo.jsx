@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Capa from '../components/entre-sets/Capa'
 import TextoArtigo from '../components/entre-sets/TextoArtigo'
-import { ancora, secoes } from '../components/entre-sets/indice'
+import Indice from '../components/entre-sets/Indice'
 import Grain from '../components/Grain'
 import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo, dataPorExtenso } from '../data/artigos'
 import { urlAgendarAula } from '../config/clube'
@@ -78,20 +78,7 @@ export default function Artigo({ slug, texto }) {
             o texto vem direto: são três ou quatro minutos. */}
         <div className="bg-cream px-6 sm:px-10 py-16 sm:py-24">
           <div className="max-w-2xl lg:max-w-6xl mx-auto lg:grid lg:grid-cols-12 lg:gap-16">
-            <aside aria-label="Neste artigo" className="hidden lg:block lg:col-span-4">
-              <ul className="sticky top-28 border-t border-sand-deep/60 text-sm font-light font-body">
-                {secoes(texto).map((s) => (
-                  <li key={s} className="border-b border-sand">
-                    <a
-                      href={`#${ancora(s)}`}
-                      className="block py-3 text-stone hover:text-terracotta transition-colors duration-300"
-                    >
-                      {s}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </aside>
+            <Indice texto={texto} />
             <div className="lg:col-span-8 max-w-2xl">
               <TextoArtigo>{texto}</TextoArtigo>
             </div>

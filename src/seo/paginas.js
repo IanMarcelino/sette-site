@@ -127,7 +127,7 @@ export const PAGINAS = [
     descricao:
       'A primeira aula, a primeira partida de padel, regras, pisos e tênis para crianças. Respostas diretas do Sette Racket Club, em Fortaleza.',
     prioridade: 0.7,
-    fonte: ['src/pages/EntreSets.jsx', 'src/data/artigos.js', 'src/data/respostas.js'],
+    fonte: ['src/pages/EntreSets.jsx', 'src/components/entre-sets', 'src/data/artigos.js', 'src/data/respostas.js'],
     tipo: 'CollectionPage',
   },
   ...paginasDosArtigos,

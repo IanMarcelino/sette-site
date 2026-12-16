@@ -22,6 +22,10 @@ const heroi = catalogar(
  * É render de arquitetura, não fotografia do clube construído, e por isso o
  * texto alternativo diz "projeto". A Home já abre com a área social e a vista
  * aérea; usar o lounge aqui evita repetir a mesma imagem em duas aberturas.
+ *
+ * **anoitecer** é o projeto da quadra de saibro com as luzes acesas, vazia. É a
+ * pausa que dá nome a Entre Sets: a quadra entre um jogo e o seguinte. Também é
+ * render, e o texto alternativo diz "projeto".
  */
 export const marca = {
   ...heroi('marca'),
@@ -35,4 +39,11 @@ export const lounge = {
   w: 2400,
   h: 1340,
   alt: 'Projeto do lounge do Sette: sofás baixos, mesa de mármore e as quadras vistas pelo fechamento de vidro',
+}
+
+export const anoitecer = {
+  ...heroi('anoitecer'),
+  w: 2400,
+  h: 1340,
+  alt: 'Projeto da quadra de saibro do Sette ao anoitecer, vazia, com a cobertura e as luzes acesas',
 }

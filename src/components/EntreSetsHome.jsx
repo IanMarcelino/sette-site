@@ -1,6 +1,8 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import Capa from './entre-sets/Capa'
-import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos'
+import Figuras from './entre-sets/Figuras'
+import LinhaArtigo from './entre-sets/LinhaArtigo'
+import { ARTIGOS, CAMINHO_ENTRE_SETS } from '../data/artigos'
 
 /**
  * Entre Sets na Home.
@@ -8,6 +10,7 @@ import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos'
  * Mostra os artigos que servem a quem ainda não conhece o clube, um de padel e
  * dois de tênis. A capa é a do padel de propósito: a Home já aparece nas buscas
  * de padel em Fortaleza, e aqui é onde ela passa a ter o que dizer sobre ele.
+ * Ela muda com o artigo sob o cursor, como na página da seção.
  */
 const ESCOLHIDOS = [
   'primeira-partida-de-padel',
@@ -16,14 +19,17 @@ const ESCOLHIDOS = [
 ].map((slug) => ARTIGOS.find((a) => a.slug === slug))
 
 export default function EntreSetsHome() {
+  const [ativo, setAtivo] = useState(ESCOLHIDOS[0])
+
   return (
     <section className="bg-paper py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center">
-          <Capa
-            nome="padel"
+          <Figuras
+            nomes={ESCOLHIDOS.map((a) => a.capa)}
+            ativa={ativo.capa}
             sizes="(min-width: 1024px) 400px, 15rem"
-            className="w-auto h-auto max-w-[15rem] lg:max-w-full max-h-[30rem] object-contain"
+            className="w-full max-w-[15rem] lg:max-w-[24rem] aspect-[1095/1300]"
           />
         </div>
 
@@ -42,13 +48,7 @@ export default function EntreSetsHome() {
 
           <ul className="mt-10 border-t border-paper-ink/25">
             {ESCOLHIDOS.map((a) => (
-              <li key={a.slug} className="border-b border-paper-ink/25">
-                <Link to={caminhoDoArtigo(a.slug)} className="group block py-5 [-webkit-tap-highlight-color:transparent]">
-                  <h3 className="font-display text-xl sm:text-2xl font-light text-navy leading-snug text-balance group-hover:text-terracotta group-active:text-terracotta transition-colors duration-500 ease-out">
-                    {a.titulo}
-                  </h3>
-                </Link>
-              </li>
+              <LinhaArtigo key={a.slug} artigo={a} onAtivar={() => setAtivo(a)} nivel="h3" resumo={false} />
             ))}
           </ul>
 

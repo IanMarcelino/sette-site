@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ancora } from './indice'
+import { ancora } from './secoes'
 
 /**
  * Desenha o texto de um artigo a partir do Markdown de `src/artigos`.

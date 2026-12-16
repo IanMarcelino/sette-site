@@ -1,5 +1,5 @@
 /**
- * Prepara as imagens de abertura de "O Clube" e "Experiência".
+ * Prepara as imagens de abertura de "O Clube", "Experiência" e "Entre Sets".
  *
  * Numa abertura a imagem ocupa mais da metade de uma tela larga — perto de
  * 900px de slot — e precisa de `srcset` próprio. Nenhuma das duas origens
@@ -12,6 +12,11 @@
  * **lounge** sai do `carousel-3.webp` que já estava no repositório. Reencodar
  * WebP a partir de WebP perde um pouco, mas a origem está em qualidade alta e o
  * destino é atmosfera sob véu, não documento.
+ *
+ * **anoitecer** sai do `carousel-1.webp`, a quadra de saibro com as luzes acesas.
+ * Só estava no carrossel da Home; aqui ela é a hora em que se senta e conversa.
+ *
+ * Para preparar uma só: `node scripts/prepare-heroi.mjs anoitecer`.
  */
 import { mkdir, stat } from 'node:fs/promises'
 import path from 'node:path'
@@ -28,6 +33,7 @@ const IMAGENS = [
   // O lounge é 2400x1340 e sobra resolução: aqui a coluna pede 900 em 1dpr e
   // 1800 em 2dpr.
   { origem: path.join(ASSETS, 'carousel-3.webp'), nome: 'lounge', larguras: [900, 1400, 2000] },
+  { origem: path.join(ASSETS, 'carousel-1.webp'), nome: 'anoitecer', larguras: [900, 1400, 2000] },
 ]
 
 const kb = (n) => `${(n / 1024).toFixed(0)} KB`
@@ -35,7 +41,8 @@ const kb = (n) => `${(n / 1024).toFixed(0)} KB`
 async function run() {
   await mkdir(DESTINO, { recursive: true })
 
-  for (const img of IMAGENS) {
+  const so = process.argv[2]
+  for (const img of IMAGENS.filter((i) => !so || i.nome === so)) {
     const original = sharp(img.origem)
     const { width, height } = await original.metadata()
     const base = img.recorte ? original.extract(img.recorte) : original
