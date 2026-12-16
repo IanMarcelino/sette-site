@@ -1,6 +1,7 @@
 import Hero from '../components/Hero'
 import Modalidades from '../components/Modalidades'
 import PorDentro from '../components/PorDentro'
+import MapaReserva from '../components/MapaReserva'
 import EntreSetsHome from '../components/EntreSetsHome'
 import AppSette from '../components/AppSette'
 
@@ -12,6 +13,7 @@ export default function Home() {
       <Hero />
       <Modalidades />
       <PorDentro />
+      <MapaReserva />
       <EntreSetsHome />
       <AppSette campo="escuro" id="app" />
     </>

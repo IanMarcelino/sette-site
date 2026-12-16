@@ -632,3 +632,90 @@ html {
     transition: none !important;
   }
 }
+
+/* Planta de reserva (MapaReserva). Cada área repete, no seu fundo, o mesmo
+   pedaço da aquarela que cobre: ao crescer, é a própria planta que se levanta. */
+.mapa {
+  position: relative;
+  max-width: min(100%, 82svh);
+  margin-inline: auto;
+}
+.mapa-base {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: filter 0.6s ease-out;
+}
+.mapa[data-ativa] .mapa-base {
+  filter: brightness(0.42) saturate(0.7);
+}
+.mapa-area {
+  position: absolute;
+  background-image: var(--img-f);
+  background-image: var(--img);
+  background-repeat: no-repeat;
+  opacity: 0;
+  outline: none;
+  transition:
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.25s ease-out,
+    box-shadow 0.6s ease-out;
+  -webkit-tap-highlight-color: transparent;
+}
+.mapa-area[data-ativa] {
+  opacity: 1;
+  z-index: 2;
+  transform: scale(1.14);
+  box-shadow:
+    0 0 0 2px var(--cream),
+    0 24px 60px -18px rgba(0, 0, 0, 0.7);
+}
+.mapa-area:focus-visible {
+  box-shadow:
+    0 0 0 3px var(--cream),
+    0 24px 60px -18px rgba(0, 0, 0, 0.7);
+}
+.mapa-rotulo {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  transform: translate(-50%, 0.25rem);
+  margin-bottom: 0.75rem;
+  padding: 0.35rem 0.7rem;
+  white-space: nowrap;
+  background: var(--cream);
+  color: var(--navy);
+  font: 300 0.6rem/1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.mapa-area[data-ativa] .mapa-rotulo {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.mapa-painel {
+  animation: mapa-entra 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes mapa-entra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa-area,
+  .mapa-rotulo,
+  .mapa-base {
+    transition: none;
+  }
+  .mapa-area[data-ativa] {
+    transform: none;
+  }
+  .mapa-painel {
+    animation: none;
+  }
+}
