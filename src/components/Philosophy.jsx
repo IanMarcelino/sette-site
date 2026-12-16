@@ -1,5 +1,4 @@
-import { motion } from 'framer-motion'
-import { useScrollReveal } from '../hooks/useScrollReveal'
+import { marca } from '../data/heroi'
 
 const lines = [
   'Não existe vitória sem set.',
@@ -7,55 +6,54 @@ const lines = [
   'É no set que tudo muda.',
 ]
 
+/**
+ * De onde vem o nome. O brasão gravado no saibro ocupa metade da tela e o texto
+ * conta, ao lado, as duas leituras de "Sette".
+ */
 export default function Philosophy() {
-  const [ref, controls] = useScrollReveal(0.3)
-
   return (
-    <section className="py-28 sm:py-40 px-6 bg-cream relative" ref={ref}>
-      <div className="max-w-3xl mx-auto text-center">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={controls}
-          variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1 } } }}
-        >
-          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-10">
+    <section className="bg-cream grid grid-cols-1 lg:grid-cols-2">
+      <div className="relative min-h-[60svh] lg:min-h-[100svh] overflow-hidden">
+        <picture className="contents">
+          <source srcSet={marca.avif} sizes="(min-width: 1024px) 50vw, 100vw" type="image/avif" />
+          <img
+            src={marca.src}
+            srcSet={marca.webp}
+            sizes="(min-width: 1024px) 50vw, 100vw"
+            alt={marca.alt}
+            width={marca.w}
+            height={marca.h}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover"
+          />
+        </picture>
+      </div>
+
+      <div className="flex items-center px-6 sm:px-10 lg:px-16 xl:px-24 py-20 sm:py-28">
+        <div className="max-w-xl">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Por que Sette?
           </span>
-          <p className="font-display text-xl sm:text-2xl md:text-3xl font-light text-navy leading-relaxed mb-8">
-            Sette significa sete em italiano — um número perfeito,
-            <br className="hidden md:block" />
-            símbolo de completude. E sua pronúncia remete ao <em className="text-terracotta">set</em>,
-            <br className="hidden md:block" />
-            a essência de cada partida no tênis.
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+            Sete, em italiano. <em className="text-terracotta">Set</em>, no tênis.
+          </h2>
+          <div className="w-12 h-[2px] bg-terracotta my-8" />
+          <p className="text-base sm:text-lg text-stone font-light leading-relaxed font-body">
+            Sette significa sete em italiano — um número perfeito, símbolo de completude. E sua
+            pronúncia remete ao set, a essência de cada partida no tênis.
           </p>
-        </motion.div>
-
-        <div className="space-y-3 sm:space-y-4">
-          {lines.map((line, i) => (
-            <motion.p key={i}
-              initial={{ opacity: 0, x: -20 }}
-              animate={controls}
-              variants={{ visible: { opacity: 1, x: 0, transition: { duration: 0.8, delay: 0.4 + i * 0.15 } } }}
-              className="text-sm sm:text-base text-stone font-light font-body"
-            >{line}</motion.p>
-          ))}
-        </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={controls}
-          variants={{ visible: { opacity: 1, transition: { duration: 1, delay: 1 } } }}
-          className="mt-12 sm:mt-16"
-        >
-          <div className="mx-auto w-10 h-[2px] bg-terracotta/40 mb-10" />
-          <blockquote className="font-display text-2xl sm:text-3xl md:text-4xl font-light text-navy italic">
-            “O jogo não é decidido no ponto.
-            <br />É decidido no <span className="text-terracotta">SETTE</span>.”
+          <ul className="mt-6 space-y-2">
+            {lines.map((line) => (
+              <li key={line} className="text-sm sm:text-base text-stone font-light font-body">
+                {line}
+              </li>
+            ))}
+          </ul>
+          <blockquote className="mt-10 font-display italic font-light text-navy text-2xl sm:text-3xl leading-snug">
+            “O jogo não é decidido no ponto. É decidido no <span className="text-terracotta">SETTE</span>.”
           </blockquote>
-          <p className="mt-6 text-sm sm:text-base text-stone font-normal font-body tracking-wide">
-            e aqui, começa o seu melhor set.
-          </p>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

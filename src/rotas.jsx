@@ -45,8 +45,6 @@ const COMPONENTES = {
   '/': { element: <Home /> },
   '/aulas-de-tenis': sobDemanda(() => import('./pages/AulasDeTenis')),
   '/o-clube': sobDemanda(() => import('./pages/OClube')),
-  '/o-espaco': sobDemanda(() => import('./pages/OEspaco')),
-  '/experiencia': sobDemanda(() => import('./pages/Experiencia')),
   '/contato': sobDemanda(() => import('./pages/Contato')),
   [CAMINHO_ENTRE_SETS]: sobDemanda(() => import('./pages/EntreSets')),
   ...Object.fromEntries(ARTIGOS.map((a) => [caminhoDoArtigo(a.slug), artigo(a.slug)])),

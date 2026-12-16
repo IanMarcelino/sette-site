@@ -18,7 +18,7 @@ const ACOES = {
     titulo: 'Agora falta a quadra',
     texto: 'O Sette atende o público em geral. Os horários livres e a reserva ficam no app do clube.',
     principal: { rotulo: 'Reservar no app', to: '/contato#app-sette' },
-    segunda: { rotulo: 'Conhecer o espaço', to: '/o-espaco' },
+    segunda: { rotulo: 'Conhecer o espaço', to: '/o-clube#espaco' },
   },
 }
 

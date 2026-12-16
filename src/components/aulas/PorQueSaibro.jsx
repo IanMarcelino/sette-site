@@ -55,7 +55,7 @@ export default function PorQueSaibro() {
           </p>
           <p className="mt-5 text-sm sm:text-base font-light font-body">
             <Link
-              to="/o-espaco"
+              to="/o-clube#espaco"
               className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
             >
               Conheça as seis quadras de saibro do Sette

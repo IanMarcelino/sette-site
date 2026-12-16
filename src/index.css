@@ -719,3 +719,71 @@ html {
     animation: none;
   }
 }
+
+/* Abertura das páginas internas (AberturaPagina). */
+.topo {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+}
+.topo-imagem,
+.topo-veu {
+  position: absolute;
+  inset: 0;
+}
+.topo-imagem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.topo-veu {
+  background:
+    linear-gradient(to top, rgba(20, 29, 40, 0.94) 0%, rgba(20, 29, 40, 0.68) 34%, rgba(20, 29, 40, 0.1) 64%, rgba(20, 29, 40, 0.45) 100%),
+    linear-gradient(to right, rgba(20, 29, 40, 0.5) 0%, rgba(20, 29, 40, 0) 55%);
+}
+.topo-texto {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .topo-imagem {
+    animation: topo-abre 1.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .topo-imagem img {
+    animation: topo-assenta 2.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .topo-sobe {
+    animation: topo-sobe 1.1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .topo-sobe:nth-child(1) { animation-delay: 0.35s; }
+  .topo-sobe:nth-child(2) { animation-delay: 0.47s; }
+  .topo-sobe:nth-child(3) { animation-delay: 0.62s; }
+}
+@keyframes topo-abre {
+  from { clip-path: inset(38% 22% 38% 22%); }
+  to { clip-path: inset(0); }
+}
+@keyframes topo-assenta {
+  from { transform: scale(1.18); }
+}
+@keyframes topo-sobe {
+  from { opacity: 0; transform: translateY(36px); }
+}
+
+/* Agenda: o fio de barro corre sob a linha no cursor. */
+.agenda-fio {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 2px;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.agenda-linha:hover .agenda-fio {
+  transform: none;
+}

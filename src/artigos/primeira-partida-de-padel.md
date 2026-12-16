@@ -43,4 +43,4 @@ O resto se aprende jogando. Quando surgir a dúvida do 40 a 40, veja [como funci
 
 ## Onde fica a quadra
 
-O Sette tem [duas quadras de padel](/o-espaco#padel) na Rua Valdetário Mota, 1058, no Papicu, com 25 vagas de estacionamento. O clube abre todos os dias, e os horários estão na página de [contato](/contato).
+O Sette tem [duas quadras de padel](/o-clube#padel) na Rua Valdetário Mota, 1058, no Papicu, com 25 vagas de estacionamento. O clube abre todos os dias, e os horários estão na página de [contato](/contato).

@@ -28,7 +28,7 @@ const modalidades = [
     foco: [0.64, 0.8],
     label: 'Padel',
     desc: 'Duas quadras de padel no Papicu, com paredes de vidro e grama sintética. Reserva pelo app, sem precisar ser membro.',
-    to: '/o-espaco#padel',
+    to: '/o-clube#padel',
   },
   {
     img: clube,
@@ -44,7 +44,7 @@ const modalidades = [
     foco: [0.46, 0.12],
     label: 'Lifestyle',
     desc: 'Convívio e encontro: o clube continua depois que a partida acaba.',
-    to: '/experiencia',
+    to: '/o-clube#experiencia',
   },
 ]
 

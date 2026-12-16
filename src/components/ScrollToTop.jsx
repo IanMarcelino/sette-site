@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 // Garante que cada troca de rota comece do topo — exceto quando a URL traz uma
-// âncora. Sem essa ressalva, abrir /o-espaco#giardino num link compartilhado
+// âncora. Sem essa ressalva, abrir /o-clube#giardino num link compartilhado
 // rolava para o topo e engolia o destino.
 //
 // A âncora precisa de espera: as páginas internas são chunks carregados sob

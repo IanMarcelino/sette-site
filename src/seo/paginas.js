@@ -89,30 +89,12 @@ export const PAGINAS = [
   {
     caminho: '/o-clube',
     nome: 'O Clube',
-    titulo: 'O clube e quem ensina | Sette Racket Club',
+    titulo: 'O clube: quadras de saibro, padel e lounge | Sette',
     descricao:
-      'A origem do nome Sette, o símbolo gravado no saibro e os cinco profissionais do elenco. Conheça o clube de tênis e padel do Papicu, em Fortaleza.',
-    prioridade: 0.7,
-    fonte: ['src/pages/OClube.jsx', 'src/data/elenco.js', 'src/components/clube/Elenco.jsx'],
-    tipo: 'AboutPage',
-  },
-  {
-    caminho: '/o-espaco',
-    nome: 'O Espaço',
-    titulo: 'Quadras de saibro e padel em Fortaleza | Sette Racket Club',
-    descricao:
-      'Oito quadras de tênis no saibro e de padel no Papicu, em Fortaleza, com lounge, bar, área VIP e 25 vagas de estacionamento. Conheça o projeto do Sette.',
+      'Seis quadras de tênis no saibro, duas de padel, lounge, bar e agenda de torneios no Papicu, em Fortaleza. Conheça o Sette Racket Club por dentro.',
     prioridade: 0.8,
-    fonte: ['src/pages/OEspaco.jsx', 'src/components/espaco', 'src/data/espacos.js', 'src/config/clube.js'],
-  },
-  {
-    caminho: '/experiencia',
-    nome: 'Experiência',
-    titulo: 'Torneios, clínicas e convívio | Sette Racket Club',
-    descricao:
-      'Torneios internos com ranking e premiação, clínicas e workshops com profissionais convidados e encontros no lounge. A rotina do Sette Racket Club.',
-    prioridade: 0.7,
-    fonte: ['src/pages/Experiencia.jsx', 'src/components/experiencia', 'src/data/tempos.js'],
+    fonte: ['src/pages/OClube.jsx', 'src/data/elenco.js', 'src/components/clube', 'src/components/espaco', 'src/data/espacos.js', 'src/data/tempos.js'],
+    tipo: 'AboutPage',
   },
   {
     caminho: '/contato',
