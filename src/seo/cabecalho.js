@@ -26,7 +26,7 @@ export function metasDaPagina(pagina) {
     metas: [
       ['name', 'description', pagina.descricao],
       ['name', 'robots', robots],
-      ['property', 'og:type', 'website'],
+      ['property', 'og:type', pagina.artigo ? 'article' : 'website'],
       ['property', 'og:site_name', CLUBE.nome],
       ['property', 'og:locale', 'pt_BR'],
       ['property', 'og:url', url],
@@ -206,14 +206,36 @@ function paginaWeb(pagina) {
   return p
 }
 
+/** O artigo em si. Autor e editor são o clube: nenhum texto é assinado por pessoa. */
+function artigoDoBlog(pagina) {
+  const url = urlDe(pagina.caminho)
+  const { titulo, descricao, data, atualizado = data } = pagina.artigo
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#artigo`,
+    headline: titulo,
+    description: descricao,
+    datePublished: data,
+    dateModified: atualizado,
+    inLanguage: 'pt-BR',
+    image: IMAGEM_PADRAO.url,
+    author: { '@id': ID_CLUBE },
+    publisher: { '@id': ID_CLUBE },
+    mainEntityOfPage: { '@id': `${url}#pagina` },
+  }
+}
+
 function trilha(pagina) {
   const inicio = PAGINAS[0]
+  const passos = [inicio, pagina.artigo && PAGINAS.find((p) => p.caminho === '/blog'), pagina].filter(Boolean)
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: inicio.nome, item: urlDe(inicio.caminho) },
-      { '@type': 'ListItem', position: 2, name: pagina.nome, item: urlDe(pagina.caminho) },
-    ],
+    itemListElement: passos.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.nome,
+      item: urlDe(p.caminho),
+    })),
   }
 }
 
@@ -223,6 +245,7 @@ export function dadosEstruturados(pagina) {
   const grafo = [clube(), site(), paginaWeb(pagina)]
   if (pagina.caminho === '/') grafo.push(app())
   else grafo.push(trilha(pagina))
+  if (pagina.artigo) grafo.push(artigoDoBlog(pagina))
   if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas())
   return { '@context': 'https://schema.org', '@graph': grafo.filter(Boolean) }
 }

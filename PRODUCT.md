@@ -39,6 +39,8 @@ O modelo de acesso é o que um clube vizinho não copia de graça: **aberto ao p
 
 **Aulas de tênis são parte central da oferta** (confirmado pelo clube em novembro de 2026): o clube vende aulas de tênis em Fortaleza, dadas pelo elenco de `src/data/elenco.js`. **A aula se agenda pelo WhatsApp** (também confirmado), com mensagem já preenchida (`urlAgendarAula` em `src/config/clube.js`). No site, as aulas têm página própria (`/aulas-de-tenis`, desde dezembro de 2026), com a ficha completa dos professores; aparecem também na seção do elenco em O Clube (`/o-clube#aulas`), no fecho dessa página, no card de Tênis da Home, numa linha própria em Contato, nas perguntas frequentes e no SEO. Os formatos citados — individuais e em grupo, crianças e adultos, da iniciação à competição — vêm das fichas do elenco; turmas, pacotes e preços não estão registrados.
 
+**Blog** (`/blog`, desde dezembro de 2026): artigos para quem ainda não conhece o clube e pesquisa dúvidas de tênis e padel. Metadados em `src/data/artigos.js`, texto em `src/artigos/<slug>.md`. A linha editorial está no comentário de `artigos.js`: só assunto que o clube tem, sempre terminando em aula ou reserva.
+
 **Modalidades:** Tênis (saibro) e Padel. Somente essas duas. Beach Tennis chegou a aparecer no site e foi removido em agosto de 2026 por não existir no clube — não reintroduzir sem confirmação.
 
 **Estrutura confirmada:** 8 quadras · 25 vagas de estacionamento · 1 área VIP · lounge e área social · bar e gastronomia.

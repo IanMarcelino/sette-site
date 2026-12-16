@@ -24,6 +24,7 @@
  *   `perguntas-aulas` (FAQPage, as de aula) e `elenco` (Person). Só entram onde o conteúdo correspondente está visível na página,
  *   como o Google exige.
  */
+import { ARTIGOS, caminhoDoArtigo } from '../data/artigos.js'
 
 /**
  * Endereço público do site, sem barra no fim.
@@ -42,6 +43,17 @@ export const IMAGEM_PADRAO = {
   altura: 630,
   alt: 'Vista aérea da quadra de saibro com o brasão do Sette Racket Club gravado no piso',
 }
+
+/** Cada artigo do blog como página. Os metadados vêm de `src/data/artigos.js`. */
+const paginasDosArtigos = ARTIGOS.map((a) => ({
+  caminho: caminhoDoArtigo(a.slug),
+  nome: a.titulo,
+  titulo: a.tituloBusca,
+  descricao: a.descricao,
+  prioridade: 0.6,
+  fonte: [`src/artigos/${a.slug}.md`],
+  artigo: a,
+}))
 
 export const PAGINAS = [
   {
@@ -103,6 +115,17 @@ export const PAGINAS = [
     tipo: 'ContactPage',
     blocos: ['perguntas'],
   },
+  {
+    caminho: '/blog',
+    nome: 'Blog',
+    titulo: 'Blog de tênis e padel | Sette Racket Club',
+    descricao:
+      'Regras, pisos, calçado e primeira aula: respostas diretas para quem quer começar no tênis ou no padel, escritas pelo Sette Racket Club, em Fortaleza.',
+    prioridade: 0.7,
+    fonte: ['src/pages/Blog.jsx', 'src/data/artigos.js'],
+    tipo: 'CollectionPage',
+  },
+  ...paginasDosArtigos,
   {
     // Rota do QR: só redireciona para a loja. Existe para gente, não para busca.
     caminho: '/app',

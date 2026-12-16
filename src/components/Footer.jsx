@@ -15,6 +15,7 @@ const navLinks = [
   { to: '/o-clube', label: 'O Clube' },
   { to: '/o-espaco', label: 'O Espaço' },
   { to: '/experiencia', label: 'Experiência' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contato', label: 'Contato' },
 ]
 

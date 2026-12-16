@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 
 /**
@@ -13,6 +14,7 @@ const PUBLICOS = [
     titulo: 'Para quem nunca jogou',
     texto:
       'Não é preciso saber jogar para marcar a primeira aula. O começo é segurar a raquete, acertar a bola e entender a quadra. Aula individual dá atenção inteira a quem está começando; em grupo, você aprende com gente no mesmo ponto.',
+    link: { to: '/blog/como-comecar-no-tenis', rotulo: 'O que levar na primeira aula' },
   },
   {
     titulo: 'Para crianças',
@@ -50,9 +52,19 @@ export default function ParaQuem() {
               <h3 className="sm:col-span-5 font-display text-2xl font-light text-navy leading-snug text-balance">
                 {p.titulo}
               </h3>
-              <p className="sm:col-span-7 text-sm sm:text-base text-stone font-light leading-relaxed font-body">
-                {p.texto}
-              </p>
+              <div className="sm:col-span-7 text-sm sm:text-base text-stone font-light leading-relaxed font-body">
+                <p>{p.texto}</p>
+                {p.link && (
+                  <p className="mt-3">
+                    <Link
+                      to={p.link.to}
+                      className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+                    >
+                      {p.link.rotulo}
+                    </Link>
+                  </p>
+                )}
+              </div>
             </div>
           ))}
         </div>

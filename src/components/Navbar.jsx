@@ -5,9 +5,11 @@ import badgeWhite from '../assets/badge-white.svg'
 import { useMovimentoReduzido } from '../hooks/useMovimentoReduzido'
 
 const links = [
+  { to: '/aulas-de-tenis', label: 'Aulas' },
   { to: '/o-clube', label: 'O Clube' },
   { to: '/o-espaco', label: 'O Espaço' },
   { to: '/experiencia', label: 'Experiência' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contato', label: 'Contato' },
 ]
 
@@ -59,7 +61,7 @@ export default function Navbar() {
       </Link>
 
       {/* Navegação desktop */}
-      <div className="hidden md:flex items-center gap-8">
+      <div className="hidden md:flex items-center gap-5 lg:gap-8">
         {links.map((l) => (
           <NavLink
             key={l.to}

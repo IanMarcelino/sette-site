@@ -1,6 +1,7 @@
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import { PAGINAS } from './seo/paginas.js'
+import { ARTIGOS, caminhoDoArtigo } from './data/artigos.js'
 
 /**
  * Rotas do site — usadas pelo navegador (main.jsx) e pelo build que gera o
@@ -24,6 +25,20 @@ const sobDemanda = (importar) => ({
   lazy: () => importar().then((m) => ({ Component: m.default })),
 })
 
+// Texto de cada artigo, um arquivo por slug. Carregado só quando o artigo abre.
+const TEXTOS = import.meta.glob('./artigos/*.md', { query: '?raw', import: 'default' })
+
+const artigo = (slug) => {
+  const texto = TEXTOS[`./artigos/${slug}.md`]
+  if (!texto) throw new Error(`Artigo sem texto: src/artigos/${slug}.md`)
+  return {
+    lazy: async () => {
+      const [{ default: Artigo }, conteudo] = await Promise.all([import('./pages/Artigo'), texto()])
+      return { element: <Artigo slug={slug} texto={conteudo} /> }
+    },
+  }
+}
+
 const COMPONENTES = {
   // A Home entra estática — é a porta de entrada e não deve pagar um round
   // trip extra. As páginas internas viram chunks próprios.
@@ -33,6 +48,8 @@ const COMPONENTES = {
   '/o-espaco': sobDemanda(() => import('./pages/OEspaco')),
   '/experiencia': sobDemanda(() => import('./pages/Experiencia')),
   '/contato': sobDemanda(() => import('./pages/Contato')),
+  '/blog': sobDemanda(() => import('./pages/Blog')),
+  ...Object.fromEntries(ARTIGOS.map((a) => [caminhoDoArtigo(a.slug), artigo(a.slug)])),
   // Destino do QR: redireciona para a loja do aparelho. Quase ninguém chega
   // por aqui pelo site — chega pela câmera do celular.
   '/app': sobDemanda(() => import('./pages/BaixarApp')),
