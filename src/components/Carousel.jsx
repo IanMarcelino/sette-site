@@ -4,20 +4,28 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
 import c1Avif from '../assets/carousel-1.avif'
 import c1Webp from '../assets/carousel-1.webp'
+import c1AvifR from '../assets/carousel-1-retrato.avif'
+import c1WebpR from '../assets/carousel-1-retrato.webp'
 import c2Avif from '../assets/carousel-2.avif'
 import c2Webp from '../assets/carousel-2.webp'
+import c2AvifR from '../assets/carousel-2-retrato.avif'
+import c2WebpR from '../assets/carousel-2-retrato.webp'
 import c3Avif from '../assets/carousel-3.avif'
 import c3Webp from '../assets/carousel-3.webp'
+import c3AvifR from '../assets/carousel-3-retrato.avif'
+import c3WebpR from '../assets/carousel-3-retrato.webp'
 import c4Avif from '../assets/carousel-4.avif'
 import c4Webp from '../assets/carousel-4.webp'
+import c4AvifR from '../assets/carousel-4-retrato.avif'
+import c4WebpR from '../assets/carousel-4-retrato.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
 const slides = [
-  { avif: c1Avif, webp: c1Webp, w: 2400, h: 1340, label: 'Quadra de Saibro', desc: 'Padrão internacional com iluminação de alto rendimento e cobertura.' },
-  { avif: c2Avif, webp: c2Webp, w: 2400, h: 1340, label: 'Área Social', desc: 'Integrada às quadras de padel, para o tempo entre uma partida e outra.' },
-  { avif: c3Avif, webp: c3Webp, w: 2400, h: 1340, label: 'Lounge', desc: 'Sombra, poltrona e conversa. O clube fora da quadra.' },
-  { avif: c4Avif, webp: c4Webp, w: 2400, h: 1339, label: 'Quadra de Padel', desc: 'Estrutura profissional com grama sintética de última geração.' },
+  { avif: c1Avif, webp: c1Webp, avifR: c1AvifR, webpR: c1WebpR, w: 2400, h: 1340, label: 'Quadra de Saibro', desc: 'Padrão internacional com iluminação de alto rendimento e cobertura.' },
+  { avif: c2Avif, webp: c2Webp, avifR: c2AvifR, webpR: c2WebpR, w: 2400, h: 1340, label: 'Área Social', desc: 'Integrada às quadras de padel, para o tempo entre uma partida e outra.' },
+  { avif: c3Avif, webp: c3Webp, avifR: c3AvifR, webpR: c3WebpR, w: 2400, h: 1340, label: 'Lounge', desc: 'Sombra, poltrona e conversa. O clube fora da quadra.' },
+  { avif: c4Avif, webp: c4Webp, avifR: c4AvifR, webpR: c4WebpR, w: 2400, h: 1339, label: 'Quadra de Padel', desc: 'Estrutura profissional com grama sintética de última geração.' },
 ]
 
 export default function Carousel() {
@@ -107,6 +115,11 @@ export default function Carousel() {
             style={{ width: 'var(--slide-w, 100%)' }}
           >
             <picture className="contents">
+              {/* Celular em pé: o mesmo trecho que o `object-cover` já mostrava,
+                  sem baixar as laterais que ficavam fora da tela. O recorte sai
+                  de `pnpm images`; mudar o 3/5 aqui exige rever a proporção lá. */}
+              <source media="(max-aspect-ratio: 3/5)" srcSet={slide.avifR} type="image/avif" />
+              <source media="(max-aspect-ratio: 3/5)" srcSet={slide.webpR} type="image/webp" />
               <source srcSet={slide.avif} type="image/avif" />
               <source srcSet={slide.webp} type="image/webp" />
               <img
