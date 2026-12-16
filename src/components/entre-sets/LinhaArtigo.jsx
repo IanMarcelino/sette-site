@@ -20,7 +20,7 @@ export default function LinhaArtigo({ artigo, onAtivar, nivel: Titulo = 'h4', re
         <span className="flex items-baseline justify-between gap-6">
           <Titulo className="font-display text-2xl sm:text-3xl font-light text-navy leading-snug text-balance group-hover:text-terracotta group-active:text-terracotta transition-colors duration-500 ease-out">
             {artigo.titulo}
-          </Titulo>
+          </Titulo>{' '}
           {/* Seta em traço de 1px, como as do carrossel. */}
           <svg
             viewBox="0 0 24 12"
@@ -37,11 +37,10 @@ export default function LinhaArtigo({ artigo, onAtivar, nivel: Titulo = 'h4', re
           <span className="block mt-3 text-sm sm:text-base text-paper-ink font-light leading-relaxed font-body max-w-xl">
             {artigo.descricao}
           </span>
-        )}
+        )}{' '}
         <span className="block mt-3 text-sm text-paper-ink font-light font-body">
-          <span className="text-terracotta">{artigo.tema}</span>
-          <span aria-hidden="true"> · </span>
-          {artigo.minutos} min de leitura
+          <span className="text-terracotta">{artigo.tema}</span>{' '}
+          <span aria-hidden="true">·</span> {artigo.minutos} min de leitura
         </span>
         <span
           aria-hidden="true"

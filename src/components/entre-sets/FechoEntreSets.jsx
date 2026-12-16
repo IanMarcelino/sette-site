@@ -40,14 +40,14 @@ export default function FechoEntreSets() {
                 href={agendar}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block text-center px-9 py-5 sm:py-4 bg-terracotta border border-terracotta text-cream text-[0.7rem] tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta-light hover:border-terracotta-light active:bg-terracotta-light active:border-terracotta-light transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
+                className="block text-center px-9 lg:px-7 xl:px-9 py-5 sm:py-4 whitespace-nowrap bg-terracotta border border-terracotta text-cream text-[0.7rem] tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta-light hover:border-terracotta-light active:bg-terracotta-light active:border-terracotta-light transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
               >
                 Agendar uma aula
               </a>
             )}
             <Link
               to="/contato#app-sette"
-              className="block text-center px-9 py-5 sm:py-4 border border-terracotta text-terracotta text-[0.7rem] tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta hover:text-cream active:bg-terracotta active:text-cream transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
+              className="block text-center px-9 lg:px-7 xl:px-9 py-5 sm:py-4 whitespace-nowrap border border-terracotta text-terracotta text-[0.7rem] tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta hover:text-cream active:bg-terracotta active:text-cream transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
             >
               Reservar uma quadra
             </Link>

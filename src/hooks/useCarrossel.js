@@ -36,6 +36,8 @@ export function useCarrossel(total) {
   // a mesma tecla role a página por baixo da troca de slide.
   const aoTeclar = useCallback(
     (e) => {
+      // Alt+← é voltar a página: com modificador, a tecla não é do carrossel.
+      if (e.altKey || e.ctrlKey || e.metaKey) return
       if (e.key === 'ArrowRight') {
         e.preventDefault()
         andar(1)

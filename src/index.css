@@ -54,6 +54,11 @@
     outline-color: var(--terracotta-on-dark);
   }
 
+  /* Trilho de carrossel sobre papel: é `nav`, mas o campo é claro. */
+  .bg-paper nav :focus-visible {
+    outline-color: var(--terracotta);
+  }
+
   /* Sublinhado que não corta a descendente. */
   a {
     text-underline-offset: 0.2em;

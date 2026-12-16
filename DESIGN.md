@@ -305,6 +305,15 @@ Composição de item único, usada quando o conteúdo é uma sequência e não u
 - **Movimento:** cruzamento de opacidade com deslocamento de 24px no sentido do salto, 500ms. Sem avanço automático: o sistema não pede atenção. Sob movimento reduzido a troca é corte seco e o arrasto sai.
 - **Acessibilidade:** `aria-roledescription="carrossel"` na seção, `aria-live="polite"` na região que troca, `aria-current` no item ativo do trilho, setas do teclado enquanto o foco estiver dentro da seção, e arrasto horizontal no toque.
 
+### Entre Sets
+A seção de conteúdo usa peças que o sistema já tem; três delas ganham um uso próprio.
+
+- **Trilho como escolha:** em "Em que ponto do jogo você está?" o trilho de 2px vem **acima** da composição. No Carousel ele mostra onde se está numa sequência; aqui ele responde à pergunta do título, e a resposta precisa estar na primeira tela.
+- **Figura que acompanha:** as aquarelas dos artigos ficam empilhadas no mesmo lugar (`Figuras`) e trocam com o artigo sob o cursor ou sob o foco, em 500ms. É apoio: sai da árvore de acessibilidade, e no celular não existe.
+- **Linha de artigo:** título em Title, etiqueta de assunto, seta em traço de 1px e o filete de 2px crescendo sob a linha (`LinhaArtigo`). É lista, nunca cartão.
+- **Resposta curta:** pergunta à esquerda, resposta em Cormorant à direita, sobre crepúsculo. A pergunta escolhida clareia e ganha o filete; não vira botão cheio. No celular é o mesmo `<details>` das perguntas frequentes, no par de cores do campo escuro.
+- **HTML do build:** sai sempre na versão do celular, com todos os artigos e todas as respostas no documento. A versão interativa entra depois que o navegador mede a tela.
+
 ## Do's and Don'ts
 
 ### Do:

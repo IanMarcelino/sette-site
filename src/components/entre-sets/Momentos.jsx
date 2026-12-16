@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useCarrossel } from '../../hooks/useCarrossel'
@@ -25,28 +25,48 @@ const numero = (i) => String(i + 1).padStart(2, '0')
  * embaixo ficava fora da primeira tela.
  */
 function MomentosInterativos() {
-  const { ativo, ir, aoTeclar } = useCarrossel(GRUPOS.length)
+  const { ativo, ir } = useCarrossel(GRUPOS.length)
+  const botoes = useRef([])
   const semMovimento = useMovimentoReduzido()
   const grupo = GRUPOS[ativo]
   const [artigo, setArtigo] = useState(null)
+  const [anuncio, setAnuncio] = useState('')
+  const escolher = (i) => {
+    ir(i)
+    setAnuncio(`${GRUPOS[i].titulo}. ${GRUPOS[i].texto}`)
+  }
+
+  // As setas valem só no trilho, e levam o foco junto. Se valessem na seção
+  // inteira, trocar o momento com o foco num artigo tiraria esse artigo do DOM,
+  // e quem navega por teclado voltaria ao começo da página.
+  const aoTeclar = (e) => {
+    const passo = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    if (!passo || e.altKey || e.ctrlKey || e.metaKey) return
+    e.preventDefault()
+    const alvo = (ativo + passo + GRUPOS.length) % GRUPOS.length
+    escolher(alvo)
+    botoes.current[alvo]?.focus()
+  }
+
   const emFoco = grupo.artigos.includes(artigo) ? artigo : grupo.artigos[0]
 
   return (
-    // As setas do teclado trocam o momento enquanto o foco estiver aqui dentro,
-    // como nos outros carrosséis do site.
-    <div role="group" aria-roledescription="carrossel" aria-label="Artigos por momento" onKeyDown={aoTeclar}>
-      <nav aria-label="Momentos" className="mb-14 grid grid-cols-3 border-t border-paper-ink/20">
+    <div role="group" aria-roledescription="carrossel" aria-label="Artigos por momento">
+      <nav aria-label="Momentos" onKeyDown={aoTeclar} className="mb-14 grid grid-cols-3 border-t border-paper-ink/20">
         {GRUPOS.map((g, i) => (
           <button
             key={g.id}
             type="button"
-            onClick={() => ir(i)}
+            ref={(el) => {
+              botoes.current[i] = el
+            }}
+            onClick={() => escolher(i)}
             aria-current={i === ativo ? 'true' : undefined}
             className="group relative text-left py-6 pr-5 transition-colors duration-300 hover:bg-navy/[0.03] active:bg-navy/[0.05] [-webkit-tap-highlight-color:transparent]"
           >
             <span
               aria-hidden="true"
-              className={`absolute top-0 left-0 h-[2px] bg-terracotta transition-all duration-700 ease-out ${
+              className={`absolute top-0 left-0 h-[2px] bg-terracotta transition-all duration-700 ease-out motion-reduce:transition-none ${
                 i === ativo ? 'w-full' : 'w-0 group-hover:w-6'
               }`}
             />
@@ -77,7 +97,12 @@ function MomentosInterativos() {
           className="col-span-5 aspect-[1095/1300] max-h-[66svh] w-full"
         />
 
-        <div className="col-span-7 min-h-[30rem] flex flex-col justify-center" aria-live="polite">
+        <div className="col-span-7 min-h-[30rem] flex flex-col justify-center">
+          {/* O anúncio mora fora da troca: só o momento e a frase, em vez da
+              lista inteira lida de uma vez. */}
+          <p className="sr-only" aria-live="polite">
+            {anuncio}
+          </p>
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={grupo.id}
@@ -86,8 +111,8 @@ function MomentosInterativos() {
               exit={{ opacity: 0, y: semMovimento ? 0 : -16 }}
               transition={{ duration: semMovimento ? 0 : 0.5, ease }}
             >
-              <p className="text-lg text-paper-ink font-light leading-relaxed font-body">{grupo.texto}</p>
               <h3 className="sr-only">{grupo.titulo}</h3>
+              <p className="text-lg text-paper-ink font-light leading-relaxed font-body">{grupo.texto}</p>
               <ul className="mt-6 border-t border-paper-ink/25">
                 {grupo.artigos.map((a) => (
                   <LinhaArtigo key={a.slug} artigo={a} onAtivar={() => setArtigo(a)} />

@@ -5,7 +5,7 @@ import { ancora, secoes } from './secoes'
  * Índice do artigo, ao lado do texto, com a seção em leitura marcada.
  *
  * A marca é o filete de 2px do trilho dos carrosséis. Vale a última seção cujo
- * título já passou do terço de cima da tela, que é onde o olho está lendo. Só no
+ * título já chegou ao topo da leitura. Só no
  * desktop: no celular não há margem para ele, e são três ou quatro minutos.
  */
 export default function Indice({ texto }) {
@@ -17,8 +17,11 @@ export default function Indice({ texto }) {
     let quadro = 0
     const medir = () => {
       quadro = 0
-      const linha = window.innerHeight / 3
-      setAtiva(alvos.filter((el) => el && el.getBoundingClientRect().top <= linha).length - 1)
+      // Logo abaixo de onde um título para quando se clica nele (scroll-mt-28).
+      const linha = 130
+      // No fim da página as últimas seções podem não alcançar a linha.
+      const noFim = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+      setAtiva(noFim ? alvos.length - 1 : alvos.filter((el) => el && el.getBoundingClientRect().top <= linha).length - 1)
     }
     const aoRolar = () => {
       if (!quadro) quadro = requestAnimationFrame(medir)
