@@ -21,7 +21,7 @@ export default function EntreSetsHome() {
 
   return (
     <section className="guia bg-paper py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
-      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
+      <div className="mb-12 lg:mb-16">
         <div>
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
             Dicas e respostas
@@ -30,9 +30,6 @@ export default function EntreSetsHome() {
             Guia do jogador
           </h2>
         </div>
-        <p className="text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
-          O que saber antes da primeira aula de tênis ou da primeira partida de padel em Fortaleza.
-        </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
