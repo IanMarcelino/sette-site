@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom'
-import Capa from '../components/blog/Capa'
-import TextoArtigo from '../components/blog/TextoArtigo'
+import Capa from '../components/entre-sets/Capa'
+import TextoArtigo from '../components/entre-sets/TextoArtigo'
+import { ancora, secoes } from '../components/entre-sets/indice'
 import Grain from '../components/Grain'
-import { ARTIGOS, caminhoDoArtigo, dataPorExtenso } from '../data/artigos'
+import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo, dataPorExtenso } from '../data/artigos'
 import { urlAgendarAula } from '../config/clube'
 
 /** A porta que o artigo abre no fim: aula pelo WhatsApp ou quadra pelo app. */
@@ -28,7 +29,10 @@ const CONTORNO =
 
 export default function Artigo({ slug, texto }) {
   const artigo = ARTIGOS.find((a) => a.slug === slug)
-  const outros = ARTIGOS.filter((a) => a.slug !== slug).slice(0, 2)
+  // Primeiro os do mesmo momento, depois os outros, na ordem da lista.
+  const outros = ARTIGOS.filter((a) => a.slug !== slug)
+    .sort((a, b) => (b.momento === artigo.momento) - (a.momento === artigo.momento))
+    .slice(0, 2)
   const acao = ACOES[artigo.acao]
   const { principal, segunda } = acao
 
@@ -41,10 +45,10 @@ export default function Artigo({ slug, texto }) {
             <div className="lg:col-span-8">
               <p className="text-sm text-paper-ink font-light font-body mb-7">
                 <Link
-                  to="/blog"
+                  to={CAMINHO_ENTRE_SETS}
                   className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
                 >
-                  Blog
+                  Entre Sets
                 </Link>
                 <span aria-hidden="true"> · </span>
                 {artigo.tema}
@@ -70,9 +74,27 @@ export default function Artigo({ slug, texto }) {
           </div>
         </header>
 
+        {/* O índice acompanha a leitura só onde há margem para ele. No celular
+            o texto vem direto: são três ou quatro minutos. */}
         <div className="bg-cream px-6 sm:px-10 py-16 sm:py-24">
-          <div className="max-w-2xl mx-auto">
-            <TextoArtigo>{texto}</TextoArtigo>
+          <div className="max-w-2xl lg:max-w-6xl mx-auto lg:grid lg:grid-cols-12 lg:gap-16">
+            <aside aria-label="Neste artigo" className="hidden lg:block lg:col-span-4">
+              <ul className="sticky top-28 border-t border-sand-deep/60 text-sm font-light font-body">
+                {secoes(texto).map((s) => (
+                  <li key={s} className="border-b border-sand">
+                    <a
+                      href={`#${ancora(s)}`}
+                      className="block py-3 text-stone hover:text-terracotta transition-colors duration-300"
+                    >
+                      {s}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </aside>
+            <div className="lg:col-span-8 max-w-2xl">
+              <TextoArtigo>{texto}</TextoArtigo>
+            </div>
           </div>
         </div>
       </article>
@@ -108,7 +130,7 @@ export default function Artigo({ slug, texto }) {
       </section>
 
       {outros.length > 0 && (
-        <nav aria-label="Outros artigos" className="bg-warm px-6 sm:px-10 py-16 sm:py-24">
+        <section aria-label="Outros artigos" className="bg-warm px-6 sm:px-10 py-16 sm:py-24">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-display text-2xl sm:text-3xl font-light text-navy">Continue lendo</h2>
             <ul className="mt-8 border-t border-sand-deep/60">
@@ -124,7 +146,7 @@ export default function Artigo({ slug, texto }) {
               ))}
             </ul>
           </div>
-        </nav>
+        </section>
       )}
     </>
   )

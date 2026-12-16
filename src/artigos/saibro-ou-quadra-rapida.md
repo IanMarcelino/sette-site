@@ -40,4 +40,4 @@ Se você vai jogar nos dois, procure um modelo para todo tipo de quadra.
 
 Joga. A adaptação é encurtar o movimento e se preparar mais cedo, porque a bola chega antes. A técnica é a mesma.
 
-No Sette, as seis quadras de tênis são de saibro, e é nelas que acontecem as [aulas](/aulas-de-tenis). Se você nunca jogou, comece por [como é a primeira aula](/blog/como-comecar-no-tenis).
+No Sette, as seis quadras de tênis são de saibro, e é nelas que acontecem as [aulas](/aulas-de-tenis). Se você nunca jogou, comece por [como é a primeira aula](/entre-sets/como-comecar-no-tenis).

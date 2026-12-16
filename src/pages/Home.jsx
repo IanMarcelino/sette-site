@@ -3,6 +3,7 @@ import Hero from '../components/Hero'
 import Concept from '../components/Concept'
 import Modalidades from '../components/Modalidades'
 import Pillars from '../components/Pillars'
+import EntreSetsHome from '../components/EntreSetsHome'
 import AppSette from '../components/AppSette'
 
 // O carrossel carrega o GSAP inteiro (~70 KB) e fica bem abaixo da dobra —
@@ -22,7 +23,9 @@ export default function Home() {
         <Carousel />
       </Suspense>
       <Pillars />
-      {/* Pillars é `warm`; o app entra em `navy` e fecha a Home no escuro. */}
+      {/* Pillars é `warm`, Entre Sets é `paper` e o app entra em `navy`, fechando
+          a Home no escuro. */}
+      <EntreSetsHome />
       <AppSette campo="escuro" id="app" />
     </>
   )

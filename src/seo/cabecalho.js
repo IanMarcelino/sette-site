@@ -1,6 +1,7 @@
 import { CLUBE, urlAppStore, urlPlayStore, urlInstagram } from '../config/clube.js'
 import { ORIGEM, IMAGEM_PADRAO, PAGINAS, PALAVRAS_CHAVE, urlDe } from './paginas.js'
 import { PERGUNTAS, PERGUNTAS_AULAS } from '../data/perguntas.js'
+import { CAMINHO_ENTRE_SETS } from '../data/artigos.js'
 import { elenco } from '../data/elenco.js'
 
 /**
@@ -207,7 +208,7 @@ function paginaWeb(pagina) {
 }
 
 /** O artigo em si. Autor e editor são o clube: nenhum texto é assinado por pessoa. */
-function artigoDoBlog(pagina) {
+function artigoEntreSets(pagina) {
   const url = urlDe(pagina.caminho)
   const { titulo, descricao, data, atualizado = data } = pagina.artigo
   return {
@@ -227,7 +228,7 @@ function artigoDoBlog(pagina) {
 
 function trilha(pagina) {
   const inicio = PAGINAS[0]
-  const passos = [inicio, pagina.artigo && PAGINAS.find((p) => p.caminho === '/blog'), pagina].filter(Boolean)
+  const passos = [inicio, pagina.artigo && PAGINAS.find((p) => p.caminho === CAMINHO_ENTRE_SETS), pagina].filter(Boolean)
   return {
     '@type': 'BreadcrumbList',
     itemListElement: passos.map((p, i) => ({
@@ -245,7 +246,7 @@ export function dadosEstruturados(pagina) {
   const grafo = [clube(), site(), paginaWeb(pagina)]
   if (pagina.caminho === '/') grafo.push(app())
   else grafo.push(trilha(pagina))
-  if (pagina.artigo) grafo.push(artigoDoBlog(pagina))
+  if (pagina.artigo) grafo.push(artigoEntreSets(pagina))
   if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas())
   return { '@context': 'https://schema.org', '@graph': grafo.filter(Boolean) }
 }

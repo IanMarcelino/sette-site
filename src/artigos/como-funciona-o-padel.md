@@ -55,4 +55,4 @@ Quem nunca jogou nenhum dos dois costuma trocar bola mais cedo no padel: a quadr
 
 Roupa leve, calçado de quadra e água. A raquete de padel é própria, mais curta que a de tênis, e tem uma cordinha que fica presa ao pulso durante o jogo.
 
-No Sette são [duas quadras de padel](/o-espaco), no Papicu, em Fortaleza. Não é preciso ser membro: junte quatro pessoas e [reserve pelo app](/contato).
+No Sette são [duas quadras de padel](/o-espaco), no Papicu, em Fortaleza. Não é preciso ser membro: junte quatro pessoas e [reserve pelo app](/contato#app-sette). Se for a sua estreia, leia antes [como é a primeira partida](/entre-sets/primeira-partida-de-padel-em-fortaleza).

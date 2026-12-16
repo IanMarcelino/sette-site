@@ -65,7 +65,7 @@ async function gerar(pagina, caminhoRender = pagina.caminho) {
     .replace(BLOCO_SEO, () => htmlDoCabecalho(pagina).trimStart())
     .replace('<!--app-->', () => corpo)
   const arquivo = arquivoDe(pagina.caminho)
-  // Artigos moram em dist/blog/: a pasta precisa existir antes do arquivo.
+  // Artigos moram em dist/entre-sets/: a pasta precisa existir antes do arquivo.
   await mkdir(path.dirname(path.join(dist, arquivo)), { recursive: true })
   await writeFile(path.join(dist, arquivo), html)
   console.log(`  ${arquivo.padEnd(18)} ${pagina.titulo}`)

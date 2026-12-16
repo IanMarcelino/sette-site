@@ -32,10 +32,10 @@ Na aula em grupo, você divide a quadra com outros alunos. Bate menos na bola, m
 
 ## Criança e adulto começam do mesmo jeito?
 
-Não. Com criança, o treino usa quadra menor e bola mais lenta, que quica mais baixo, para que ela consiga trocar bola desde cedo. Com adulto, a conversa é mais direta: ele entende a explicação rápido, e o corpo é que precisa de repetição.
+Não. Com criança, o treino usa quadra menor e bola mais lenta, que quica mais baixo, para que ela consiga trocar bola desde cedo. Com adulto, a conversa é mais direta: ele entende a explicação rápido, e o corpo é que precisa de repetição. Se a aula é para seu filho, veja [com que idade a criança pode começar](/entre-sets/com-que-idade-a-crianca-pode-comecar-no-tenis).
 
 ## Depois da primeira aula
 
 Constância vale mais do que intensidade. Uma ou duas aulas por semana, com um jogo entre elas, ensinam mais do que um fim de semana inteiro de quadra.
 
-No Sette, as aulas são no saibro, individuais e em grupo, e partem do zero. Veja [como são as aulas e quem ensina](/aulas-de-tenis). Se quiser entender o piso antes, leia [saibro ou quadra rápida](/blog/saibro-ou-quadra-rapida).
+No Sette, as aulas são no saibro, individuais e em grupo, e partem do zero. Veja [como são as aulas e quem ensina](/aulas-de-tenis). Se quiser entender o piso antes, leia [saibro ou quadra rápida](/entre-sets/saibro-ou-quadra-rapida).

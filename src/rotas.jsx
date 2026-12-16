@@ -1,7 +1,7 @@
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import { PAGINAS } from './seo/paginas.js'
-import { ARTIGOS, caminhoDoArtigo } from './data/artigos.js'
+import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from './data/artigos.js'
 
 /**
  * Rotas do site — usadas pelo navegador (main.jsx) e pelo build que gera o
@@ -48,7 +48,7 @@ const COMPONENTES = {
   '/o-espaco': sobDemanda(() => import('./pages/OEspaco')),
   '/experiencia': sobDemanda(() => import('./pages/Experiencia')),
   '/contato': sobDemanda(() => import('./pages/Contato')),
-  '/blog': sobDemanda(() => import('./pages/Blog')),
+  [CAMINHO_ENTRE_SETS]: sobDemanda(() => import('./pages/EntreSets')),
   ...Object.fromEntries(ARTIGOS.map((a) => [caminhoDoArtigo(a.slug), artigo(a.slug)])),
   // Destino do QR: redireciona para a loja do aparelho. Quase ninguém chega
   // por aqui pelo site — chega pela câmera do celular.

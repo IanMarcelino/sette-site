@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ancora } from './indice'
 
 /**
  * Desenha o texto de um artigo a partir do Markdown de `src/artigos`.
@@ -101,7 +102,7 @@ export default function TextoArtigo({ children }) {
   return blocos(children).map((b, i) => {
     if (b.tipo === 'h2') {
       return (
-        <h2 key={i} className="mt-14 sm:mt-16 mb-5 font-display text-3xl sm:text-4xl font-light text-navy leading-tight text-balance">
+        <h2 key={i} id={ancora(b.texto)} className="scroll-mt-28 mt-14 sm:mt-16 mb-5 font-display text-3xl sm:text-4xl font-light text-navy leading-tight text-balance">
           {b.texto}
         </h2>
       )

@@ -2,10 +2,10 @@ import { tempos } from './tempos'
 import { espacos } from './espacos'
 
 /**
- * Capas do blog.
+ * Capas de Entre Sets.
  *
  * São as aquarelas que o site já tem, não fotografia de banco de imagem: é o que
- * mantém o blog dentro do clube. Todas foram pintadas sobre o mesmo papel e só
+ * mantém a seção dentro do clube. Todas foram pintadas sobre o mesmo papel e só
  * assentam no campo `bg-paper`.
  */
 const tempo = (id) => tempos.find((t) => t.id === id)

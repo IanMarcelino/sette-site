@@ -14,7 +14,7 @@ const PUBLICOS = [
     titulo: 'Para quem nunca jogou',
     texto:
       'Não é preciso saber jogar para marcar a primeira aula. O começo é segurar a raquete, acertar a bola e entender a quadra. Aula individual dá atenção inteira a quem está começando; em grupo, você aprende com gente no mesmo ponto.',
-    link: { to: '/blog/como-comecar-no-tenis', rotulo: 'O que levar na primeira aula' },
+    link: { to: '/entre-sets/como-comecar-no-tenis', rotulo: 'O que levar na primeira aula' },
   },
   {
     titulo: 'Para crianças',

@@ -24,7 +24,7 @@
  *   `perguntas-aulas` (FAQPage, as de aula) e `elenco` (Person). Só entram onde o conteúdo correspondente está visível na página,
  *   como o Google exige.
  */
-import { ARTIGOS, caminhoDoArtigo } from '../data/artigos.js'
+import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos.js'
 
 /**
  * Endereço público do site, sem barra no fim.
@@ -44,7 +44,7 @@ export const IMAGEM_PADRAO = {
   alt: 'Vista aérea da quadra de saibro com o brasão do Sette Racket Club gravado no piso',
 }
 
-/** Cada artigo do blog como página. Os metadados vêm de `src/data/artigos.js`. */
+/** Cada artigo de Entre Sets como página. Os metadados vêm de `src/data/artigos.js`. */
 const paginasDosArtigos = ARTIGOS.map((a) => ({
   caminho: caminhoDoArtigo(a.slug),
   nome: a.titulo,
@@ -116,13 +116,13 @@ export const PAGINAS = [
     blocos: ['perguntas'],
   },
   {
-    caminho: '/blog',
-    nome: 'Blog',
-    titulo: 'Blog de tênis e padel | Sette Racket Club',
+    caminho: CAMINHO_ENTRE_SETS,
+    nome: 'Entre Sets',
+    titulo: 'Entre Sets: tênis e padel para quem joga | Sette',
     descricao:
-      'Regras, pisos, calçado e primeira aula: respostas diretas para quem quer começar no tênis ou no padel, escritas pelo Sette Racket Club, em Fortaleza.',
+      'A primeira aula, a primeira partida de padel, regras, pisos e tênis para crianças. Respostas diretas do Sette Racket Club, em Fortaleza.',
     prioridade: 0.7,
-    fonte: ['src/pages/Blog.jsx', 'src/data/artigos.js'],
+    fonte: ['src/pages/EntreSets.jsx', 'src/data/artigos.js', 'src/data/respostas.js'],
     tipo: 'CollectionPage',
   },
   ...paginasDosArtigos,

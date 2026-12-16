@@ -1,5 +1,8 @@
 /**
- * Artigos do blog — fonte única dos metadados.
+ * Artigos de Entre Sets — fonte única dos metadados.
+ *
+ * Entre Sets é a seção de conteúdo do site: a pausa do jogo em que se conversa
+ * sobre a partida. Chame de artigo, nunca de post.
  *
  * O texto de cada um mora em `src/artigos/<slug>.md`; aqui fica o que a lista,
  * as rotas, o sitemap e os dados estruturados precisam. Artigo novo entra nos
@@ -19,9 +22,11 @@
  * - `data` e `atualizado`: AAAA-MM-DD;
  * - `minutos`: tempo de leitura, a cerca de 200 palavras por minuto;
  * - `capa`: chave de `src/data/capas.js`;
+ * - `momento`: chave de `MOMENTOS`, o ponto em que a pessoa está. É a divisão da
+ *   página; o esporte (`tema`) é só uma etiqueta;
  * - `acao`: `aula` ou `quadra`, a porta que o artigo abre no fim.
  *
- * A ordem é a da lista: o mais recente primeiro.
+ * A ordem é a de leitura dentro de cada momento. O primeiro da lista é o destaque.
  */
 export const ARTIGOS = [
   {
@@ -34,7 +39,21 @@ export const ARTIGOS = [
     data: '2026-12-16',
     minutos: 3,
     capa: 'chegada',
+    momento: 'primeira-vez',
     acao: 'aula',
+  },
+  {
+    slug: 'primeira-partida-de-padel-em-fortaleza',
+    tema: 'Padel',
+    titulo: 'Sua primeira partida de padel em Fortaleza: o que levar e como reservar',
+    tituloBusca: 'Primeira partida de padel em Fortaleza | Sette',
+    descricao:
+      'Quantas pessoas chamar, o que levar, as cinco regras que bastam e como reservar a quadra no Papicu. Para quem nunca jogou padel e quer marcar o jogo.',
+    data: '2026-12-16',
+    minutos: 3,
+    capa: 'quadra-padel',
+    momento: 'primeira-vez',
+    acao: 'quadra',
   },
   {
     slug: 'como-funciona-o-padel',
@@ -46,6 +65,7 @@ export const ARTIGOS = [
     data: '2026-12-16',
     minutos: 4,
     capa: 'padel',
+    momento: 'entender',
     acao: 'quadra',
   },
   {
@@ -58,11 +78,45 @@ export const ARTIGOS = [
     data: '2026-12-16',
     minutos: 3,
     capa: 'saibro',
+    momento: 'entender',
+    acao: 'aula',
+  },
+  {
+    slug: 'com-que-idade-a-crianca-pode-comecar-no-tenis',
+    tema: 'Tênis',
+    titulo: 'Com que idade a criança pode começar no tênis',
+    tituloBusca: 'Com que idade a criança pode começar no tênis | Sette',
+    descricao:
+      'As etapas por idade, por que a bola da criança é mais lenta, os sinais de que está na hora e quando escolher aula em grupo ou individual.',
+    data: '2026-12-16',
+    minutos: 3,
+    capa: 'saque',
+    momento: 'crianca',
     acao: 'aula',
   },
 ]
 
-export const caminhoDoArtigo = (slug) => `/blog/${slug}`
+/** Os momentos, na ordem da página. Um momento sem artigo não aparece. */
+export const MOMENTOS = [
+  {
+    id: 'primeira-vez',
+    titulo: 'Primeira vez em quadra',
+    texto: 'Você ainda não jogou, ou jogou uma vez só.',
+  },
+  {
+    id: 'entender',
+    titulo: 'Entender o jogo',
+    texto: 'Você já troca bola e quer saber o porquê das coisas.',
+  },
+  {
+    id: 'crianca',
+    titulo: 'Tênis para crianças',
+    texto: 'Quem vai jogar é seu filho ou sua filha.',
+  },
+]
+
+export const CAMINHO_ENTRE_SETS = '/entre-sets'
+export const caminhoDoArtigo = (slug) => `${CAMINHO_ENTRE_SETS}/${slug}`
 
 const MESES = [
   'janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',

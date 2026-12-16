@@ -42,7 +42,7 @@ export const espacos = [
     acesso: 'São duas quadras de padel, abertas ao público. Junte quatro pessoas e reserve pelo app.',
     links: [
       { to: '/contato#app-sette', rotulo: 'Reservar uma quadra de padel' },
-      { to: '/blog/como-funciona-o-padel', rotulo: 'Entender as regras do padel' },
+      { to: '/entre-sets/como-funciona-o-padel', rotulo: 'Entender as regras do padel' },
     ],
     ...prancha('padel'),
     w: 1359,
