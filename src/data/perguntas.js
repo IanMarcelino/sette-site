@@ -23,7 +23,8 @@ const faixaDeHorario = ({ dia, hora }) => {
 }
 
 const horarios = CLUBE.horarios.map(faixaDeHorario)
-const horariosPorExtenso = `${horarios.slice(0, -1).join('; ')}; e ${horarios.at(-1)}`
+/** A semana inteira numa frase. Também usado no fecho de O Espaço. */
+export const horariosPorExtenso = `${horarios.slice(0, -1).join('; ')}; e ${horarios.at(-1)}`
 
 export const PERGUNTAS = [
   {

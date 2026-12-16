@@ -103,7 +103,7 @@ export const PAGINAS = [
     descricao:
       'Oito quadras de tênis no saibro e de padel no Papicu, em Fortaleza, com lounge, bar, área VIP e 25 vagas de estacionamento. Conheça o projeto do Sette.',
     prioridade: 0.8,
-    fonte: ['src/pages/OEspaco.jsx', 'src/components/espaco', 'src/data/espacos.js'],
+    fonte: ['src/pages/OEspaco.jsx', 'src/components/espaco', 'src/data/espacos.js', 'src/config/clube.js'],
   },
   {
     caminho: '/experiencia',

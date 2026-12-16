@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import Grain from '../Grain'
+import { CLUBE } from '../../config/clube'
 import { espacos } from '../../data/espacos'
 import { prancha } from '../../data/pranchas'
 
@@ -61,9 +62,10 @@ export default function PlantaIndice() {
             Tudo em um só quarteirão
           </h2>
           <p className="mt-6 text-base text-stone-light/85 font-light leading-relaxed font-body max-w-sm">
-            As quadras de saibro ocupam a face oeste; o padel e o jardim, o
-            miolo; a edificação social e o estacionamento, a face leste. Nada
-            exige carro entre uma coisa e outra.
+            O clube fica na {CLUBE.endereco}. As quadras de saibro ocupam a face
+            oeste; o padel e o jardim, o miolo; a edificação social e o
+            estacionamento, a face leste. Nada exige carro entre uma coisa e
+            outra.
           </p>
 
           {/* Índice: leva direto à parada do percurso. */}

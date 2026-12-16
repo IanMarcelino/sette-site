@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
+import { horariosPorExtenso } from '../../data/perguntas'
 import { prancha } from '../../data/pranchas'
 
 const fecho = prancha('quadra-coberta')
@@ -58,6 +59,12 @@ export default function FechoEspaco() {
           <p className="text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
             A cobertura mantém o saibro em jogo depois que o sol baixa. Do
             mezanino, quem já jogou assiste a quem entrou depois.
+          </p>
+          {/* Parágrafo próprio: a cena é uma coisa, o horário é outra. Aqui ele
+              encosta no botão de reserva, que é quando o visitante precisa dele.
+              A tabela completa fica em Contato. */}
+          <p className="mt-6 text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md text-pretty">
+            Abrimos todos os dias: {horariosPorExtenso}.
           </p>
 
           <Link
