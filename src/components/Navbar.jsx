@@ -12,9 +12,14 @@ const links = [
 
 export default function Navbar() {
   const { scrollY } = useScroll()
-  const bgOpacity = useTransform(scrollY, [0, 200], [0, 0.95])
-  const [open, setOpen] = useState(false)
   const location = useLocation()
+  // Na Home a barra fica limpa durante toda a sequência de abertura (uma tela
+  // e meia de rolagem) e só então ganha fundo.
+  const bgOpacity = useTransform(scrollY, (v) => {
+    const inicio = location.pathname === '/' && typeof window !== 'undefined' ? window.innerHeight * 1.45 : 0
+    return Math.min(0.95, Math.max(0, ((v - inicio) / 200) * 0.95))
+  })
+  const [open, setOpen] = useState(false)
   const semMovimento = useMovimentoReduzido()
   const botaoRef = useRef(null)
 

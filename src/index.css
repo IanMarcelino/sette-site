@@ -107,18 +107,174 @@ html {
   background: linear-gradient(90deg, var(--terracotta) 0%, var(--terracotta) 70%, transparent 100%);
 }
 
-/* Abertura da Home: véu só onde há texto, embaixo e à esquerda. O alto da
-   fotografia fica quase limpo. */
-.hero-veu {
+/* Abertura da Home (Hero). O estado escrito aqui é o FINAL: foto em tela cheia,
+   nome no canto, frase e caminhos à vista. É o que vê quem não tem JavaScript ou
+   pediu movimento reduzido. `data-viva`, posto pelo script, troca para a
+   sequência conduzida pela rolagem. */
+.abre {
+  position: relative;
+}
+.abre-palco {
+  position: relative;
+  height: 100svh;
+  min-height: 34rem;
+  overflow: hidden;
+}
+.abre-janela {
+  --jx: 34%;
+  --jy: 20%;
+  --a: 0; /* 1 = janela fechada, 0 = tela cheia */
+  position: absolute;
+  inset: 0;
+  clip-path: inset(calc(var(--jy) * var(--a)) calc(var(--jx) * var(--a)));
+}
+.abre-foto,
+.abre-veu {
+  position: absolute;
+  inset: 0;
+}
+.abre-foto-in {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  max-width: none;
+  object-fit: cover;
+  object-position: 50% 90%;
+}
+.abre-veu {
   background:
-    linear-gradient(to top, rgba(20, 29, 40, 0.94) 0%, rgba(20, 29, 40, 0.78) 28%, rgba(20, 29, 40, 0.12) 58%, rgba(20, 29, 40, 0.28) 100%),
-    linear-gradient(to right, rgba(20, 29, 40, 0.5) 0%, rgba(20, 29, 40, 0) 55%),
-    linear-gradient(to bottom, rgba(20, 29, 40, 0.55) 0%, rgba(20, 29, 40, 0) 20%);
+    linear-gradient(to top, rgba(20, 29, 40, 0.92) 0%, rgba(20, 29, 40, 0.6) 30%, rgba(20, 29, 40, 0.08) 60%, rgba(20, 29, 40, 0.4) 100%),
+    linear-gradient(to right, rgba(20, 29, 40, 0.45) 0%, rgba(20, 29, 40, 0) 55%);
+}
+.abre-nome {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 13.5rem;
+  font-size: clamp(4.5rem, 13vw, 10rem);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+}
+.abre-palavra {
+  display: block;
+  overflow: hidden;
+  padding: 0.12em 0.04em 0.1em;
+}
+.abre-letra {
+  display: inline-block;
+}
+.abre-sub {
+  position: absolute;
+  left: 1.5rem;
+  bottom: 11.75rem;
+}
+.abre-fim {
+  position: absolute;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 2.5rem;
+  max-width: 44rem;
+}
+.abre-role {
+  display: none;
+}
+/* Caminhos: texto e uma linha que se redesenha no cursor. Sem caixa. */
+.abre-acao {
+  position: relative;
+  padding: 0.75rem 0;
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 300;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--cream);
+  -webkit-tap-highlight-color: transparent;
+}
+.abre-acao::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: #d09c8c;
+  transform-origin: left;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.abre-acao-2::after {
+  background: rgba(250, 248, 245, 0.45);
+}
+.abre-acao:hover::after {
+  transform-origin: right;
+  animation: abre-linha 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes abre-linha {
+  0% { transform: scaleX(1); transform-origin: right; }
+  45% { transform: scaleX(0); transform-origin: right; }
+  46% { transform: scaleX(0); transform-origin: left; }
+  100% { transform: scaleX(1); transform-origin: left; }
+}
+@media (min-width: 640px) {
+  .abre-nome,
+  .abre-sub,
+  .abre-fim {
+    left: 2.5rem;
+  }
+  .abre-fim {
+    bottom: 3.5rem;
+  }
+  .abre-nome {
+    bottom: 14.5rem;
+  }
+  .abre-sub {
+    bottom: 12.75rem;
+  }
 }
 @media (orientation: portrait) {
-  .hero-veu {
-    background: linear-gradient(to top, rgba(20, 29, 40, 0.96) 0%, rgba(20, 29, 40, 0.94) 50%, rgba(20, 29, 40, 0.1) 72%, rgba(20, 29, 40, 0.45) 100%);
+  .abre-janela {
+    --jx: 16%;
+    --jy: 24%;
   }
+  .abre-foto-in {
+    object-position: 50% 50%;
+  }
+}
+
+/* A sequência. */
+.abre[data-viva] {
+  height: 260svh;
+}
+.abre[data-viva] .abre-janela {
+  --a: 1;
+}
+.abre[data-viva] .abre-palco {
+  position: sticky;
+  top: 0;
+}
+.abre[data-viva] .abre-nome {
+  left: 50%;
+  bottom: auto;
+  top: 50%;
+  margin: -0.5em 0 0 -1.05em;
+  width: 2.1em;
+  text-align: center;
+  font-size: clamp(6rem, 27vw, 30rem);
+  transform-origin: center;
+  will-change: transform;
+}
+.abre[data-viva] .abre-sub {
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  text-align: center;
+}
+.abre[data-viva] .abre-role {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.25rem;
+  text-align: center;
 }
 
 /* Por dentro (PorDentro): cada quadro tem a altura da fila e a largura que a
@@ -407,5 +563,11 @@ html {
   *::before,
   *::after {
     animation-iteration-count: 1 !important;
+  }
+}
+
+@media (orientation: portrait) {
+  .abre[data-viva] .abre-nome {
+    font-size: 36vw;
   }
 }
