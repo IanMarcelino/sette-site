@@ -281,6 +281,16 @@ Aparece na seção do app **só no desktop**, e essa condição é a regra: num 
 
 O selo mostrado é o `badge-*.svg` do próprio projeto, não a arte baixada da loja. O ícone do app já é o selo da marca, então a versão vetorial é a mesma imagem sem o peso de um PNG — e sem o canto arredondado que a loja aplica. Ele aparece dentro de uma moldura de 1px **reta**, e essa é a piada silenciosa do bloco: a loja arredonda, nós não.
 
+### O clube em quatro partes
+`Modalidades`, na Home: quatro portas de entrada numa faixa de borda a borda, sob etiqueta, título e filete centrados. Aprovada pelo cliente em 16/12/2026. É, com as aberturas de página e os carrosséis, uma das poucas composições que saem da grade contida.
+
+- **Divisas:** linhas de 2px em Areia Lavada entre os painéis e nas bordas da faixa, como as linhas da quadra.
+- **Com cursor, a partir de 1024px:** um painel aberto por vez, valendo 2,4 vezes os outros. A faixa chega dividida em partes iguais e a primeira se abre. Título e faixa somam a altura da tela. O aberto leva moldura interna de 2px em Barro sobre Fotografia, a 8px da borda, seta e texto; os fechados mostram só o nome, sob um segundo véu.
+- **Sem cursor:** nada fica escondido. Empilhados no celular, dois a dois a partir de 640px, com os nomes na mesma altura.
+- **Foto:** tem lado fixo e não muda de escala; só a janela se move. O véu é sólido nos últimos 6rem, para o texto nunca cair sobre o assunto da foto.
+- **Movimento:** 700ms em `cubic-bezier(0.16, 1, 0.3, 1)`. A linha espera o nome passar antes de se desenhar. Sob movimento reduzido a troca é de uma vez.
+- **Foco do teclado:** a mesma moldura, em Cal e com 3px. O cursor parado não toma a faixa de quem está no teclado.
+
 ### Perguntas frequentes
 `PerguntasFrequentes`, na página Contato. Mesmo desenho da tabela de horários: lista entre filetes de 1px em Areia Lavada, pergunta em Title (Cormorant 300) e resposta em Body, em `max-w-3xl`, sempre em campo claro. Cada item é um `<details>` nativo — abre sem JavaScript e a resposta está no HTML desde o início. O sinal de abrir é um "+" desenhado em dois traços de 1px no barro do campo, nunca glifo; aberto, o traço vertical recolhe em 500ms e sobra o "−". O texto mora em `src/data/perguntas.js`, a mesma fonte do JSON-LD `FAQPage`.
 

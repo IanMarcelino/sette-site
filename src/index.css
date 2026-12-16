@@ -134,7 +134,22 @@ html {
 /* O painel ocupa a faixa até a borda: o anel de foco entra para dentro, senão
    o corte do painel o esconde. */
 .parte-link:focus-visible {
-  outline-offset: -8px;
+  outline: none;
+}
+/* Moldura interna. Com cursor, marca o painel aberto; no foco do teclado vira o
+   anel de foco, em cal e mais grossa, em qualquer tela. Desenhada por cima da
+   foto e do véu: o contorno do próprio link fica atrás deles. */
+.parte-link::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 2px solid #d09c8c; /* terracotta-on-photo */
+  opacity: 0;
+  pointer-events: none;
+}
+.parte-link:focus-visible::after {
+  border: 3px solid var(--cream);
+  opacity: 1;
 }
 /* A foto para antes da base e o véu fecha por cima da emenda: o assunto sobe e
    não disputa com o nome nem com o texto. */
@@ -191,11 +206,33 @@ html {
   .partes {
     grid-template-columns: 1fr 1fr;
   }
-  .parte-link {
-    min-height: 26rem;
-  }
   .parte-texto {
     padding: 2.5rem;
+  }
+}
+
+/* Dois a dois: nome e texto são linhas da grade, compartilhadas pelos vizinhos.
+   O nome fica na mesma altura nos dois mesmo quando um texto tem mais linhas. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 640px) and (max-width: 1023.98px), (min-width: 640px) and (hover: none) {
+    .partes {
+      --cena: clamp(17rem, 40vw, 36rem);
+      grid-template-rows: minmax(var(--cena), auto) auto minmax(var(--cena), auto) auto;
+    }
+    .parte,
+    .parte-link,
+    .parte-texto {
+      display: grid;
+      grid-row: span 2;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+    .parte-link {
+      min-height: 0;
+    }
+    .parte-texto > :first-child {
+      align-self: end;
+    }
   }
 }
 
@@ -204,16 +241,17 @@ html {
   .partes {
     --abre: 2.4; /* quanto o painel aberto vale em relação aos outros */
     /* O título e a faixa cabem juntos numa tela. */
-    --alto: clamp(28rem, calc(100svh - 15rem), 54rem);
+    --alto: clamp(28rem, calc(100svh - 15.8rem), 54rem);
+    --chao: 6rem; /* base de véu fechado, sem foto, sob o texto */
     /* Lado da foto: o maior espaço que o painel chega a ocupar. Fixo, para a
        foto não mudar de escala enquanto o painel abre; só a janela se move. */
-    --foto: max(var(--alto), calc(100vw * 2.4 / 5.4));
+    --foto: max(var(--alto) - var(--chao), 100vw * 2.4 / 5.4);
     display: flex;
     height: var(--alto);
   }
   .parte {
     flex: 1 1 0%;
-    transition: flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: flex-grow 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .parte[data-aberta] {
     flex-grow: var(--abre);
@@ -226,7 +264,7 @@ html {
     max-width: none;
     width: var(--foto);
     height: var(--foto);
-    top: calc((var(--alto) - var(--foto)) * var(--fy));
+    top: calc((var(--alto) - var(--chao) - var(--foto)) * var(--fy));
     left: clamp(100% - var(--foto), 50% - var(--fx) * var(--foto), 0px);
   }
   /* Paradas em rem, não em %: o texto tem altura fixa, e em janela baixa o véu
@@ -234,7 +272,7 @@ html {
   .parte-veu {
     background: linear-gradient(
       to top,
-      rgba(29, 41, 56, 0.94) 0%,
+      rgb(29, 41, 56) var(--chao),
       rgba(29, 41, 56, 0.86) 11rem,
       rgba(29, 41, 56, 0.28) 21rem,
       rgba(29, 41, 56, 0.1) 100%
@@ -271,39 +309,55 @@ html {
     white-space: nowrap;
     transform: translateY(3.5rem) scale(0.72);
     transform-origin: left bottom;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .parte[data-aberta] .parte-nome {
     transform: none;
   }
+  /* O nome cruza a altura da linha nos dois sentidos. Ela espera ele passar para
+     se desenhar e some antes de ele voltar, para nunca riscá-lo. */
   .parte-linha {
     margin: 1.125rem 0 1.25rem;
+    opacity: 0;
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    transition:
+      opacity 0.06s linear,
+      transform 0s 0.06s;
   }
   .parte[data-aberta] .parte-linha {
+    opacity: 1;
     transform: none;
+    transition:
+      opacity 0.06s linear 0.16s,
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.16s;
   }
   .parte-desc {
     width: min(28rem, var(--miolo));
   }
   .parte-desc,
-  .parte-seta {
+  .parte-seta,
+  .parte-link::after {
     opacity: 0;
     transition: opacity 0.15s ease-out;
   }
   .parte[data-aberta] .parte-desc,
-  .parte[data-aberta] .parte-seta {
+  .parte[data-aberta] .parte-seta,
+  .parte[data-aberta] .parte-link::after {
     opacity: 1;
     transition: opacity 0.5s ease-out 0.25s;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Sem movimento: largura e nome trocam de uma vez, o texto novo entra em fade. */
+@media (min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: reduce) {
   .parte,
-  .parte-nome,
-  .parte-linha {
+  .parte .parte-nome,
+  .parte .parte-linha,
+  .parte[data-aberta] .parte-linha,
+  .parte:not([data-aberta]) .parte-desc,
+  .parte:not([data-aberta]) .parte-seta,
+  .parte:not([data-aberta]) .parte-link::after {
     transition: none;
   }
 }

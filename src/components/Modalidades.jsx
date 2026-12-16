@@ -16,7 +16,7 @@ const modalidades = [
   {
     img: tenis,
     lado: 1100,
-    foco: [0.74, 1],
+    foco: [0.74, 0.85],
     label: 'Tênis',
     desc: 'Quadras de saibro em padrão internacional e aulas com professores certificados, da iniciação à competição.',
     // Leva às aulas, não às quadras: aula de tênis é o centro da oferta.
@@ -25,7 +25,7 @@ const modalidades = [
   {
     img: padel,
     lado: 1100,
-    foco: [0.64, 0.95],
+    foco: [0.64, 0.8],
     label: 'Padel',
     desc: 'Duas quadras de padel no Papicu, com paredes de vidro e grama sintética. Reserva pelo app, sem precisar ser membro.',
     to: '/o-espaco#padel',
@@ -33,7 +33,7 @@ const modalidades = [
   {
     img: clube,
     lado: 1100,
-    foco: [0.5, 0.9],
+    foco: [0.5, 0.6],
     label: 'O Clube',
     desc: 'Uma marca construída com propósito — o símbolo que representa o ciclo do jogo, gravado no saibro.',
     to: '/o-clube',
@@ -65,6 +65,7 @@ export default function Modalidades() {
   const [ref, controls] = useScrollReveal(0.1)
   const faixa = useRef(null)
   const espera = useRef(null)
+  const alvo = useRef(null)
   // O HTML do build já sai com o primeiro aberto: sem JavaScript a faixa
   // continua completa.
   const [aberto, setAberto] = useState(0)
@@ -91,9 +92,24 @@ export default function Modalidades() {
 
   useEffect(() => () => clearTimeout(espera.current), [])
 
-  const abrirNoCursor = (i) => {
+  const cancelarEspera = () => {
     clearTimeout(espera.current)
+    alvo.current = null
+  }
+
+  // Só o cursor que se moveu de verdade abre um painel. Quando o teclado abre
+  // outro, os painéis deslizam sob o cursor parado e o navegador avisa a entrada
+  // mesmo assim: sem este filtro, o cursor tomaria a faixa de quem usa o teclado.
+  const abrirNoCursor = (i, e) => {
+    if (alvo.current === i || (!e.movementX && !e.movementY)) return
+    cancelarEspera()
+    alvo.current = i
     espera.current = setTimeout(() => setAberto(i), ESPERA_CURSOR)
+  }
+
+  const abrirNoFoco = (i) => {
+    cancelarEspera()
+    setAberto(i)
   }
 
   return (
@@ -102,23 +118,24 @@ export default function Modalidades() {
         initial={{ opacity: 0, y: 30 }}
         animate={controls}
         variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.2 } } }}
-        className="text-center px-6 pt-20 pb-12 sm:pt-24 sm:pb-14"
+        className="text-center px-6 pt-20 pb-10 sm:pt-24 sm:pb-12"
       >
-        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-5">
+        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-4">
           O universo Sette
         </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream text-balance">
           O clube em quatro partes
         </h2>
+        <div className="mx-auto mt-5 w-12 h-[2px] bg-terracotta-on-dark" />
       </motion.div>
 
-      <ul ref={faixa} className="partes" onMouseLeave={() => clearTimeout(espera.current)}>
+      <ul ref={faixa} className="partes" onMouseLeave={cancelarEspera}>
         {modalidades.map((m, i) => (
           <li key={m.label} className="parte" data-aberta={aberto === i || undefined}>
             <Link
               to={m.to}
-              onMouseEnter={() => abrirNoCursor(i)}
-              onFocus={() => setAberto(i)}
+              onMouseMove={(e) => abrirNoCursor(i, e)}
+              onFocus={() => abrirNoFoco(i)}
               className="parte-link group"
             >
               <img
@@ -134,22 +151,24 @@ export default function Modalidades() {
               <span className="parte-veu" aria-hidden="true" />
 
               <div className="parte-texto">
-                <div className="parte-topo">
-                  <h3 className="parte-nome font-display font-light text-cream">{m.label}</h3>
-                  {/* Seta em traço de 1px, como as de Entre Sets. Fica na linha do
-                      nome, e não no rodapé, para o botão do WhatsApp não cobri-la. */}
-                  <svg
-                    viewBox="0 0 24 12"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    aria-hidden="true"
-                    className="parte-seta text-terracotta-on-photo"
-                  >
-                    <path d="M0 6h23M18 1l5 5-5 5" />
-                  </svg>
+                <div>
+                  <div className="parte-topo">
+                    <h3 className="parte-nome font-display font-light text-cream">{m.label}</h3>
+                    {/* Seta em traço de 1px, como as de Entre Sets. Fica na linha do
+                        nome, e não no rodapé, para o botão do WhatsApp não cobri-la. */}
+                    <svg
+                      viewBox="0 0 24 12"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1"
+                      aria-hidden="true"
+                      className="parte-seta text-terracotta-on-photo"
+                    >
+                      <path d="M0 6h23M18 1l5 5-5 5" />
+                    </svg>
+                  </div>
+                  <span className="parte-linha bg-terracotta-on-photo" aria-hidden="true" />
                 </div>
-                <span className="parte-linha bg-terracotta-on-photo" aria-hidden="true" />
                 <p className="parte-desc text-sm sm:text-base text-cream/85 font-light leading-relaxed font-body">
                   {m.desc}
                 </p>
