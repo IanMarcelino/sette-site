@@ -140,7 +140,7 @@ html {
   height: 106%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 90%;
+  object-position: 50% 60%;
 }
 .abre-veu {
   background:
@@ -281,10 +281,10 @@ html {
    proporção da foto pede. */
 .pordentro-foto {
   --alto: min(52svh, 26rem);
-  width: calc(var(--alto) * var(--r));
+  width: min(calc(var(--alto) * var(--r)), 84vw);
 }
 .pordentro-foto > div {
-  height: var(--alto);
+  aspect-ratio: var(--r);
 }
 @media (min-width: 1024px) {
   .pordentro-foto {
@@ -569,5 +569,66 @@ html {
 @media (orientation: portrait) {
   .abre[data-viva] .abre-nome {
     font-size: 36vw;
+  }
+}
+
+/* Guia do jogador (EntreSetsHome). Base, sem cursor: os três abertos. */
+.guia-num {
+  color: var(--terracotta);
+}
+.guia-titulo {
+  color: var(--navy);
+}
+.guia-corpo {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.guia-linha {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  height: 2px;
+  width: 100%;
+  background: var(--terracotta);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+@media (min-width: 1024px) and (hover: hover) {
+  .guia-num,
+  .guia-titulo {
+    color: #776c63; /* pedra: 4,6:1 no papel */
+    transition: color 0.5s ease-out;
+  }
+  .guia-item[data-aberto] .guia-num {
+    color: var(--terracotta);
+  }
+  .guia-item[data-aberto] .guia-titulo {
+    color: var(--navy);
+  }
+  .guia-corpo {
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.3s ease-out;
+  }
+  .guia-item[data-aberto] .guia-corpo {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    transition:
+      grid-template-rows 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.5s ease-out 0.15s;
+  }
+  .guia-linha {
+    transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .guia-item[data-aberto] .guia-linha {
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guia-corpo,
+  .guia-linha {
+    transition: none !important;
   }
 }

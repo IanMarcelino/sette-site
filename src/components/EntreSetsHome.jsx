@@ -1,16 +1,14 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Figuras from './entre-sets/Figuras'
-import LinhaArtigo from './entre-sets/LinhaArtigo'
-import { ARTIGOS, CAMINHO_ENTRE_SETS } from '../data/artigos'
+import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos'
 
 /**
- * Entre Sets na Home.
+ * O guia do jogador na Home (os artigos da seção Entre Sets).
  *
- * Mostra os artigos que servem a quem ainda não conhece o clube, um de padel e
- * dois de tênis. A capa é a do padel de propósito: a Home já aparece nas buscas
- * de padel em Fortaleza, e aqui é onde ela passa a ter o que dizer sobre ele.
- * Ela muda com o artigo sob o cursor, como na página da seção.
+ * Três artigos para quem ainda não conhece o clube, um de padel e dois de tênis.
+ * No computador um fica aberto por vez, no cursor e no foco: o título acende, o
+ * resumo desce e a aquarela ao lado troca. No toque os três já vêm abertos.
  */
 const ESCOLHIDOS = [
   'primeira-partida-de-padel',
@@ -19,49 +17,82 @@ const ESCOLHIDOS = [
 ].map((slug) => ARTIGOS.find((a) => a.slug === slug))
 
 export default function EntreSetsHome() {
-  const [ativo, setAtivo] = useState(ESCOLHIDOS[0])
+  const [ativo, setAtivo] = useState(0)
 
   return (
-    <section className="bg-paper py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        <div className="lg:col-span-5 order-2 lg:order-1 flex justify-center">
+    <section className="guia bg-paper py-20 sm:py-28 px-6 sm:px-10 overflow-hidden">
+      <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 lg:mb-16">
+        <div>
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
+            Dicas e respostas
+          </span>
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+            Guia do jogador
+          </h2>
+        </div>
+        <p className="text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
+          O que saber antes da primeira aula de tênis ou da primeira partida de padel em Fortaleza.
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+        <div className="hidden lg:flex lg:col-span-5 justify-center">
           <Figuras
             nomes={ESCOLHIDOS.map((a) => a.capa)}
-            ativa={ativo.capa}
-            sizes="(min-width: 1024px) 400px, 15rem"
-            className="w-full max-w-[15rem] lg:max-w-[24rem] aspect-[1095/1300]"
+            ativa={ESCOLHIDOS[ativo].capa}
+            sizes="480px"
+            className="w-full max-w-[30rem] aspect-[1095/1300]"
           />
         </div>
 
-        <div className="lg:col-span-7 order-1 lg:order-2">
-          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
-            Antes de entrar em quadra
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
-            Entre Sets
-          </h2>
-          <div className="w-12 h-[2px] bg-terracotta my-8" />
-          <p className="text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-lg">
-            O que saber antes da primeira aula de tênis ou da primeira partida de
-            padel em Fortaleza.
-          </p>
-
-          <ul className="mt-10 border-t border-paper-ink/25">
-            {ESCOLHIDOS.map((a) => (
-              <LinhaArtigo key={a.slug} artigo={a} onAtivar={() => setAtivo(a)} nivel="h3" resumo={false} />
-            ))}
-          </ul>
-
-          <p className="mt-5 text-sm sm:text-base font-light font-body">
-            <Link
-              to={CAMINHO_ENTRE_SETS}
-              className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
-            >
-              Ver todos os artigos
-            </Link>
-          </p>
-        </div>
+        <ol className="lg:col-span-7 border-t border-paper-ink/25">
+          {ESCOLHIDOS.map((a, i) => (
+            <li key={a.slug} className="guia-item relative border-b border-paper-ink/25" data-aberto={ativo === i || undefined}>
+              <Link
+                to={caminhoDoArtigo(a.slug)}
+                onMouseEnter={() => setAtivo(i)}
+                onFocus={() => setAtivo(i)}
+                className="group flex gap-5 sm:gap-8 py-7 sm:py-9 [-webkit-tap-highlight-color:transparent]"
+              >
+                <span aria-hidden="true" className="guia-num font-display font-light text-2xl sm:text-3xl tabular-nums pt-1">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <span className="flex-1 min-w-0">
+                  <h3 className="guia-titulo font-display font-light text-2xl sm:text-4xl leading-tight text-balance">
+                    {a.titulo}
+                  </h3>
+                  <span className="guia-corpo">
+                    <span className="block overflow-hidden">
+                      <span className="block pt-4 text-sm sm:text-base text-paper-ink font-light leading-relaxed font-body max-w-xl">
+                        {a.descricao}
+                      </span>
+                      <span className="flex items-center gap-4 pt-5 text-[0.7rem] tracking-[0.2em] uppercase text-terracotta font-light font-body">
+                        {a.tema} · {a.minutos} min de leitura
+                        <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" className="w-8 h-4 transition-transform duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:transition-none">
+                          <path d="M0 6h23M18 1l5 5-5 5" />
+                        </svg>
+                      </span>
+                    </span>
+                  </span>
+                </span>
+              </Link>
+              <span aria-hidden="true" className="guia-linha" />
+            </li>
+          ))}
+        </ol>
       </div>
+
+      <p className="mt-10 lg:text-right">
+        <Link
+          to={CAMINHO_ENTRE_SETS}
+          className="group inline-flex items-center gap-4 py-3 text-[0.7rem] tracking-ultra-wide uppercase text-terracotta font-light font-body"
+        >
+          Ver o guia completo
+          <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" className="w-8 h-4 transition-transform duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:transition-none">
+            <path d="M0 6h23M18 1l5 5-5 5" />
+          </svg>
+        </Link>
+      </p>
     </section>
   )
 }

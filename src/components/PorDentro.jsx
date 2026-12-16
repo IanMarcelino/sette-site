@@ -6,17 +6,22 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 gsap.registerPlugin(ScrollTrigger)
 
 const arquivos = import.meta.glob('../assets/fotos/*.{avif,webp}', { eager: true, import: 'default' })
-const foto = (nome, larguras, tipo) =>
-  larguras.map((w) => `${arquivos[`../assets/fotos/${nome}-${w}.${tipo}`]} ${w}w`).join(', ')
+const projeto = import.meta.glob('../assets/carousel-[234].{avif,webp}', { eager: true, import: 'default' })
+
+// Fotografia do clube (várias larguras) ou imagem do projeto (uma só, 2400px).
+const fontes = (f, tipo) =>
+  f.projeto
+    ? projeto[`../assets/${f.projeto}.${tipo}`]
+    : f.l.map((w) => `${arquivos[`../assets/fotos/${f.nome}-${w}.${tipo}`]} ${w}w`).join(', ')
 
 // `r` é largura ÷ altura do arquivo: é ela que dá a largura do quadro.
 const FOTOS = [
-  { nome: 'rede', l: [1000, 1800], r: 1800 / 1019, titulo: 'Quadra de saibro', texto: 'Coberta e iluminada: joga-se cedo de manhã e à noite.', alt: 'Rede de uma quadra de saibro coberta, com o nome Sette na lona ao fundo' },
-  { nome: 'lounge', l: [600, 1000], r: 1000 / 1386, titulo: 'Lounge', texto: 'Sofá, sombra e a quadra do outro lado do vidro.', alt: 'Lounge do clube com sofás e janela para a quadra' },
+  { projeto: 'carousel-2', nome: 'social', r: 2400 / 1340, titulo: 'Área social', texto: 'Mesas ao lado das quadras de padel, para o tempo entre uma partida e outra.', alt: 'Área social com mesas de madeira ao lado de uma quadra de padel, cercada de palmeiras' },
+  { projeto: 'carousel-3', nome: 'lounge3d', r: 2400 / 1340, titulo: 'Lounge', texto: 'Sombra, sofá e conversa. O clube fora da quadra.', alt: 'Lounge com sofás verdes, mesa de pedra e vista para as quadras' },
   { nome: 'raquetes', l: [1000, 1800], r: 1800 / 1013, titulo: 'Parede de raquetes', texto: 'A história do jogo, em madeira.', alt: 'Raquetes antigas de madeira penduradas numa parede de madeira' },
+  { projeto: 'carousel-4', nome: 'padel3d', r: 2400 / 1339, titulo: 'Quadras de padel', texto: 'Duas quadras com paredes de vidro e grama sintética.', alt: 'Quadra de padel com grama sintética e paredes de vidro' },
+  { nome: 'lounge', l: [600, 1000], r: 1000 / 1386, titulo: 'Vista para a quadra', texto: 'Do lounge, o jogo continua do outro lado do vidro.', alt: 'Lounge do clube à noite, com janela para a quadra de saibro' },
   { nome: 'vestiario', l: [600, 1000], r: 1000 / 1386, titulo: 'Vestiários', texto: 'Armários numerados, à meia-luz.', alt: 'Vestiário com armários escuros numerados e dois bancos' },
-  { nome: 'pergola', l: [600, 1000], r: 1000 / 1386, titulo: 'Bar e área social', texto: 'Mesas sob a pérgola, entre uma partida e outra.', alt: 'Área social com mesas e cadeiras sob uma pérgola de madeira' },
-  { nome: 'estar', l: [600, 1000], r: 1000 / 1386, titulo: 'Estar', texto: 'Um canto para esperar a quadra.', alt: 'Poltronas de madeira e painel decorativo redondo na parede' },
 ]
 
 /**
@@ -93,16 +98,16 @@ export default function PorDentro() {
           <figure key={f.nome} className="pordentro-foto flex-shrink-0 snap-start" style={{ '--r': f.r }}>
             <div className="overflow-hidden bg-sand">
               <picture>
-                <source srcSet={foto(f.nome, f.l, 'avif')} sizes={f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'} type="image/avif" />
+                <source srcSet={fontes(f, 'avif')} sizes={f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'} type="image/avif" />
                 <img
-                  srcSet={foto(f.nome, f.l, 'webp')}
-                  sizes={f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'}
-                  src={arquivos[`../assets/fotos/${f.nome}-${f.l[1]}.webp`]}
+                  srcSet={f.projeto ? undefined : fontes(f, 'webp')}
+                  sizes={f.projeto ? undefined : f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'}
+                  src={f.projeto ? fontes(f, 'webp') : arquivos[`../assets/fotos/${f.nome}-${f.l[1]}.webp`]}
                   alt={f.alt}
                   loading="lazy"
                   decoding="async"
-                  width={f.l[1]}
-                  height={Math.round(f.l[1] / f.r)}
+                  width={f.projeto ? 2400 : f.l[1]}
+                  height={Math.round((f.projeto ? 2400 : f.l[1]) / f.r)}
                   className="block w-full h-full object-cover"
                   draggable={false}
                 />

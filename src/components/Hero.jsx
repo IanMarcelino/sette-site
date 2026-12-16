@@ -2,12 +2,12 @@ import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import quadra2400Avif from '../assets/fotos/quadra-2400.avif'
-import quadra2400Webp from '../assets/fotos/quadra-2400.webp'
-import quadra1400Avif from '../assets/fotos/quadra-1400.avif'
-import quadra1400Webp from '../assets/fotos/quadra-1400.webp'
-import retratoAvif from '../assets/fotos/quadra-retrato-900.avif'
-import retratoWebp from '../assets/fotos/quadra-retrato-900.webp'
+// A quadra de saibro ao anoitecer, na imagem do projeto de arquitetura: é a que
+// melhor mostra o clube inteiro, da cobertura ao bar.
+import paisagemAvif from '../assets/carousel-1.avif'
+import paisagemWebp from '../assets/carousel-1.webp'
+import retratoAvif from '../assets/carousel-1-retrato.avif'
+import retratoWebp from '../assets/carousel-1-retrato.webp'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -78,13 +78,13 @@ export default function Hero() {
             <picture className="contents">
               <source media="(orientation: portrait)" srcSet={retratoAvif} type="image/avif" />
               <source media="(orientation: portrait)" srcSet={retratoWebp} type="image/webp" />
-              <source srcSet={`${quadra1400Avif} 1400w, ${quadra2400Avif} 2400w`} sizes="100vw" type="image/avif" />
-              <source srcSet={`${quadra1400Webp} 1400w, ${quadra2400Webp} 2400w`} sizes="100vw" type="image/webp" />
+              <source srcSet={paisagemAvif} type="image/avif" />
+              <source srcSet={paisagemWebp} type="image/webp" />
               <img
-                src={quadra2400Webp}
-                alt="Quadra de saibro coberta do Sette Racket Club, com a rede e o nome do clube ao fundo"
+                src={paisagemWebp}
+                alt="Quadra de saibro coberta do Sette Racket Club ao anoitecer, com o bar e a área social ao lado"
                 width={2400}
-                height={1358}
+                height={1340}
                 fetchpriority="high"
                 decoding="async"
                 className="abre-foto-in"
