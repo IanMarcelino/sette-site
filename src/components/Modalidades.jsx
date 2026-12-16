@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../hooks/useScrollReveal'
@@ -7,9 +8,15 @@ import padel from '../assets/padel.webp'
 import clube from '../assets/clube.webp'
 import lifestyle from '../assets/lifestyle.webp'
 
+// `foco` diz qual trecho da foto fica à vista quando ela é maior que o painel.
+// Na horizontal, o ponto (0 a 1) que fica no meio: a bola, a raquete, o brasão,
+// o rosto. Na vertical, de 0 (mostra o topo) a 1 (mostra a base), escolhido para
+// o assunto ficar acima do texto.
 const modalidades = [
   {
     img: tenis,
+    lado: 1100,
+    foco: [0.74, 1],
     label: 'Tênis',
     desc: 'Quadras de saibro em padrão internacional e aulas com professores certificados, da iniciação à competição.',
     // Leva às aulas, não às quadras: aula de tênis é o centro da oferta.
@@ -17,88 +24,140 @@ const modalidades = [
   },
   {
     img: padel,
+    lado: 1100,
+    foco: [0.64, 0.95],
     label: 'Padel',
     desc: 'Duas quadras de padel no Papicu, com paredes de vidro e grama sintética. Reserva pelo app, sem precisar ser membro.',
     to: '/o-espaco#padel',
   },
   {
     img: clube,
+    lado: 1100,
+    foco: [0.5, 0.9],
     label: 'O Clube',
     desc: 'Uma marca construída com propósito — o símbolo que representa o ciclo do jogo, gravado no saibro.',
     to: '/o-clube',
   },
   {
     img: lifestyle,
+    lado: 1291,
+    foco: [0.46, 0.12],
     label: 'Lifestyle',
     desc: 'Convívio e encontro: o clube continua depois que a partida acaba.',
     to: '/experiencia',
   },
 ]
 
-const container = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }
-const item = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.25, 0.1, 0.25, 1] } },
-}
+// Tempo que o cursor precisa parar num painel antes de ele abrir. Sem isso,
+// atravessar a faixa a caminho de outra coisa abre os quatro em sequência.
+const ESPERA_CURSOR = 90
 
+/**
+ * As quatro portas do clube, de borda a borda.
+ *
+ * No computador os painéis dividem a largura da tela e um fica aberto por vez,
+ * no cursor e no foco do teclado. O painel que abre só cresce, nunca sai de
+ * baixo do cursor. No toque não existe cursor, então nada fica escondido: os
+ * quatro aparecem inteiros, com o texto à vista. O desenho mora em `.partes`,
+ * no index.css.
+ */
 export default function Modalidades() {
   const [ref, controls] = useScrollReveal(0.1)
+  const faixa = useRef(null)
+  const espera = useRef(null)
+  // O HTML do build já sai com o primeiro aberto: sem JavaScript a faixa
+  // continua completa.
+  const [aberto, setAberto] = useState(0)
+
+  // A faixa chega dividida em quatro partes iguais e a primeira se abre diante
+  // de quem rolou até aqui. É o que mostra, sem instrução, que ela se move.
+  useEffect(() => {
+    const el = faixa.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight) return
+
+    setAberto(null)
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return
+        setAberto((atual) => atual ?? 0)
+        io.disconnect()
+      },
+      { threshold: 0.45 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => () => clearTimeout(espera.current), [])
+
+  const abrirNoCursor = (i) => {
+    clearTimeout(espera.current)
+    espera.current = setTimeout(() => setAberto(i), ESPERA_CURSOR)
+  }
 
   return (
-    <section className="py-16 sm:py-28 md:py-40 px-6 bg-navy relative overflow-hidden" ref={ref}>
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={controls}
-          variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.2 } } }}
-          className="text-center mb-16 sm:mb-20"
-        >
-          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
-            O universo Sette
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream text-balance">
-            O clube em quatro partes
-          </h2>
-          <div className="mx-auto mt-8 w-16 h-[2px] bg-terracotta-on-dark" />
-        </motion.div>
+    <section className="bg-navy relative overflow-hidden" ref={ref}>
+      <motion.div
+        initial={{ opacity: 0, y: 30 }}
+        animate={controls}
+        variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1, delay: 0.2 } } }}
+        className="text-center px-6 pt-20 pb-12 sm:pt-24 sm:pb-14"
+      >
+        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-5">
+          O universo Sette
+        </span>
+        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream text-balance">
+          O clube em quatro partes
+        </h2>
+      </motion.div>
 
-        <motion.div
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8"
-          variants={container}
-          initial="hidden"
-          animate={controls}
-        >
-          {modalidades.map((m) => (
-            <motion.div key={m.label} variants={item}>
-              <Link
-                to={m.to}
-                className="group block relative overflow-hidden border border-cream/20 hover:border-terracotta-on-dark/60 transition-colors duration-500"
-              >
-                <div className="relative aspect-[4/5] overflow-hidden">
-                  <img
-                    src={m.img}
-                    alt={m.label}
-                    loading="lazy"
-                    decoding="async"
-                    width={1100}
-                    height={1100}
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent" />
+      <ul ref={faixa} className="partes" onMouseLeave={() => clearTimeout(espera.current)}>
+        {modalidades.map((m, i) => (
+          <li key={m.label} className="parte" data-aberta={aberto === i || undefined}>
+            <Link
+              to={m.to}
+              onMouseEnter={() => abrirNoCursor(i)}
+              onFocus={() => setAberto(i)}
+              className="parte-link group"
+            >
+              <img
+                src={m.img}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                width={m.lado}
+                height={m.lado}
+                className="parte-foto"
+                style={{ '--fx': m.foco[0], '--fy': m.foco[1] }}
+              />
+              <span className="parte-veu" aria-hidden="true" />
 
-                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-7">
-                    <div className="w-8 h-[2px] bg-terracotta-on-dark mb-4 transition-all duration-500 group-hover:w-12" />
-                    <h3 className="font-display text-2xl font-light text-cream">{m.label}</h3>
-                    <p className="mt-3 text-xs sm:text-sm text-cream/75 font-light leading-relaxed font-body">
-                      {m.desc}
-                    </p>
-                  </div>
+              <div className="parte-texto">
+                <div className="parte-topo">
+                  <h3 className="parte-nome font-display font-light text-cream">{m.label}</h3>
+                  {/* Seta em traço de 1px, como as de Entre Sets. Fica na linha do
+                      nome, e não no rodapé, para o botão do WhatsApp não cobri-la. */}
+                  <svg
+                    viewBox="0 0 24 12"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1"
+                    aria-hidden="true"
+                    className="parte-seta text-terracotta-on-photo"
+                  >
+                    <path d="M0 6h23M18 1l5 5-5 5" />
+                  </svg>
                 </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
+                <span className="parte-linha bg-terracotta-on-photo" aria-hidden="true" />
+                <p className="parte-desc text-sm sm:text-base text-cream/85 font-light leading-relaxed font-body">
+                  {m.desc}
+                </p>
+              </div>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }

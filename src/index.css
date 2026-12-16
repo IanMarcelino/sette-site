@@ -107,6 +107,207 @@ html {
   background: linear-gradient(90deg, var(--terracotta) 0%, var(--terracotta) 70%, transparent 100%);
 }
 
+/* O clube em quatro partes (Modalidades).
+   Base: celular e qualquer tela sem cursor. Painéis empilhados de borda a
+   borda (dois a dois a partir de 640px), texto sempre à vista. As divisas são
+   linhas de cal de 2px, como as da quadra. */
+.partes {
+  display: grid;
+  gap: 2px;
+  background: var(--sand);
+  border-block: 2px solid var(--sand);
+}
+.parte {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--navy);
+}
+.parte-link {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 23rem;
+  -webkit-tap-highlight-color: transparent;
+}
+/* O painel ocupa a faixa até a borda: o anel de foco entra para dentro, senão
+   o corte do painel o esconde. */
+.parte-link:focus-visible {
+  outline-offset: -8px;
+}
+/* A foto para antes da base e o véu fecha por cima da emenda: o assunto sobe e
+   não disputa com o nome nem com o texto. */
+.parte-foto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: calc(100% - 5rem);
+  object-fit: cover;
+  object-position: calc(var(--fx) * 100%) calc(var(--fy) * 100%);
+}
+.parte-veu {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgb(29, 41, 56) 5rem,
+    rgba(29, 41, 56, 0.8) 42%,
+    rgba(29, 41, 56, 0.28) 64%,
+    rgba(29, 41, 56, 0.1) 100%
+  );
+}
+.parte-texto {
+  position: relative;
+  width: 100%;
+  padding: 1.5rem;
+}
+.parte-nome {
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+.parte-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.parte-seta {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 1rem;
+}
+.parte-linha {
+  display: block;
+  height: 2px;
+  margin: 1rem 0;
+}
+.parte-desc {
+  max-width: 28rem;
+  text-wrap: pretty;
+}
+
+@media (min-width: 640px) {
+  .partes {
+    grid-template-columns: 1fr 1fr;
+  }
+  .parte-link {
+    min-height: 26rem;
+  }
+  .parte-texto {
+    padding: 2.5rem;
+  }
+}
+
+/* Com cursor e largura de computador os quatro dividem uma faixa só. */
+@media (min-width: 1024px) and (hover: hover) {
+  .partes {
+    --abre: 2.4; /* quanto o painel aberto vale em relação aos outros */
+    /* O título e a faixa cabem juntos numa tela. */
+    --alto: clamp(28rem, calc(100svh - 15rem), 54rem);
+    /* Lado da foto: o maior espaço que o painel chega a ocupar. Fixo, para a
+       foto não mudar de escala enquanto o painel abre; só a janela se move. */
+    --foto: max(var(--alto), calc(100vw * 2.4 / 5.4));
+    display: flex;
+    height: var(--alto);
+  }
+  .parte {
+    flex: 1 1 0%;
+    transition: flex-grow 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .parte[data-aberta] {
+    flex-grow: var(--abre);
+  }
+  .parte-link {
+    min-height: 0;
+  }
+  .parte-foto {
+    inset: auto;
+    max-width: none;
+    width: var(--foto);
+    height: var(--foto);
+    top: calc((var(--alto) - var(--foto)) * var(--fy));
+    left: clamp(100% - var(--foto), 50% - var(--fx) * var(--foto), 0px);
+  }
+  /* Paradas em rem, não em %: o texto tem altura fixa, e em janela baixa o véu
+     em porcentagem ficava ralo atrás do nome. */
+  .parte-veu {
+    background: linear-gradient(
+      to top,
+      rgba(29, 41, 56, 0.94) 0%,
+      rgba(29, 41, 56, 0.86) 11rem,
+      rgba(29, 41, 56, 0.28) 21rem,
+      rgba(29, 41, 56, 0.1) 100%
+    );
+  }
+  /* Segundo véu, só nos fechados: sai quando o painel abre. */
+  .parte-veu::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(29, 41, 56, 0.28);
+    transition: opacity 0.6s ease-out;
+  }
+  .parte[data-aberta] .parte-veu::after {
+    opacity: 0;
+  }
+  .parte-texto {
+    --miolo: calc((100vw - 6px) * 2.4 / 5.4 - 5rem);
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 12.5rem;
+    padding: 0 2.5rem;
+  }
+  /* Nome, seta, linha e texto têm a largura do painel ABERTO, não do painel:
+     já nascem no lugar certo e nada se rearruma durante a abertura. */
+  .parte-topo,
+  .parte-linha {
+    width: var(--miolo);
+  }
+  /* Fechado, o nome desce para perto da base, ainda acima do botão flutuante
+     do WhatsApp; abrir o faz subir e cede lugar ao texto. */
+  .parte-nome {
+    font-size: 3rem;
+    white-space: nowrap;
+    transform: translateY(3.5rem) scale(0.72);
+    transform-origin: left bottom;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .parte[data-aberta] .parte-nome {
+    transform: none;
+  }
+  .parte-linha {
+    margin: 1.125rem 0 1.25rem;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .parte[data-aberta] .parte-linha {
+    transform: none;
+  }
+  .parte-desc {
+    width: min(28rem, var(--miolo));
+  }
+  .parte-desc,
+  .parte-seta {
+    opacity: 0;
+    transition: opacity 0.15s ease-out;
+  }
+  .parte[data-aberta] .parte-desc,
+  .parte[data-aberta] .parte-seta {
+    opacity: 1;
+    transition: opacity 0.5s ease-out 0.25s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parte,
+  .parte-nome,
+  .parte-linha {
+    transition: none;
+  }
+}
+
 /* Movimento reduzido.
    Deliberadamente NÃO é um `animation: none !important` global — isso mataria o
    feedback de hover e foco junto com o resto. O que sai aqui é só o que causa
