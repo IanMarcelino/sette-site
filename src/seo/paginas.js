@@ -63,7 +63,7 @@ export const PAGINAS = [
     descricao:
       'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo app.',
     prioridade: 1.0,
-    fonte: ['src/pages/Home.jsx', 'src/components/Hero.jsx'],
+    fonte: ['src/pages/Home.jsx', 'src/components/Hero.jsx', 'src/components/Modalidades.jsx'],
   },
   {
     caminho: '/aulas-de-tenis',
@@ -93,7 +93,7 @@ export const PAGINAS = [
     descricao:
       'Oito quadras de tênis no saibro e de padel no Papicu, em Fortaleza, com lounge, bar, área VIP e 25 vagas de estacionamento. Conheça o projeto do Sette.',
     prioridade: 0.8,
-    fonte: ['src/pages/OEspaco.jsx'],
+    fonte: ['src/pages/OEspaco.jsx', 'src/components/espaco', 'src/data/espacos.js'],
   },
   {
     caminho: '/experiencia',
@@ -102,7 +102,7 @@ export const PAGINAS = [
     descricao:
       'Torneios internos com ranking e premiação, clínicas e workshops com profissionais convidados e encontros no lounge. A rotina do Sette Racket Club.',
     prioridade: 0.7,
-    fonte: ['src/pages/Experiencia.jsx'],
+    fonte: ['src/pages/Experiencia.jsx', 'src/components/experiencia', 'src/data/tempos.js'],
   },
   {
     caminho: '/contato',

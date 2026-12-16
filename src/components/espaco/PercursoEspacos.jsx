@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { espacos } from '../../data/espacos'
 import { useMovimentoReduzido } from '../../hooks/useMovimentoReduzido'
@@ -50,6 +51,28 @@ function Cabecalho({ espaco }) {
   )
 }
 
+/** Como se entra em quadra, e para onde ir depois. Só tênis e padel têm. */
+function Acesso({ espaco }) {
+  if (!espaco.acesso) return null
+  return (
+    <div className="mt-5 max-w-md font-body font-light text-base sm:text-lg text-paper-ink leading-relaxed">
+      <p>{espaco.acesso}</p>
+      <ul className="mt-5 flex flex-col items-start gap-1 text-sm sm:text-base">
+        {espaco.links.map((l) => (
+          <li key={l.to}>
+            <Link
+              to={l.to}
+              className="inline-block py-1.5 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+            >
+              {l.rotulo}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 /** Um bloco de texto do percurso. Avisa quando entra na faixa central da tela. */
 function Parada({ espaco, indice, onAtivar, ultimo }) {
   const ref = useRef(null)
@@ -78,6 +101,8 @@ function Parada({ espaco, indice, onAtivar, ultimo }) {
       <p className="mt-6 text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
         {espaco.texto}
       </p>
+
+      <Acesso espaco={espaco} />
     </div>
   )
 }
@@ -155,6 +180,7 @@ function PercursoEmpilhado() {
           <p className="mt-4 text-base text-paper-ink font-light leading-relaxed font-body">
             {e.texto}
           </p>
+          <Acesso espaco={e} />
         </article>
       ))}
     </div>

@@ -12,15 +12,14 @@ const modalidades = [
     img: tenis,
     label: 'Tênis',
     desc: 'Quadras de saibro em padrão internacional e aulas com professores certificados, da iniciação à competição.',
-    // Leva às aulas, não às quadras: aula de tênis é o centro da oferta, e o
-    // card de Padel já aponta para O Espaço.
+    // Leva às aulas, não às quadras: aula de tênis é o centro da oferta.
     to: '/aulas-de-tenis',
   },
   {
     img: padel,
     label: 'Padel',
-    desc: 'Estrutura profissional com grama sintética de última geração e iluminação de alto rendimento.',
-    to: '/o-espaco',
+    desc: 'Duas quadras de padel no Papicu, com paredes de vidro e grama sintética. Reserva pelo app, sem precisar ser membro.',
+    to: '/o-espaco#padel',
   },
   {
     img: clube,
