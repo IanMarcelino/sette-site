@@ -57,12 +57,12 @@ function Acesso({ espaco }) {
   return (
     <div className="mt-5 max-w-md font-body font-light text-base sm:text-lg text-paper-ink leading-relaxed">
       <p>{espaco.acesso}</p>
-      <ul className="mt-5 flex flex-col items-start gap-1 text-sm sm:text-base">
+      <ul className="mt-2 flex flex-col items-start text-sm sm:text-base">
         {espaco.links.map((l) => (
           <li key={l.to}>
             <Link
               to={l.to}
-              className="inline-block py-1.5 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+              className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
             >
               {l.rotulo}
             </Link>

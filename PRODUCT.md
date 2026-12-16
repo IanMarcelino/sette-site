@@ -43,7 +43,7 @@ O modelo de acesso é o que um clube vizinho não copia de graça: **aberto ao p
 
 **Modalidades:** Tênis (saibro) e Padel. Somente essas duas. Beach Tennis chegou a aparecer no site e foi removido em agosto de 2026 por não existir no clube — não reintroduzir sem confirmação.
 
-**Estrutura confirmada:** 8 quadras · 25 vagas de estacionamento · 1 área VIP · lounge e área social · bar e gastronomia.
+**Estrutura confirmada:** 8 quadras (seis de tênis no saibro e duas de padel, com paredes de vidro e grama sintética) · 25 vagas de estacionamento · 1 área VIP · lounge e área social · bar e gastronomia.
 
 **Programação:** torneios internos entre membros com ranking e premiação, clínicas e workshops com profissionais convidados, encontros sociais no lounge.
 

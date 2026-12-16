@@ -37,6 +37,9 @@ export default function PorQueSaibro() {
         </div>
 
         <div className="lg:col-span-6">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+            O piso
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
             Por que aprender tênis no saibro
           </h2>
@@ -50,10 +53,10 @@ export default function PorQueSaibro() {
             Para quem está começando, são mais bolas em jogo. Para quem já joga,
             é o piso que ensina a construir o ponto em vez de apressar o fim.
           </p>
-          <p className="mt-8 text-sm sm:text-base font-light font-body">
+          <p className="mt-5 text-sm sm:text-base font-light font-body">
             <Link
               to="/o-espaco"
-              className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+              className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
             >
               Conheça as seis quadras de saibro do Sette
             </Link>

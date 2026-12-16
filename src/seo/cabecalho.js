@@ -16,6 +16,7 @@ import { elenco } from '../data/elenco.js'
 /** Tags <meta> da página, como pares [atributo, chave, conteúdo]. */
 export function metasDaPagina(pagina) {
   const url = urlDe(pagina.caminho)
+  const imagem = pagina.imagem ?? IMAGEM_PADRAO
   const robots =
     pagina.indexar === false
       ? 'noindex, follow'
@@ -33,14 +34,14 @@ export function metasDaPagina(pagina) {
       ['property', 'og:url', url],
       ['property', 'og:title', pagina.titulo],
       ['property', 'og:description', pagina.descricao],
-      ['property', 'og:image', IMAGEM_PADRAO.url],
-      ['property', 'og:image:width', String(IMAGEM_PADRAO.largura)],
-      ['property', 'og:image:height', String(IMAGEM_PADRAO.altura)],
-      ['property', 'og:image:alt', IMAGEM_PADRAO.alt],
+      ['property', 'og:image', imagem.url],
+      ['property', 'og:image:width', String(imagem.largura)],
+      ['property', 'og:image:height', String(imagem.altura)],
+      ['property', 'og:image:alt', imagem.alt],
       ['name', 'twitter:card', 'summary_large_image'],
       ['name', 'twitter:title', pagina.titulo],
       ['name', 'twitter:description', pagina.descricao],
-      ['name', 'twitter:image', IMAGEM_PADRAO.url],
+      ['name', 'twitter:image', imagem.url],
     ],
   }
 }
@@ -200,7 +201,7 @@ function paginaWeb(pagina) {
     inLanguage: 'pt-BR',
     isPartOf: { '@id': ID_SITE },
     about: { '@id': ID_CLUBE },
-    primaryImageOfPage: { '@type': 'ImageObject', url: IMAGEM_PADRAO.url },
+    primaryImageOfPage: { '@type': 'ImageObject', url: (pagina.imagem ?? IMAGEM_PADRAO).url },
   }
   // Numa FAQPage, as perguntas são a entidade principal da página.
   if (lista) p.mainEntity = perguntas(lista)
@@ -219,7 +220,7 @@ function artigoEntreSets(pagina) {
     datePublished: data,
     dateModified: atualizado,
     inLanguage: 'pt-BR',
-    image: IMAGEM_PADRAO.url,
+    image: pagina.imagem.url,
     author: { '@id': ID_CLUBE },
     publisher: { '@id': ID_CLUBE },
     mainEntityOfPage: { '@id': `${url}#pagina` },

@@ -13,7 +13,7 @@ const PUBLICOS = [
   {
     titulo: 'Para quem nunca jogou',
     texto:
-      'Não é preciso saber jogar para marcar a primeira aula. O começo é segurar a raquete, acertar a bola e entender a quadra. Aula individual dá atenção inteira a quem está começando; em grupo, você aprende com gente no mesmo ponto.',
+      'Não é preciso saber jogar para marcar a primeira aula. O começo é segurar a raquete, acertar a bola e entender a quadra. Aula individual dá atenção inteira a quem está começando; em grupo, você divide a quadra com outros alunos.',
     link: { to: '/entre-sets/como-comecar-no-tenis', rotulo: 'O que levar na primeira aula' },
   },
   {
@@ -40,6 +40,9 @@ export default function ParaQuem() {
         variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1 } } }}
       >
         <div className="lg:col-span-4">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+            Para quem é
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
             Do primeiro contato à competição
           </h2>
@@ -55,10 +58,10 @@ export default function ParaQuem() {
               <div className="sm:col-span-7 text-sm sm:text-base text-stone font-light leading-relaxed font-body">
                 <p>{p.texto}</p>
                 {p.link && (
-                  <p className="mt-3">
+                  <p className="mt-1">
                     <Link
                       to={p.link.to}
-                      className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+                      className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
                     >
                       {p.link.rotulo}
                     </Link>

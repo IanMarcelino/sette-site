@@ -88,6 +88,9 @@ function Momentos() {
   return (
     <section className="bg-cream py-20 sm:py-28 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
+        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+          Artigos
+        </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
           Em que ponto do jogo você está?
         </h2>
@@ -140,6 +143,9 @@ function Respostas() {
   return (
     <section className="bg-warm py-20 sm:py-28 px-6 sm:px-10 lg:px-16">
       <div className="max-w-7xl mx-auto">
+        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+          Em duas linhas
+        </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
           Respostas curtas
         </h2>
@@ -155,8 +161,8 @@ function Respostas() {
                     <dt className="font-display text-xl font-light text-navy leading-snug text-balance">{i.pergunta}</dt>
                     <dd className="mt-2 text-sm sm:text-base text-stone font-light leading-relaxed font-body max-w-lg">
                       <p>{i.resposta}</p>
-                      <p className="mt-2">
-                        <Link to={i.link.to} className={`inline-block py-1 ${LINK}`}>
+                      <p>
+                        <Link to={i.link.to} className={`inline-block py-3 ${LINK}`}>
                           {i.link.rotulo}
                         </Link>
                       </p>

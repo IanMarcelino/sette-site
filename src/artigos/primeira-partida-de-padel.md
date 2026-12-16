@@ -14,11 +14,11 @@ No Sette, a reserva é pelo app do clube, gratuito para iPhone e Android. É nel
 2. Veja os horários livres e reserve.
 3. Avise o grupo e chegue um pouco antes, para aquecer fora da quadra.
 
-No fim da tarde o calor de Fortaleza dá uma trégua. Se quiser esse horário, olhe o app com alguns dias de antecedência.
+No fim da tarde o calor de Fortaleza dá uma trégua. Os horários livres aparecem no app.
 
 ## O que levar
 
-- **Calçado de quadra.** Tênis de corrida até serve para experimentar, mas a sola alta segura mal as mudanças de lado. Se for jogar sempre, vale ter um próprio.
+- **Calçado de quadra.** Tênis de corrida até serve para experimentar, mas a sola alta segura mal as mudanças de lado. Se for jogar sempre, use um calçado de quadra.
 - **Roupa leve**, que seque rápido.
 - **Água.** Uma garrafa por pessoa é pouco no calor daqui.
 - **Raquete e bolas.** Se o grupo não tem, [pergunte ao clube](/contato) antes se há para usar no dia.
@@ -26,8 +26,8 @@ No fim da tarde o calor de Fortaleza dá uma trégua. Se quiser esse horário, o
 ## As cinco regras que bastam para começar
 
 1. O saque é por baixo, na diagonal, com a bola batida na altura da cintura ou abaixo.
-2. A bola tem de quicar no chão antes de tocar a parede.
-3. Depois de quicar, ela pode bater no vidro e continuar em jogo.
+2. A bola tem de quicar no chão antes de tocar a parede do outro lado.
+3. Depois de quicar do seu lado, ela pode bater no vidro e continuar em jogo.
 4. Só pode quicar uma vez de cada lado.
 5. A contagem é a do tênis: 15, 30, 40 e game.
 

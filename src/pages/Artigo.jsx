@@ -43,10 +43,10 @@ export default function Artigo({ slug, texto }) {
           <div className="absolute top-0 left-0 w-full h-[2px] bg-terracotta z-10" />
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center px-6 sm:px-10 pt-32 pb-12 sm:pt-36 sm:pb-16 lg:pb-20">
             <div className="lg:col-span-8">
-              <p className="text-sm text-paper-ink font-light font-body mb-7">
+              <p className="text-sm text-paper-ink font-light font-body mb-4">
                 <Link
                   to={CAMINHO_ENTRE_SETS}
-                  className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+                  className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
                 >
                   Entre Sets
                 </Link>
@@ -103,6 +103,9 @@ export default function Artigo({ slug, texto }) {
         <Grain />
         <div className="absolute top-0 left-0 w-full h-[2px] bg-terracotta" />
         <div className="relative z-10 max-w-3xl mx-auto text-center">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-8">
+            Próximo passo
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream leading-snug text-balance">
             {acao.titulo}
           </h2>

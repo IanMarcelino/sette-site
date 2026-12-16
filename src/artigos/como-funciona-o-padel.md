@@ -14,6 +14,8 @@ O saque é sempre por baixo:
 2. Bate nela na altura da cintura ou abaixo.
 3. Manda na diagonal, para o quadrado de saque do outro lado.
 
+A bola tem de quicar dentro do quadrado. Se depois do quique ela tocar o vidro, vale; se tocar a grade, é falta.
+
 São duas tentativas, como no tênis. Errou as duas, o ponto é da outra dupla.
 
 ## Como a parede entra no jogo
@@ -31,7 +33,7 @@ A regra cabe numa frase: **primeiro o chão, depois a parede.**
 
 A contagem é a do tênis: 15, 30, 40 e game. Ganha o set quem fizer seis games com dois de vantagem; em 6 a 6, decide-se no tie-break. A partida vai a quem vencer dois sets.
 
-O que varia é o empate em 40 a 40. A regra oficial de 2026 aceita três formatos, e as duplas combinam antes de começar:
+O que varia é o empate em 40 a 40. A regra oficial de 2026 aceita três formatos. Combinem qual vai valer antes de começar:
 
 | Formato | O que acontece no 40 a 40 |
 |---|---|
@@ -55,4 +57,4 @@ Quem nunca jogou nenhum dos dois costuma trocar bola mais cedo no padel: a quadr
 
 Roupa leve, calçado de quadra e água. A raquete de padel é própria, mais curta que a de tênis, e tem uma cordinha que fica presa ao pulso durante o jogo.
 
-No Sette são [duas quadras de padel](/o-espaco), no Papicu, em Fortaleza. Não é preciso ser membro: junte quatro pessoas e [reserve pelo app](/contato#app-sette). Se for a sua estreia, leia antes [como é a primeira partida](/entre-sets/primeira-partida-de-padel-em-fortaleza).
+No Sette são [duas quadras de padel](/o-espaco), no Papicu, em Fortaleza. Não é preciso ser membro: junte quatro pessoas e [reserve pelo app](/contato#app-sette). Se for a sua estreia, leia antes [como é a primeira partida](/entre-sets/primeira-partida-de-padel).

@@ -34,7 +34,7 @@ export const RESPOSTAS = [
       {
         pergunta: 'Quantas pessoas preciso para jogar padel?',
         resposta: 'Quatro. O padel se joga em duplas, dois de cada lado da rede.',
-        link: { to: artigo('primeira-partida-de-padel-em-fortaleza'), rotulo: 'Como marcar a primeira partida' },
+        link: { to: artigo('primeira-partida-de-padel'), rotulo: 'Como marcar a primeira partida' },
       },
       {
         pergunta: 'A bola pode bater na parede?',
@@ -44,7 +44,7 @@ export const RESPOSTAS = [
       {
         pergunta: 'Dá para jogar padel com tênis de corrida?',
         resposta: 'Para experimentar, dá. Para jogar sempre, prefira calçado de quadra, que segura melhor as mudanças de lado.',
-        link: { to: artigo('primeira-partida-de-padel-em-fortaleza'), rotulo: 'O que levar' },
+        link: { to: artigo('primeira-partida-de-padel'), rotulo: 'O que levar' },
       },
     ],
   },

@@ -10,7 +10,7 @@ import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos'
  * de padel em Fortaleza, e aqui é onde ela passa a ter o que dizer sobre ele.
  */
 const ESCOLHIDOS = [
-  'primeira-partida-de-padel-em-fortaleza',
+  'primeira-partida-de-padel',
   'como-comecar-no-tenis',
   'com-que-idade-a-crianca-pode-comecar-no-tenis',
 ].map((slug) => ARTIGOS.find((a) => a.slug === slug))
@@ -28,6 +28,9 @@ export default function EntreSetsHome() {
         </div>
 
         <div className="lg:col-span-7 order-1 lg:order-2">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+            Antes de entrar em quadra
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
             Entre Sets
           </h2>
@@ -49,10 +52,10 @@ export default function EntreSetsHome() {
             ))}
           </ul>
 
-          <p className="mt-8 text-sm sm:text-base font-light font-body">
+          <p className="mt-5 text-sm sm:text-base font-light font-body">
             <Link
               to={CAMINHO_ENTRE_SETS}
-              className="inline-block py-1 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
+              className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
             >
               Ver todos os artigos
             </Link>

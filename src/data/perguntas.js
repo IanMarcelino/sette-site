@@ -91,7 +91,7 @@ export const PERGUNTAS_AULAS = [
   {
     pergunta: 'As aulas são individuais ou em grupo?',
     resposta:
-      'Os dois formatos existem. Na aula individual o professor trabalha só com você; na aula em grupo, você divide a quadra com outros alunos. A escolha é feita no agendamento.',
+      'Os dois formatos existem. Na aula individual o professor trabalha só com você; na aula em grupo, você divide a quadra com outros alunos. Diga qual prefere ao agendar.',
   },
   {
     pergunta: 'Tem aula de tênis para crianças?',
@@ -103,7 +103,7 @@ export const PERGUNTAS_AULAS = [
   },
   {
     pergunta: 'Quanto custa uma aula de tênis no Sette?',
-    resposta: `Os valores não são publicados no site. O clube informa pelo WhatsApp ${CLUBE.telefone}, conforme o formato da aula.`,
+    resposta: `Os valores não são publicados no site. O clube informa pelo WhatsApp ${CLUBE.telefone}.`,
   },
   {
     pergunta: 'Em quais dias e horários posso ter aula?',

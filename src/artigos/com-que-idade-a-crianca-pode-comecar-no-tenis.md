@@ -2,7 +2,7 @@ Entre os 4 e os 6 anos, muitas crianças já aproveitam o tênis, desde que a au
 
 ## O que muda conforme a idade
 
-A Federação Internacional de Tênis divide o aprendizado até os 10 anos em três etapas, cada uma com uma bola mais lenta que a amarela e uma quadra de tamanho próprio. As idades são referência, não regra: quem decide a passagem é o professor.
+A Federação Internacional de Tênis divide o aprendizado até os 10 anos em três etapas, cada uma com uma bola mais lenta que a amarela. Nas duas primeiras, a quadra também é menor. As idades são referência, não regra: quem decide a passagem é o professor.
 
 | Etapa | Idade de referência | Bola | Quadra |
 |---|---|---|---|

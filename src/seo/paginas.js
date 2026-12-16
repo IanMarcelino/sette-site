@@ -52,6 +52,12 @@ const paginasDosArtigos = ARTIGOS.map((a) => ({
   descricao: a.descricao,
   prioridade: 0.6,
   fonte: [`src/artigos/${a.slug}.md`],
+  imagem: {
+    url: `${ORIGEM}/og/${a.capa}.jpg`,
+    largura: 1200,
+    altura: 630,
+    alt: `Aquarela do Sette Racket Club para o artigo "${a.titulo}"`,
+  },
   artigo: a,
 }))
 
@@ -70,7 +76,7 @@ export const PAGINAS = [
     nome: 'Aulas de tênis',
     titulo: 'Aulas de tênis em Fortaleza | Sette Racket Club',
     descricao:
-      'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos, com professores certificados pela CBT e ITF. Agende pelo WhatsApp.',
+      'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos. Conheça os professores e suas credenciais e agende pelo WhatsApp.',
     prioridade: 0.9,
     fonte: ['src/pages/AulasDeTenis.jsx', 'src/components/aulas', 'src/data/elenco.js', 'src/data/perguntas.js'],
     blocos: ['perguntas-aulas', 'elenco'],
@@ -84,7 +90,6 @@ export const PAGINAS = [
     prioridade: 0.7,
     fonte: ['src/pages/OClube.jsx', 'src/data/elenco.js', 'src/components/clube/Elenco.jsx'],
     tipo: 'AboutPage',
-    blocos: ['elenco'],
   },
   {
     caminho: '/o-espaco',

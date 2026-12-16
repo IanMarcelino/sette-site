@@ -26,14 +26,18 @@ export default function Professores() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <div className="max-w-2xl mb-12 sm:mb-16">
+          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
+            Elenco
+          </span>
           <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream leading-tight text-balance">
             Os professores de tênis do Sette
           </h2>
           <div className="w-12 h-[2px] bg-terracotta-on-dark/70 my-8" />
           <p className="text-sm sm:text-base text-stone-light/85 font-light leading-relaxed font-body">
-            Quatro professores em quadra e um preparador físico. As
-            certificações são da Confederação Brasileira de Tênis (CBT) e da
-            International Tennis Federation (ITF).
+            Quatro professores em quadra e um preparador físico. Três dos quatro
+            professores têm certificação da Confederação Brasileira de Tênis
+            (CBT) ou da International Tennis Federation (ITF). A ficha de cada
+            um está abaixo.
           </p>
         </div>
 

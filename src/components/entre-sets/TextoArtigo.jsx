@@ -61,19 +61,24 @@ function Linha({ children }) {
 
 const CORPO = 'text-base sm:text-lg text-stone font-light leading-relaxed font-body'
 
-function Tabela({ cabeca, corpo }) {
+function Tabela({ cabeca, corpo, nome }) {
   return (
     // Cabe no celular quebrando linha; se uma tabela for larga demais, rola
     // dentro da própria caixa, nunca a página.
-    <div className="my-10 overflow-x-auto" tabIndex={0} role="region" aria-label="Tabela comparativa">
+    <div className="my-10 overflow-x-auto" tabIndex={0} role="region" aria-label={`Tabela: ${nome}`}>
       <table className="w-full border-collapse text-left font-body font-light text-sm sm:text-base">
         <thead>
           <tr className="border-b border-terracotta">
-            {cabeca.map((c, i) => (
-              <th key={i} scope="col" className="py-3 pr-4 sm:pr-6 font-display font-light text-lg sm:text-xl text-navy">
-                {c}
-              </th>
-            ))}
+            {/* Canto vazio é célula comum: cabeçalho sem texto não nomeia nada. */}
+            {cabeca.map((c, i) =>
+              c ? (
+                <th key={i} scope="col" className="py-3 pr-4 sm:pr-6 font-display font-light text-lg sm:text-xl text-navy">
+                  {c}
+                </th>
+              ) : (
+                <td key={i} />
+              ),
+            )}
           </tr>
         </thead>
         <tbody>
@@ -99,7 +104,10 @@ function Tabela({ cabeca, corpo }) {
 }
 
 export default function TextoArtigo({ children }) {
-  return blocos(children).map((b, i) => {
+  const lista = blocos(children)
+  const secaoDe = (i) => lista.slice(0, i).filter((b) => b.tipo === 'h2').at(-1)?.texto ?? 'comparação'
+
+  return lista.map((b, i) => {
     if (b.tipo === 'h2') {
       return (
         <h2 key={i} id={ancora(b.texto)} className="scroll-mt-28 mt-14 sm:mt-16 mb-5 font-display text-3xl sm:text-4xl font-light text-navy leading-tight text-balance">
@@ -114,7 +122,7 @@ export default function TextoArtigo({ children }) {
         </h3>
       )
     }
-    if (b.tipo === 'tabela') return <Tabela key={i} cabeca={b.cabeca} corpo={b.corpo} />
+    if (b.tipo === 'tabela') return <Tabela key={i} cabeca={b.cabeca} corpo={b.corpo} nome={secaoDe(i)} />
     if (b.tipo === 'ul' || b.tipo === 'ol') {
       const Lista = b.tipo
       return (

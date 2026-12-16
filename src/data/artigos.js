@@ -43,10 +43,10 @@ export const ARTIGOS = [
     acao: 'aula',
   },
   {
-    slug: 'primeira-partida-de-padel-em-fortaleza',
+    slug: 'primeira-partida-de-padel',
     tema: 'Padel',
-    titulo: 'Sua primeira partida de padel em Fortaleza: o que levar e como reservar',
-    tituloBusca: 'Primeira partida de padel em Fortaleza | Sette',
+    titulo: 'Sua primeira partida de padel: o que levar e como marcar',
+    tituloBusca: 'Primeira partida de padel: o que levar | Sette',
     descricao:
       'Quantas pessoas chamar, o que levar, as cinco regras que bastam e como reservar a quadra no Papicu. Para quem nunca jogou padel e quer marcar o jogo.',
     data: '2026-12-16',

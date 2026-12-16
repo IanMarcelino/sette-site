@@ -18,7 +18,7 @@ const PASSOS = [
   },
   {
     titulo: 'Combine o horário',
-    texto: `O clube acerta com você o dia, a hora e o professor. A aula é na ${CLUBE.endereco}, no ${CLUBE.bairro}.`,
+    texto: `O clube acerta com você o dia e a hora. A aula é na ${CLUBE.endereco}, no ${CLUBE.bairro}.`,
   },
 ]
 
@@ -34,6 +34,9 @@ export default function ComoAgendar() {
         animate={controls}
         variants={{ visible: { opacity: 1, y: 0, transition: { duration: 1 } } }}
       >
+        <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
+          Agendamento
+        </span>
         <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
           Como agendar sua aula
         </h2>
