@@ -136,7 +136,7 @@ export default function Hero() {
 
           <motion.p custom={2.3} variants={variants} initial="hidden" animate="visible"
             className="mt-6 baixa:mt-3 text-sm sm:text-base text-stone-light font-light leading-relaxed max-w-md mx-auto font-body">
-            Um clube de raquete pensado para quem valoriza performance, convívio e bom gosto.
+            Um clube de tênis e padel pensado para quem valoriza performance, convívio e bom gosto.
           </motion.p>
 
           {/* A reserva é o objetivo declarado do site, então ela lidera — e desde

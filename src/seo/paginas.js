@@ -69,7 +69,12 @@ export const PAGINAS = [
     descricao:
       'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo app.',
     prioridade: 1.0,
-    fonte: ['src/pages/Home.jsx', 'src/components/Hero.jsx', 'src/components/Modalidades.jsx'],
+    fonte: [
+      'src/pages/Home.jsx',
+      'src/components/Hero.jsx',
+      'src/components/Concept.jsx',
+      'src/components/Modalidades.jsx',
+    ],
   },
   {
     caminho: '/aulas-de-tenis',
