@@ -1,182 +1,126 @@
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import badgeWhite from '../assets/badge-white.svg'
-// Direção de arte por orientação: a vista aérea é retrato e o centro dela é
-// saibro liso, então num viewport landscape o corte entrega um retângulo chapado.
-// A área social é landscape, clara e cheia de estrutura (rede, palmeiras, toldo),
-// então sobrevive ao véu navy — um interior de crepúsculo viraria preto.
-import heroRetratoAvif from '../assets/court-aerial.avif'
-import heroRetratoWebp from '../assets/court-aerial.webp'
-import heroPaisagemAvif from '../assets/carousel-2.avif'
-import heroPaisagemWebp from '../assets/carousel-2.webp'
-import Grain from './Grain'
+import quadra2400Avif from '../assets/fotos/quadra-2400.avif'
+import quadra2400Webp from '../assets/fotos/quadra-2400.webp'
+import quadra1400Avif from '../assets/fotos/quadra-1400.avif'
+import quadra1400Webp from '../assets/fotos/quadra-1400.webp'
+import retratoAvif from '../assets/fotos/quadra-retrato-900.avif'
+import retratoWebp from '../assets/fotos/quadra-retrato-900.webp'
 import { useMovimentoReduzido } from '../hooks/useMovimentoReduzido'
 
-const fade = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.3, duration: 1.2, ease: [0.25, 0.1, 0.25, 1] },
-  }),
-}
+const FATOS = [
+  ['6', 'quadras de tênis no saibro'],
+  ['2', 'quadras de padel'],
+  ['Papicu', 'Fortaleza, Ceará'],
+  ['6h às 23h', 'de segunda a sexta'],
+]
 
-// Sem movimento: a entrada continua existindo, só perde o deslocamento.
-const fadeOnly = {
-  hidden: { opacity: 0 },
-  visible: (i) => ({ opacity: 1, transition: { delay: i * 0.15, duration: 0.5 } }),
-}
+const SUAVE = [0.16, 1, 0.3, 1]
 
+/**
+ * Abertura da Home.
+ *
+ * A fotografia é a página: a quadra coberta do clube, de borda a borda, sem
+ * coluna de texto separada dela. O texto assenta embaixo, à esquerda, na mesma
+ * calha do menu, e a faixa de fatos fecha a tela.
+ */
 export default function Hero() {
   const ref = useRef(null)
   const semMovimento = useMovimentoReduzido()
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ['start start', 'end start'],
-  })
-  const y = useTransform(scrollYProgress, [0, 1], ['0%', '30%'])
-  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
-  const imgScale = useTransform(scrollYProgress, [0, 1], [1, 1.15])
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const escala = useTransform(scrollYProgress, [0, 1], [1, 1.12])
+  const sobe = useTransform(scrollYProgress, [0, 1], ['0%', '18%'])
 
-  const variants = semMovimento ? fadeOnly : fade
-  // Parallax e zoom são exatamente o que incomoda quem tem sensibilidade
-  // vestibular: o conteúdo se move em velocidade diferente do scroll.
-  const parallax = semMovimento ? undefined : { y, opacity }
-  const zoom = semMovimento ? undefined : { scale: imgScale }
+  const entra = (i) =>
+    semMovimento
+      ? { initial: { opacity: 0 }, animate: { opacity: 1 }, transition: { duration: 0.4, delay: i * 0.08 } }
+      : {
+          initial: { opacity: 0, y: 28 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.9, delay: 0.25 + i * 0.12, ease: SUAVE },
+        }
 
   return (
-    // Coluna de verdade, não empilhamento por posicionamento absoluto: o
-    // conteúdo ocupa o espaço que sobra e o indicador vem depois dele. Antes o
-    // indicador era `absolute bottom-8` enquanto o texto era centralizado, e os
-    // dois disputavam o mesmo lugar quando a altura apertava — a 1280x800 o
-    // indicador invadia os botões em 34px, e num celular deitado, em 122px.
-    <section
-      ref={ref}
-      className="relative min-h-svh flex flex-col overflow-hidden bg-navy"
-    >
+    <section ref={ref} className="relative min-h-svh flex flex-col justify-end overflow-hidden bg-navy-deep">
       {/* LCP da página: sem lazy, prioridade alta. */}
-      <motion.div className="absolute inset-0 z-0" style={zoom}>
+      <motion.div
+        className="absolute inset-0 portrait:bottom-[22%]"
+        style={semMovimento ? undefined : { scale: escala }}
+        initial={semMovimento ? false : { scale: 1.08 }}
+        animate={semMovimento ? undefined : { scale: 1 }}
+        transition={{ duration: 1.8, ease: SUAVE }}
+      >
         <picture className="contents">
-          <source media="(orientation: portrait)" srcSet={heroRetratoAvif} type="image/avif" />
-          <source media="(orientation: portrait)" srcSet={heroRetratoWebp} type="image/webp" />
-          <source srcSet={heroPaisagemAvif} type="image/avif" />
-          <source srcSet={heroPaisagemWebp} type="image/webp" />
+          <source media="(orientation: portrait)" srcSet={retratoAvif} type="image/avif" />
+          <source media="(orientation: portrait)" srcSet={retratoWebp} type="image/webp" />
+          <source srcSet={`${quadra1400Avif} 1400w, ${quadra2400Avif} 2400w`} sizes="100vw" type="image/avif" />
+          <source srcSet={`${quadra1400Webp} 1400w, ${quadra2400Webp} 2400w`} sizes="100vw" type="image/webp" />
           <img
-            src={heroPaisagemWebp}
-            alt=""
-            aria-hidden="true"
+            src={quadra2400Webp}
+            alt="Quadra de saibro coberta do Sette Racket Club, com a rede e o nome do clube ao fundo"
             width={2400}
-            height={1340}
+            height={1358}
             fetchpriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-center"
+            className="w-full h-full object-cover object-[50%_100%] portrait:object-top"
           />
         </picture>
       </motion.div>
 
-      {/* Véu base: deixa a fotografia respirar como atmosfera. */}
-      <div className="absolute inset-0 z-[1] bg-gradient-to-b from-navy/80 via-navy/70 to-navy/95" />
+      <div aria-hidden="true" className="hero-veu absolute inset-0" />
 
-      {/* Scrim radial sob a coluna de texto — ver `.hero-scrim` no index.css.
-          Só entra em landscape: em retrato a coluna de texto ocupa quase toda a
-          largura, então a elipse cobriria a foto inteira em vez de destacá-la. */}
-      <div aria-hidden="true" className="hero-scrim absolute inset-0 z-[1]" />
-
-      <Grain className="z-[2]" />
-
-      {/* Régua terracota do topo */}
       <motion.div
-        className="absolute top-0 left-0 w-full h-[2px] bg-terracotta z-10"
-        initial={{ scaleX: semMovimento ? 1 : 0 }}
-        animate={{ scaleX: 1 }}
-        transition={{ duration: 1.5, delay: 0.5, ease: [0.25, 0.1, 0.25, 1] }}
-        style={{ transformOrigin: 'left' }}
-      />
-
-      {/* O `pt` reserva a faixa da navbar, que é fixa e flutua por cima. Sem
-          ele, num viewport baixo o emblema subia para trás do menu. */}
-      <motion.div
-        style={parallax}
-        className="relative z-10 flex-1 flex items-center justify-center w-full px-6 pt-24 pb-4 baixa:pt-20"
+        style={semMovimento ? undefined : { y: sobe }}
+        className="relative z-10 w-full px-6 sm:px-10 pt-28 pb-10 sm:pb-14 baixa:pt-20 baixa:pb-6"
       >
-        <div className="w-full max-w-4xl text-center">
-          <motion.div custom={0} variants={variants} initial="hidden" animate="visible" className="flex justify-center mb-10 baixa:mb-4">
-            <img
-              src={badgeWhite}
-              alt=""
-              aria-hidden="true"
-              width={144}
-              height={144}
-              className="w-28 h-28 sm:w-36 sm:h-36 md:w-40 md:h-40 baixa:w-16 baixa:h-16"
-            />
-          </motion.div>
+        <motion.p {...entra(0)} className="text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase text-terracotta-on-photo font-light font-body mb-5 baixa:mb-2">
+          Tênis e padel em Fortaleza
+        </motion.p>
 
-          <motion.span custom={0.8} variants={variants} initial="hidden" animate="visible"
-            className="block text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase text-terracotta-on-photo font-light font-body mb-6 baixa:mb-3">
-            Fortaleza · Ceará
-          </motion.span>
+        <motion.h1 {...entra(1)} className="font-display font-light text-cream text-5xl xs:text-6xl sm:text-7xl lg:text-8xl baixa:text-4xl leading-[0.95]">
+          Sette Racket Club
+        </motion.h1>
 
-          <motion.h1 custom={1.1} variants={variants} initial="hidden" animate="visible"
-            /* "Sette Racket Club" com tracking-wide não cabia em 390px: a linha
-               vazava a viewport. Aqui ela quebra em duas e o tracking só abre a
-               partir de sm, onde há largura para ele. `baixa` corta o tamanho
-               quando a tela é baixa, por mais larga que ela seja. */
-            className="font-display text-4xl xs:text-5xl sm:text-6xl md:text-7xl lg:text-8xl baixa:text-3xl font-light text-cream tracking-normal sm:tracking-wide leading-[1.02] sm:leading-[0.95] text-balance">
-            Sette Racket Club
-          </motion.h1>
-
-          <motion.div custom={1.6} variants={variants} initial="hidden" animate="visible"
-            className="mx-auto my-8 sm:my-10 baixa:my-4 w-16 h-[2px] bg-terracotta-on-photo" />
-
-          <motion.p custom={1.9} variants={variants} initial="hidden" animate="visible"
-            className="font-display text-xl sm:text-2xl md:text-3xl baixa:text-base font-light text-cream/80 italic leading-snug max-w-2xl mx-auto text-balance">
+        <div className="mt-6 sm:mt-8 baixa:mt-3 flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 baixa:gap-4">
+          <motion.p {...entra(2)} className="font-display italic font-light text-cream/90 text-xl sm:text-2xl md:text-3xl baixa:text-lg leading-snug max-w-xl text-balance">
             Onde esporte, arquitetura e experiência se encontram.
           </motion.p>
 
-          <motion.p custom={2.3} variants={variants} initial="hidden" animate="visible"
-            className="mt-6 baixa:mt-3 text-sm sm:text-base text-stone-light font-light leading-relaxed max-w-md mx-auto font-body">
-            Um clube de tênis e padel pensado para quem valoriza performance, convívio e bom gosto.
-          </motion.p>
-
-          {/* A reserva é o objetivo declarado do site, então ela lidera — e desde
-              que o app existe, é ele que a resolve. A âncora desce para a seção
-              do app, no fim desta mesma página, onde as duas lojas aparecem
-              juntas. É `<a>` e não `<Link>`: o destino é esta página. */}
-          <motion.div custom={2.8} variants={variants} initial="hidden" animate="visible"
-            className="mt-12 baixa:mt-6 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#app"
-              className="inline-block w-full sm:w-auto px-10 py-4 bg-terracotta border border-terracotta text-cream text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta-light hover:border-terracotta-light active:bg-terracotta-light active:border-terracotta-light transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]">
+          {/* A reserva é o objetivo do site e acontece no app: a âncora desce
+              para a seção do app, no fim desta página. */}
+          <motion.div {...entra(3)} className="flex flex-col sm:flex-row gap-4 flex-shrink-0">
+            <a
+              href="#app"
+              className="inline-block text-center px-10 py-4 bg-terracotta border border-terracotta text-cream text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta-light hover:border-terracotta-light active:bg-terracotta-light transition-colors duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
+            >
               Reserve no app
             </a>
-            <Link to="/o-clube"
-              className="inline-block w-full sm:w-auto px-10 py-4 border border-terracotta-on-photo text-terracotta-on-photo text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase font-body font-light hover:bg-terracotta-on-photo hover:text-navy-deep active:bg-terracotta-on-photo active:text-navy-deep transition-all duration-500 ease-out [-webkit-tap-highlight-color:transparent]">
+            <Link
+              to="/o-clube"
+              className="inline-block text-center px-10 py-4 border border-cream/60 text-cream text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase font-body font-light hover:bg-cream hover:text-navy-deep active:bg-cream active:text-navy-deep transition-colors duration-500 ease-out [-webkit-tap-highlight-color:transparent]"
+            >
               Conheça o clube
             </Link>
           </motion.div>
         </div>
       </motion.div>
 
-      {/* Indicador de scroll, agora sem a palavra: "Scroll" era inglês numa
-          interface em português e nomeava o gesto, não o destino. O traço
-          sozinho já diz que há página abaixo. O laço infinito é o que a WCAG
-          2.2.2 alcança, então sem movimento ele vira uma marca estática. */}
-      <motion.div
-        aria-hidden="true"
-        className="relative z-10 flex justify-center pb-8 baixa:pb-4"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: semMovimento ? 0 : 3.5, duration: 1 }}
+      {/* Os fatos que antes ocupavam uma seção inteira de texto centralizado. */}
+      <motion.dl
+        {...entra(4)}
+        className="relative z-10 grid grid-cols-2 lg:grid-cols-4 border-t border-cream/25 bg-navy-deep/55 backdrop-blur-sm"
       >
-        <motion.div
-          className="w-px h-8 baixa:h-5 bg-terracotta-on-photo/70"
-          animate={semMovimento ? { scaleY: 1 } : { scaleY: [0, 1, 0] }}
-          transition={semMovimento ? { duration: 0 } : { duration: 2.5, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ transformOrigin: 'top' }}
-        />
-      </motion.div>
-
-      <div className="absolute bottom-0 left-0 w-full h-8 z-[3] bg-gradient-to-t from-cream/50 to-transparent" />
+        {FATOS.map(([valor, rotulo], i) => (
+          <div
+            key={rotulo}
+            className={`flex flex-col-reverse px-6 sm:px-10 py-4 sm:py-5 baixa:py-3 border-cream/25 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}
+          >
+            <dt className="text-[0.65rem] tracking-[0.2em] uppercase text-cream/75 font-light font-body mt-1">{rotulo}</dt>
+            <dd className="font-display font-light text-cream text-2xl sm:text-3xl baixa:text-xl">{valor}</dd>
+          </div>
+        ))}
+      </motion.dl>
     </section>
   )
 }

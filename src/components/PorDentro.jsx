@@ -1,0 +1,132 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+const arquivos = import.meta.glob('../assets/fotos/*.{avif,webp}', { eager: true, import: 'default' })
+const foto = (nome, larguras, tipo) =>
+  larguras.map((w) => `${arquivos[`../assets/fotos/${nome}-${w}.${tipo}`]} ${w}w`).join(', ')
+
+// `r` é largura ÷ altura do arquivo: é ela que dá a largura do quadro.
+const FOTOS = [
+  { nome: 'rede', l: [1000, 1800], r: 1800 / 1019, titulo: 'Quadra de saibro', texto: 'Coberta e iluminada: joga-se cedo de manhã e à noite.', alt: 'Rede de uma quadra de saibro coberta, com o nome Sette na lona ao fundo' },
+  { nome: 'lounge', l: [600, 1000], r: 1000 / 1386, titulo: 'Lounge', texto: 'Sofá, sombra e a quadra do outro lado do vidro.', alt: 'Lounge do clube com sofás e janela para a quadra' },
+  { nome: 'raquetes', l: [1000, 1800], r: 1800 / 1013, titulo: 'Parede de raquetes', texto: 'A história do jogo, em madeira.', alt: 'Raquetes antigas de madeira penduradas numa parede de madeira' },
+  { nome: 'vestiario', l: [600, 1000], r: 1000 / 1386, titulo: 'Vestiários', texto: 'Armários numerados, à meia-luz.', alt: 'Vestiário com armários escuros numerados e dois bancos' },
+  { nome: 'pergola', l: [600, 1000], r: 1000 / 1386, titulo: 'Bar e área social', texto: 'Mesas sob a pérgola, entre uma partida e outra.', alt: 'Área social com mesas e cadeiras sob uma pérgola de madeira' },
+  { nome: 'estar', l: [600, 1000], r: 1000 / 1386, titulo: 'Estar', texto: 'Um canto para esperar a quadra.', alt: 'Poltronas de madeira e painel decorativo redondo na parede' },
+]
+
+/**
+ * O clube por dentro, em fotografia.
+ *
+ * No computador a seção prende e a rolagem vertical leva a fila de fotos para o
+ * lado; uma linha embaixo mostra quanto falta. No toque, e para quem pediu
+ * movimento reduzido, é uma fila que se arrasta com o dedo, sem prender nada.
+ */
+export default function PorDentro() {
+  const secao = useRef(null)
+  const trilho = useRef(null)
+  const linha = useRef(null)
+  const [preso, setPreso] = useState(false)
+
+  useEffect(() => {
+    const mm = gsap.matchMedia()
+    mm.add('(min-width: 1024px) and (hover: hover) and (prefers-reduced-motion: no-preference)', () => {
+      setPreso(true)
+      const percurso = () => Math.max(0, trilho.current.scrollWidth - secao.current.clientWidth)
+      gsap.to(trilho.current, {
+        x: () => -percurso(),
+        ease: 'none',
+        scrollTrigger: {
+          trigger: secao.current,
+          pin: true,
+          scrub: 0.6,
+          end: () => `+=${percurso()}`,
+          invalidateOnRefresh: true,
+          onUpdate: (st) => gsap.set(linha.current, { scaleX: st.progress }),
+        },
+      })
+      return () => setPreso(false)
+    })
+    return () => mm.revert()
+  }, [])
+
+  return (
+    <section
+      ref={secao}
+      aria-label="O clube por dentro"
+      className={`pordentro bg-warm relative ${preso ? 'h-svh overflow-hidden' : 'py-16 sm:py-24'}`}
+    >
+      <div
+        ref={trilho}
+        className={`flex items-center gap-6 sm:gap-10 px-6 sm:px-10 ${
+          preso ? 'h-full w-max pt-16 pb-10 will-change-transform' : 'overflow-x-auto snap-x snap-mandatory scroll-px-6 sm:scroll-px-10 pb-6'
+        }`}
+      >
+        <div className="flex-shrink-0 w-[78vw] sm:w-[26rem] snap-start pr-4">
+          <span className="block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
+            Por dentro
+          </span>
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+            O clube continua fora da quadra
+          </h2>
+          <div className="w-12 h-[2px] bg-terracotta my-7" />
+          <p className="text-sm sm:text-base text-stone font-light leading-relaxed font-body max-w-sm">
+            Seis quadras de tênis no saibro, duas de padel, um bar, um lounge e um jardim, no mesmo
+            quarteirão do Papicu.
+          </p>
+          <Link
+            to="/o-clube"
+            className="group inline-flex items-center gap-4 mt-8 text-[0.7rem] tracking-ultra-wide uppercase text-terracotta font-light font-body"
+          >
+            Conheça o clube
+            <svg viewBox="0 0 24 12" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true" className="w-8 h-4 transition-transform duration-500 ease-out group-hover:translate-x-1.5 motion-reduce:transition-none">
+              <path d="M0 6h23M18 1l5 5-5 5" />
+            </svg>
+          </Link>
+        </div>
+
+        {FOTOS.map((f, i) => (
+          <figure key={f.nome} className="pordentro-foto flex-shrink-0 snap-start" style={{ '--r': f.r }}>
+            <div className="overflow-hidden bg-sand">
+              <picture>
+                <source srcSet={foto(f.nome, f.l, 'avif')} sizes={f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'} type="image/avif" />
+                <img
+                  srcSet={foto(f.nome, f.l, 'webp')}
+                  sizes={f.r > 1 ? '(min-width:1024px) 60vw, 90vw' : '(min-width:1024px) 30vw, 70vw'}
+                  src={arquivos[`../assets/fotos/${f.nome}-${f.l[1]}.webp`]}
+                  alt={f.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width={f.l[1]}
+                  height={Math.round(f.l[1] / f.r)}
+                  className="block w-full h-full object-cover"
+                  draggable={false}
+                />
+              </picture>
+            </div>
+            <figcaption className="mt-4 flex items-baseline gap-4">
+              <span aria-hidden="true" className="text-[0.65rem] tracking-[0.2em] text-terracotta font-light font-body tabular-nums">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span>
+                <span className="block font-display font-light text-navy text-2xl">{f.titulo}</span>
+                <span className="block mt-1 text-sm text-stone font-light font-body">{f.texto}</span>
+              </span>
+            </figcaption>
+          </figure>
+        ))}
+        <div aria-hidden="true" className="flex-shrink-0 w-px sm:w-6" />
+      </div>
+
+      {preso && (
+        <div aria-hidden="true" className="absolute left-6 sm:left-10 right-6 sm:right-10 bottom-8 h-[2px] bg-sand">
+          <div ref={linha} className="h-full bg-terracotta origin-left" style={{ transform: 'scaleX(0)' }} />
+        </div>
+      )}
+    </section>
+  )
+}

@@ -7,9 +7,6 @@ import { useMovimentoReduzido } from '../hooks/useMovimentoReduzido'
 const links = [
   { to: '/aulas-de-tenis', label: 'Aulas' },
   { to: '/o-clube', label: 'O Clube' },
-  { to: '/o-espaco', label: 'O Espaço' },
-  { to: '/experiencia', label: 'Experiência' },
-  { to: '/entre-sets', label: 'Entre Sets' },
   { to: '/contato', label: 'Contato' },
 ]
 
@@ -29,6 +26,10 @@ export default function Navbar() {
     (v) => `rgba(29, 41, 56, ${solidByDefault ? Math.max(v, 0.95) : v})`,
   )
 
+  // O desfoque acompanha o fundo: sobre a abertura da Home a barra é limpa, sem
+  // uma faixa borrada cortando a fotografia.
+  const desfoque = useTransform(bgOpacity, (v) => `blur(${(solidByDefault ? 1 : v / 0.95) * 12}px)`)
+
   // Esc fecha o menu e devolve o foco ao botão que o abriu.
   useEffect(() => {
     if (!open) return
@@ -46,7 +47,7 @@ export default function Navbar() {
     <motion.nav
       aria-label="Navegação principal"
       className="fixed top-0 left-0 right-0 z-50 px-6 sm:px-10 py-4 flex items-center justify-between"
-      style={{ backgroundColor: fundo, backdropFilter: 'blur(12px)' }}
+      style={{ backgroundColor: fundo, backdropFilter: desfoque }}
     >
       {/* Marca. O selo redondo é o mesmo lockup da abertura da Home — o mesmo
           desenho na barra e na primeira coisa que a página mostra. */}
@@ -75,6 +76,12 @@ export default function Navbar() {
             {l.label}
           </NavLink>
         ))}
+        <Link
+          to="/app"
+          className="ml-2 px-6 py-3 bg-terracotta border border-terracotta text-cream text-[0.65rem] tracking-ultra-wide uppercase font-light font-body hover:bg-terracotta-light hover:border-terracotta-light transition-colors duration-500 ease-out"
+        >
+          Reservar
+        </Link>
       </div>
 
       {/* Botão mobile. O padding negativo amplia a área de toque para 44×44
@@ -130,6 +137,13 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
+            <Link
+              to="/app"
+              onClick={() => setOpen(false)}
+              className="mt-4 py-4 text-center bg-terracotta text-cream text-xs tracking-ultra-wide uppercase font-light font-body"
+            >
+              Reservar
+            </Link>
           </motion.div>
         )}
       </AnimatePresence>
