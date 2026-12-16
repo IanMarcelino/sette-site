@@ -1,6 +1,6 @@
 import { CLUBE, urlAppStore, urlPlayStore, urlInstagram } from '../config/clube.js'
 import { ORIGEM, IMAGEM_PADRAO, PAGINAS, PALAVRAS_CHAVE, urlDe } from './paginas.js'
-import { PERGUNTAS } from '../data/perguntas.js'
+import { PERGUNTAS, PERGUNTAS_AULAS } from '../data/perguntas.js'
 import { elenco } from '../data/elenco.js'
 
 /**
@@ -122,7 +122,7 @@ function clube() {
       oferta(
         'Aulas de tênis',
         'Aulas de tênis no saibro, individuais e em grupo, para crianças e adultos, da iniciação à competição. Agendamento pelo WhatsApp.',
-        `${ORIGEM}/o-clube#aulas`,
+        `${ORIGEM}/aulas-de-tenis`,
       ),
       oferta('Reserva de quadra de tênis', 'Quadras de tênis no saibro, reservadas pelo app do clube.', `${ORIGEM}/contato`),
       oferta('Reserva de quadra de padel', 'Quadras de padel, reservadas pelo app do clube.', `${ORIGEM}/contato`),
@@ -160,18 +160,24 @@ function app() {
 }
 
 /** Perguntas da página como `Question`, com o mesmo texto da seção visível. */
-const perguntas = () =>
-  PERGUNTAS.map(({ pergunta, resposta }) => ({
+const LISTAS = { perguntas: PERGUNTAS, 'perguntas-aulas': PERGUNTAS_AULAS }
+const listaDePerguntas = (blocos) => LISTAS[blocos.find((b) => LISTAS[b])]
+const perguntas = (lista) =>
+  lista.map(({ pergunta, resposta }) => ({
     '@type': 'Question',
     name: pergunta,
     acceptedAnswer: { '@type': 'Answer', text: resposta },
   }))
 
-/** O elenco de O Clube como pessoas ligadas ao clube. */
-const pessoas = (url) =>
+/**
+ * O elenco como pessoas ligadas ao clube. O `@id` é o mesmo em toda página que
+ * as mostra — aponta para a ficha completa em Aulas de tênis —, para que o
+ * buscador leia uma pessoa, e não uma por página.
+ */
+const pessoas = () =>
   elenco.map((p) => ({
     '@type': 'Person',
-    '@id': `${url}#${p.id}`,
+    '@id': `${ORIGEM}/aulas-de-tenis#${p.id}`,
     name: p.nome,
     jobTitle: p.papel,
     description: p.resumo,
@@ -182,7 +188,8 @@ const pessoas = (url) =>
 function paginaWeb(pagina) {
   const url = urlDe(pagina.caminho)
   const blocos = pagina.blocos ?? []
-  const tipos = ['WebPage', pagina.tipo, blocos.includes('perguntas') && 'FAQPage'].filter(Boolean)
+  const lista = listaDePerguntas(blocos)
+  const tipos = ['WebPage', pagina.tipo, lista && 'FAQPage'].filter(Boolean)
   const p = {
     '@type': tipos.length > 1 ? tipos : tipos[0],
     '@id': `${url}#pagina`,
@@ -195,7 +202,7 @@ function paginaWeb(pagina) {
     primaryImageOfPage: { '@type': 'ImageObject', url: IMAGEM_PADRAO.url },
   }
   // Numa FAQPage, as perguntas são a entidade principal da página.
-  if (blocos.includes('perguntas')) p.mainEntity = perguntas()
+  if (lista) p.mainEntity = perguntas(lista)
   return p
 }
 
@@ -216,7 +223,7 @@ export function dadosEstruturados(pagina) {
   const grafo = [clube(), site(), paginaWeb(pagina)]
   if (pagina.caminho === '/') grafo.push(app())
   else grafo.push(trilha(pagina))
-  if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas(urlDe(pagina.caminho)))
+  if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas())
   return { '@context': 'https://schema.org', '@graph': grafo.filter(Boolean) }
 }
 

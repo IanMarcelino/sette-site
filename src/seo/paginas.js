@@ -13,14 +13,15 @@
  * Regras de escrita (o build avisa quando uma delas é violada):
  * - `titulo` até 60 caracteres, termo de busca antes da marca, único no site;
  * - `descricao` entre 120 e 160 caracteres, no presente, sem superlativo, única;
- * - cada página disputa um assunto próprio — Home o clube, O Clube os
- *   aulas de tênis e quem as dá, O Espaço as quadras, Contato a reserva —, para que duas
- *   páginas do site não concorram pela mesma busca.
+ * - cada página disputa um assunto próprio — Home o clube, Aulas de tênis as
+ *   aulas e quem as dá, O Clube a história e a marca, O Espaço as quadras,
+ *   Contato a reserva —, para que duas páginas do site não concorram pela
+ *   mesma busca.
  *
  * Campos de dados estruturados (lidos por `src/seo/cabecalho.js`):
  * - `tipo`: subtipo de WebPage do schema.org (`AboutPage`, `ContactPage`…);
- * - `blocos`: grafos extras da página — `perguntas` (FAQPage) e `elenco`
- *   (Person). Só entram onde o conteúdo correspondente está visível na página,
+ * - `blocos`: grafos extras da página — `perguntas` (FAQPage, as gerais),
+ *   `perguntas-aulas` (FAQPage, as de aula) e `elenco` (Person). Só entram onde o conteúdo correspondente está visível na página,
  *   como o Google exige.
  */
 
@@ -53,12 +54,22 @@ export const PAGINAS = [
     fonte: ['src/pages/Home.jsx', 'src/components/Hero.jsx'],
   },
   {
-    caminho: '/o-clube',
-    nome: 'O Clube',
+    caminho: '/aulas-de-tenis',
+    nome: 'Aulas de tênis',
     titulo: 'Aulas de tênis em Fortaleza | Sette Racket Club',
     descricao:
       'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos, com professores certificados pela CBT e ITF. Agende pelo WhatsApp.',
     prioridade: 0.9,
+    fonte: ['src/pages/AulasDeTenis.jsx', 'src/components/aulas', 'src/data/elenco.js', 'src/data/perguntas.js'],
+    blocos: ['perguntas-aulas', 'elenco'],
+  },
+  {
+    caminho: '/o-clube',
+    nome: 'O Clube',
+    titulo: 'O clube e quem ensina | Sette Racket Club',
+    descricao:
+      'A origem do nome Sette, o símbolo gravado no saibro e os cinco profissionais do elenco. Conheça o clube de tênis e padel do Papicu, em Fortaleza.',
+    prioridade: 0.7,
     fonte: ['src/pages/OClube.jsx', 'src/data/elenco.js', 'src/components/clube/Elenco.jsx'],
     tipo: 'AboutPage',
     blocos: ['elenco'],

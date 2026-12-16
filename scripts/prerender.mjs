@@ -168,7 +168,7 @@ const llms = `# ${CLUBE.nome}
 
 ${ssr.elenco.map((p) => `- ${p.nome} — ${p.papel}. ${p.resumo}`).join('\n')}
 
-Mais em ${urlDe('/o-clube')}
+Mais em ${urlDe('/aulas-de-tenis')}
 
 ## Perguntas frequentes
 

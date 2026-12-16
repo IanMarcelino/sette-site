@@ -1,4 +1,5 @@
 import { motion, AnimatePresence } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useCarrossel } from '../../hooks/useCarrossel'
 import { elenco } from '../../data/elenco'
@@ -72,9 +73,9 @@ export default function Elenco() {
   const agendar = urlAgendarAula()
 
   return (
-    // `id="aulas"`: destino do card de Tênis na Home e de qualquer link
-    // externo que fale de aula. A seção é onde o clube vende a aula: quem
-    // ensina, em que formatos, e o botão que abre a conversa.
+    // `id="aulas"`: destino antigo do card de Tênis da Home, mantido para links
+    // externos. A venda da aula mora em /aulas-de-tenis; aqui o elenco apresenta
+    // o clube, e o parágrafo de abertura leva para lá.
     <section
       id="aulas"
       className="relative bg-navy overflow-hidden py-20 sm:py-24 lg:py-28 px-6 sm:px-10 scroll-mt-20"
@@ -105,7 +106,14 @@ export default function Elenco() {
           <p className="lg:col-span-5 text-sm text-stone-light/85 font-light leading-relaxed font-body max-w-md">
             Aulas de tênis no saibro, em Fortaleza. Cinco profissionais assinam
             o trabalho de quadra no Sette, do primeiro contato com a raquete à
-            preparação de quem compete.
+            preparação de quem compete.{' '}
+            <Link
+              to="/aulas-de-tenis"
+              className="text-terracotta-on-dark underline underline-offset-4 decoration-1 hover:text-cream transition-colors duration-300"
+            >
+              Veja como são as aulas
+            </Link>
+            .
           </p>
         </motion.div>
 

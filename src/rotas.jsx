@@ -28,6 +28,7 @@ const COMPONENTES = {
   // A Home entra estática — é a porta de entrada e não deve pagar um round
   // trip extra. As páginas internas viram chunks próprios.
   '/': { element: <Home /> },
+  '/aulas-de-tenis': sobDemanda(() => import('./pages/AulasDeTenis')),
   '/o-clube': sobDemanda(() => import('./pages/OClube')),
   '/o-espaco': sobDemanda(() => import('./pages/OEspaco')),
   '/experiencia': sobDemanda(() => import('./pages/Experiencia')),
