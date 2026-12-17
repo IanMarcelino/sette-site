@@ -67,19 +67,20 @@ export const PAGINAS = [
     nome: 'Início',
     titulo: 'Clube de tênis e padel em Fortaleza | Sette Racket Club',
     descricao:
-      'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo app.',
+      'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo WhatsApp ou pelo app.',
     prioridade: 1.0,
     fonte: [
       'src/pages/Home.jsx',
       'src/components/Hero.jsx',
-      'src/components/Concept.jsx',
+      'src/components/PorDentro.jsx',
+      'src/components/MapaReserva.jsx',
       'src/components/Modalidades.jsx',
     ],
   },
   {
     caminho: '/aulas-de-tenis',
     nome: 'Aulas de tênis',
-    titulo: 'Aulas de tênis em Fortaleza | Sette Racket Club',
+    titulo: 'Aulas de tênis em Fortaleza: adulto e infantil | Sette',
     descricao:
       'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos. Conheça os professores e suas credenciais e agende pelo WhatsApp.',
     prioridade: 0.9,
@@ -89,7 +90,7 @@ export const PAGINAS = [
   {
     caminho: '/o-clube',
     nome: 'O Clube',
-    titulo: 'O clube: quadras de saibro, padel e lounge | Sette',
+    titulo: 'Quadras de saibro e padel em Fortaleza | Sette Racket Club',
     descricao:
       'Seis quadras de tênis no saibro, duas de padel, lounge, bar e agenda de torneios no Papicu, em Fortaleza. Conheça o Sette Racket Club por dentro.',
     prioridade: 0.8,
@@ -99,9 +100,9 @@ export const PAGINAS = [
   {
     caminho: '/contato',
     nome: 'Contato',
-    titulo: 'Reservas de tênis e padel em Fortaleza | Sette Racket Club',
+    titulo: 'Reservar quadra de tênis e padel em Fortaleza | Sette',
     descricao:
-      'Reserve quadra de tênis ou padel pelo app do Sette Racket Club. Endereço no Papicu, horários, WhatsApp (85) 98557-5252 e respostas às dúvidas frequentes.',
+      'Reserve ou alugue quadra de tênis e de padel em Fortaleza pelo WhatsApp (85) 98557-5252 ou pelo app do Sette. Endereço no Papicu, horários e dúvidas.',
     prioridade: 0.9,
     fonte: ['src/pages/Contato.jsx', 'src/config/clube.js', 'src/data/perguntas.js'],
     tipo: 'ContactPage',

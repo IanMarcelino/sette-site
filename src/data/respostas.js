@@ -1,11 +1,13 @@
 /**
- * Respostas curtas de Entre Sets.
+ * Respostas curtas do Guia do jogador.
  *
  * Duas linhas resolvem a dúvida ali mesmo; o link é para quem quer o porquê.
  * Não repetem as perguntas de Contato nem as de Aulas de tênis. Como em todo o
  * site, o que o clube não confirmou não é afirmado.
  */
-const artigo = (slug) => `/entre-sets/${slug}`
+import { caminhoDoArtigo } from './artigos.js'
+
+const artigo = caminhoDoArtigo
 
 export const RESPOSTAS = [
   {

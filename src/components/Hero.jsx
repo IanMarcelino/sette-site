@@ -98,7 +98,7 @@ export default function Hero() {
         <h1 className="abre-nome font-display font-light text-cream">
           {/* O nome inteiro é o que leitores de tela e buscadores leem; as letras
               soltas são só o desenho. */}
-          <span className="sr-only">Sette Racket Club</span>
+          <span className="sr-only">Sette Racket Club: clube de tênis e padel em Fortaleza </span>
           <span aria-hidden="true" className="abre-palavra">
             {'Sette'.split('').map((l, i) => (
               <span key={i} className="abre-letra">{l}</span>

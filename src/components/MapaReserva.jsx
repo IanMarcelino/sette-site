@@ -93,7 +93,7 @@ export default function MapaReserva() {
           {/* Endereço e horário vieram da antiga página O Espaço: quem busca o
               clube precisa dos dois, e é aqui que a reserva acontece. */}
           <p className="mt-8 pt-6 border-t border-cream/15 text-sm text-stone-light font-light leading-relaxed font-body max-w-sm">
-            {CLUBE.endereco}. Abrimos todos os dias: {horariosPorExtenso}.
+            {CLUBE.endereco}, {CLUBE.bairro}, Fortaleza. Abrimos todos os dias: {horariosPorExtenso}.
           </p>
         </div>
 

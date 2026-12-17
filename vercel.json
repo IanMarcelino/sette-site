@@ -26,12 +26,12 @@
     {
       "source": "/o-espaco",
       "destination": "/o-clube#espaco",
-      "permanent": true
+      "statusCode": 301
     },
     {
       "source": "/experiencia",
       "destination": "/o-clube#experiencia",
-      "permanent": true
+      "statusCode": 301
     }
   ]
 }

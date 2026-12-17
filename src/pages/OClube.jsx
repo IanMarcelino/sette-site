@@ -23,7 +23,7 @@ export default function OClube() {
             ao lounge
           </>
         }
-        texto="O nome, os ambientes, a planta, o dia dentro do clube e quem ensina. O Sette inteiro numa página."
+        texto="Seis quadras de tênis no saibro, duas de padel, café e jardim no Papicu, em Fortaleza. O clube inteiro numa página."
         imagem={lounge}
       />
       <Philosophy />

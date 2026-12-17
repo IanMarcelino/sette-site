@@ -162,7 +162,7 @@ const llms = `# ${CLUBE.nome}
 - Acesso: aberto ao público geral (não é preciso ser membro para reservar). Novas admissões de membros acontecem por processo seletivo ou lista de prioridade
 - Endereço: ${ssr.enderecoCompleto()}
 - Horários: ${CLUBE.horarios.map((h) => `${h.dia.replace(' — ', ' a ').replace(' & ', ' e ')} ${h.hora.replace(' — ', ' às ')}`).join('; ')}
-- Reserva: pelo app gratuito "SETTE RACKET CLUB" (iOS e Android). Link curto: ${ORIGEM}/app
+- Reserva: pelo WhatsApp do clube ou pelo app gratuito "SETTE RACKET CLUB" (iOS e Android). Link curto: ${ORIGEM}/app
 - Atendimento: WhatsApp ${CLUBE.telefone} (${ssr.urlWhatsapp()}) · e-mail ${CLUBE.email} · Instagram @${CLUBE.instagram}
 - Preços e mensalidades não são publicados no site; informações pelo app ou pelo WhatsApp
 
