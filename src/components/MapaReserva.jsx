@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom'
 import avif from '../assets/planta-clube-1360.avif'
 import webp from '../assets/planta-clube-1360.webp'
 import webpP from '../assets/planta-clube-800.webp'
-import { urlWhatsapp } from '../config/clube'
+import { CLUBE, urlWhatsapp } from '../config/clube'
+import { horariosPorExtenso } from '../data/perguntas'
 import Grain from './Grain'
 
 // Caixas medidas sobre a aquarela original (1680px de largura); o recorte
@@ -24,21 +25,21 @@ const PADEL = {
   acao: 'Reservar pelo WhatsApp',
   msg: 'Olá! Quero reservar uma quadra de padel no Sette.',
 }
-const CLUBE = { acao: 'Falar com o clube', msg: 'Olá! Quero conhecer o Sette Racket Club.' }
+const CONHECER = { acao: 'Falar com o clube', msg: 'Olá! Quero conhecer o Sette Racket Club.' }
 
 const AREAS = [
   { id: 't1', nome: 'Quadra 1', ...TENIS, ...caixa(218, 605, 455, 1180) },
   { id: 't2', nome: 'Quadra 2', ...TENIS, ...caixa(458, 605, 708, 1180) },
   { id: 't3', nome: 'Quadra 3', ...TENIS, ...caixa(711, 605, 962, 1180) },
-  { id: 'social', nome: 'Área social', tipo: 'Convívio', texto: 'Mesas entre as quadras, para o tempo entre uma partida e outra.', ...CLUBE, ...caixa(962, 605, 1028, 1180) },
+  { id: 'social', nome: 'Área social', tipo: 'Convívio', texto: 'Mesas entre as quadras, para o tempo entre uma partida e outra.', ...CONHECER, ...caixa(962, 605, 1028, 1180) },
   { id: 't4', nome: 'Quadra 4', ...TENIS, ...caixa(1028, 605, 1283, 1180) },
-  { id: 'lounge', nome: 'Lounge', tipo: 'Convívio', texto: 'Sombra, sofá e conversa. O clube fora da quadra.', ...CLUBE, ...caixa(1288, 680, 1425, 1020) },
+  { id: 'lounge', nome: 'Lounge', tipo: 'Convívio', texto: 'Sombra, sofá e conversa. O clube fora da quadra.', ...CONHECER, ...caixa(1288, 680, 1425, 1020) },
   { id: 't5', nome: 'Quadra 5', ...TENIS, ...caixa(218, 1222, 452, 1805) },
   { id: 't6', nome: 'Quadra 6', ...TENIS, ...caixa(455, 1222, 688, 1805) },
-  { id: 'jardim', nome: 'Jardim', tipo: 'Convívio', texto: 'O verde no meio do clube, ao lado das quadras de padel.', ...CLUBE, ...caixa(740, 1282, 1022, 1515) },
+  { id: 'jardim', nome: 'Jardim', tipo: 'Convívio', texto: 'O verde no meio do clube, ao lado das quadras de padel.', ...CONHECER, ...caixa(740, 1282, 1022, 1515) },
   { id: 'p1', nome: 'Padel 1', ...PADEL, ...caixa(742, 1522, 883, 1788) },
   { id: 'p2', nome: 'Padel 2', ...PADEL, ...caixa(886, 1522, 1024, 1788) },
-  { id: 'vagas', nome: 'Estacionamento', tipo: 'Chegada', texto: '25 vagas dentro do clube.', ...CLUBE, ...caixa(1055, 1280, 1440, 1780) },
+  { id: 'vagas', nome: 'Estacionamento', tipo: 'Chegada', texto: '25 vagas dentro do clube.', ...CONHECER, ...caixa(1055, 1280, 1440, 1780) },
 ]
 
 const pct = (v) => `${(v * 100).toFixed(3)}%`
@@ -88,6 +89,11 @@ export default function MapaReserva() {
             <Link to="/app" className="text-terracotta-on-dark underline underline-offset-4 decoration-1 hover:text-cream transition-colors duration-300">
               Reserve pelo app
             </Link>
+          </p>
+          {/* Endereço e horário vieram da antiga página O Espaço: quem busca o
+              clube precisa dos dois, e é aqui que a reserva acontece. */}
+          <p className="mt-8 pt-6 border-t border-cream/15 text-sm text-stone-light font-light leading-relaxed font-body max-w-sm">
+            {CLUBE.endereco}. Abrimos todos os dias: {horariosPorExtenso}.
           </p>
         </div>
 

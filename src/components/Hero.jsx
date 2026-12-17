@@ -105,7 +105,7 @@ export default function Hero() {
           </span>
         </h1>
         <p className="abre-sub text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase text-cream/80 font-light font-body">
-          Racket Club <span aria-hidden="true" className="mx-3 text-terracotta-on-photo">·</span> Fortaleza
+          Tênis e padel <span aria-hidden="true" className="mx-3 text-terracotta-on-photo">·</span> Fortaleza
         </p>
 
         <div className="abre-fim">
