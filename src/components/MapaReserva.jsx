@@ -56,7 +56,7 @@ export default function MapaReserva() {
   const tocou = useRef(false)
   const escolhida = useRef(null)
   const area = AREAS.find((a) => a.id === ativa)
-  const info = area ?? { tipo: 'Reserve sua quadra', nome: 'Escolha na planta', texto: 'Passe pelo clube e escolha onde quer jogar. A reserva se fecha numa conversa com o clube.', acao: 'Reservar pelo WhatsApp', msg: 'Olá! Quero reservar uma quadra no Sette.' }
+  const info = area ?? { tipo: 'Reserve sua quadra', nome: 'Escolha na planta', texto: 'Seis quadras de tênis no saibro, duas de padel e 25 vagas de estacionamento. Passe pela planta e escolha onde quer jogar.', acao: 'Reservar pelo WhatsApp', msg: 'Olá! Quero reservar uma quadra no Sette.' }
 
   return (
     <section id="reserva" className="relative bg-navy-deep overflow-hidden scroll-mt-20 px-6 sm:px-10 py-20 sm:py-28">

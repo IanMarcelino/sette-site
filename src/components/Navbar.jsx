@@ -25,7 +25,7 @@ export default function Navbar() {
 
   // Páginas cuja abertura é uma imagem de tela cheia começam com a barra limpa;
   // as outras, com ela sólida, para legibilidade.
-  const solidByDefault = !['/', '/o-clube', '/aulas-de-tenis'].includes(location.pathname)
+  const solidByDefault = !['/', '/o-clube', '/aulas-de-tenis', '/contato'].includes(location.pathname)
 
   const fundo = useTransform(
     bgOpacity,
