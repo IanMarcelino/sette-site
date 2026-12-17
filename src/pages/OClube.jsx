@@ -15,12 +15,12 @@ export default function OClube() {
   return (
     <>
       <AberturaPagina
-        eyebrow="O Clube"
+        eyebrow="O Clube · do saibro ao lounge"
         titulo={
           <>
-            Do saibro
+            Quadras de saibro
             <br />
-            ao lounge
+            e padel no Papicu
           </>
         }
         texto="Seis quadras de tênis no saibro, duas de padel, café e jardim no Papicu, em Fortaleza. O clube inteiro numa página."

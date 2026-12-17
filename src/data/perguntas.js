@@ -40,6 +40,11 @@ export const PERGUNTAS = [
     resposta: 'Tênis, em quadras de saibro, e padel. São as duas modalidades do clube, em oito quadras no total.',
   },
   {
+    pergunta: 'O Sette tem beach tennis?',
+    resposta:
+      'Não. O Sette tem tênis no saibro e padel. Quem procura um jogo de duplas, rápido de aprender, encontra isso no padel: são duas quadras, abertas ao público.',
+  },
+  {
     pergunta: 'O clube tem aulas de tênis?',
     resposta: `Sim. O Sette dá aulas de tênis no saibro, individuais e em grupo, para crianças e adultos, da iniciação à competição. Quem ensina é o elenco do clube: professores e treinadores com certificações da CBT e da ITF, além de preparação física.`,
   },
@@ -95,8 +100,8 @@ export const PERGUNTAS_AULAS = [
       'Os dois formatos existem. Na aula individual o professor trabalha só com você; na aula em grupo, você divide a quadra com outros alunos. Diga qual prefere ao agendar.',
   },
   {
-    pergunta: 'Tem aula de tênis para crianças?',
-    resposta: `Sim. O elenco tem professores com experiência em iniciação infantil. Para saber a partir de que idade e em quais horários, fale com o clube pelo WhatsApp ${CLUBE.telefone}.`,
+    pergunta: 'Tem aula de tênis infantil?',
+    resposta: `Sim, o Sette dá aula de tênis para crianças. O elenco tem professores com experiência em iniciação infantil. Para saber a partir de que idade e em quais horários, fale com o clube pelo WhatsApp ${CLUBE.telefone}.`,
   },
   {
     pergunta: 'Preciso ser membro do clube para ter aula?',
@@ -109,6 +114,11 @@ export const PERGUNTAS_AULAS = [
   {
     pergunta: 'Em quais dias e horários posso ter aula?',
     resposta: `O horário é combinado no agendamento. O clube abre todos os dias: ${horariosPorExtenso}.`,
+  },
+  {
+    pergunta: 'Preciso levar raquete para a primeira aula?',
+    resposta:
+      'Não é preciso comprar raquete antes da primeira aula. Ao agendar, pergunte se há raquete para usar no dia. Quando for comprar, peça ajuda ao professor, que já viu você bater na bola.',
   },
   {
     pergunta: 'Onde acontecem as aulas?',

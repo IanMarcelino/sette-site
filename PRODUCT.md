@@ -26,7 +26,7 @@ O modelo de acesso é o que um clube vizinho não copia de graça: **aberto ao p
 
 ## Operating Context
 
-- **Endereço:** Rua Valdetário Mota, 1058 — Papicu, Fortaleza — CE, CEP 60175-742
+- **Endereço:** Rua Valdetário Mota, 1058 — Papicu, Fortaleza — CE, CEP 60175-740 (conferido com a ficha do Google em 17/12/2026)
 - **Funcionamento:** Segunda a sexta 06h00–23h00 · Sábado 07h00–22h00 · Domingo e feriados 07h00–20h00
 - **Canal de reserva:** o app **SETTE RACKET CLUB** (App Store `id6796340153` · Google Play `es.tpc.matchpoint.appclient.setteracketclub`), white-label da TPC Matchpoint Brasil, publicado em 4 de setembro de 2026. Gratuito, iOS 12+.
 - **Link curto do app:** `setteclub.com/app` — rota do próprio site que detecta o aparelho e redireciona para a loja certa. É o destino do QR e serve para bio de rede social, mensagem e material impresso.

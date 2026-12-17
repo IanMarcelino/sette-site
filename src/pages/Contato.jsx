@@ -118,7 +118,7 @@ function Hero() {
       eyebrow="Contato · Fortaleza"
       titulo={
         <>
-          Vamos <em className="font-light">conversar?</em>
+          Reservas <em className="font-light">e contato</em>
         </>
       }
       texto="A quadra se reserva pelo app ou numa conversa com o clube. Aulas de tênis se agendam pelo WhatsApp, que também atende quem prefere falar com a gente."

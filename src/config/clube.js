@@ -20,7 +20,7 @@ export const CLUBE = {
 
   endereco: 'Rua Valdetário Mota, 1058',
   bairro: 'Papicu',
-  cep: '60175-742',
+  cep: '60175-740',
 
   instagram: 'setteracketclub',
 
@@ -36,11 +36,12 @@ export const CLUBE = {
     android: 'es.tpc.matchpoint.appclient.setteracketclub',
   },
 
-  // Trecho do Papicu (CEP 60175-742). A rua atravessa três bairros — Vicente
+  // Endereço, CEP e ponto conferidos com a ficha do clube no Google em
+  // 17/12/2026. Trecho do Papicu (CEP 60175-740). A rua atravessa três bairros — Vicente
   // Pinzón, Papicu e Cocó — com coordenadas bem distantes entre si, então o
   // bairro é o que define o pin, não o nome da via.
-  lat: -3.7376723,
-  lng: -38.4811649,
+  lat: -3.7390024,
+  lng: -38.4820922,
 
   horarios: [
     { dia: 'Segunda — Sexta', hora: '06h00 — 23h00' },

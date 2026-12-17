@@ -17,7 +17,7 @@ const PUBLICOS = [
     link: { to: '/guia-do-jogador/como-comecar-no-tenis', rotulo: 'O que levar na primeira aula' },
   },
   {
-    titulo: 'Para crianças',
+    titulo: 'Tênis infantil',
     texto:
       'O elenco tem professores com anos de trabalho com crianças. Ednardo de Oliveira criou a metodologia Kids, de desenvolvimento infantil pelo tênis, e Danilo Lobão ensina da iniciação à performance há mais de quinze anos.',
   },
