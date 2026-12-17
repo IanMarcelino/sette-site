@@ -157,7 +157,7 @@ function DetalhesEMapa() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Onde nos encontrar
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-10 text-balance">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] mb-10 text-balance">
             Papicu, Fortaleza
           </h2>
 
@@ -274,15 +274,15 @@ function Horarios() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Funcionamento
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">Horários do clube</h2>
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">Horários do clube</h2>
         </motion.div>
 
         <motion.div initial="hidden" animate={controls} variants={reveal} className="lg:col-span-8 divide-y divide-sand/70 border-t border-b border-sand/70">
           {CLUBE.horarios.map((h) => (
-            <div key={h.dia} className="flex items-baseline justify-between gap-6 py-7">
-              <span className="font-display text-3xl sm:text-4xl font-light text-navy">{h.dia}</span>
+            <div key={h.dia} className="flex items-baseline justify-between gap-6 py-6">
+              <span className="font-display text-2xl sm:text-3xl font-light text-navy">{h.dia}</span>
               <span aria-hidden="true" className="flex-1 mx-2 border-b border-dotted border-stone/70 translate-y-[-4px]" />
-              <span className="font-display text-2xl sm:text-3xl text-terracotta font-light tabular-nums whitespace-nowrap">{h.hora}</span>
+              <span className="font-display text-xl sm:text-2xl text-terracotta font-light tabular-nums whitespace-nowrap">{h.hora}</span>
             </div>
           ))}
         </motion.div>
@@ -295,12 +295,9 @@ export default function Contato() {
   return (
     <>
       <Hero />
-      {/* Canal principal de reserva, então vem antes de endereço e horário.
-          Hero é `navy` e Detalhes é `cream`: o app fica em `warm` e a
-          alternância de campo segue de pé. */}
-      <AppSette campo="quente" />
       <DetalhesEMapa />
       <Horarios />
+      <AppSette campo="quente" />
       <PerguntasFrequentes />
     </>
   )

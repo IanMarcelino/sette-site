@@ -87,7 +87,7 @@ export default function PercursoEspacos() {
                 <span className="h-px flex-1 bg-paper-ink/25" />
                 <span className="text-[0.65rem] tracking-[0.16em] uppercase text-paper-ink font-light font-body">{e.meta}</span>
               </div>
-              <h3 className="font-display italic font-light text-navy text-5xl sm:text-6xl lg:text-7xl leading-[1] text-balance">{e.nome}</h3>
+              <h3 className="font-display italic font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.02] text-balance">{e.nome}</h3>
               <p className="mt-7 text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">{e.texto}</p>
               <Acesso espaco={e} />
             </div>

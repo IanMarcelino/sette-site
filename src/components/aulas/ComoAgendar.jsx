@@ -37,7 +37,7 @@ export default function ComoAgendar() {
         <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
           Agendamento
         </span>
-        <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+        <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">
           Como agendar sua aula
         </h2>
         <div className="w-12 h-[2px] bg-terracotta my-8" />
@@ -45,10 +45,10 @@ export default function ComoAgendar() {
         <ol className="grid grid-cols-1 md:grid-cols-3 gap-x-10 gap-y-10 mt-12">
           {PASSOS.map((p, i) => (
             <li key={p.titulo} className="border-t border-sand-deep/60 pt-6">
-              <span aria-hidden="true" className="block font-display text-7xl sm:text-8xl font-light text-terracotta tabular-nums leading-none">
+              <span aria-hidden="true" className="block font-display text-5xl sm:text-6xl font-light text-terracotta tabular-nums leading-none">
                 {i + 1}
               </span>
-              <h3 className="mt-6 font-display text-3xl sm:text-4xl font-light text-navy">{p.titulo}</h3>
+              <h3 className="mt-5 font-display text-2xl sm:text-3xl font-light text-navy">{p.titulo}</h3>
               <p className="mt-3 text-sm sm:text-base text-stone font-light leading-relaxed font-body max-w-sm">
                 {p.texto}
               </p>

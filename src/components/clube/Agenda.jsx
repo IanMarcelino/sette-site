@@ -13,17 +13,17 @@ export default function Agenda() {
       <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
         Agenda
       </span>
-      <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] max-w-3xl text-balance">
+      <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] max-w-3xl text-balance">
         O que acontece fora da partida
       </h2>
 
       <ul className="mt-12 lg:mt-16 border-t border-sand">
         {eventos.map((e, i) => (
-          <li key={e.titulo} className="agenda-linha group relative grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-baseline py-8 sm:py-10 border-b border-sand">
+          <li key={e.titulo} className="agenda-linha group relative grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-10 items-baseline py-7 sm:py-8 border-b border-sand">
             <span aria-hidden="true" className="lg:col-span-1 font-display font-light text-terracotta text-2xl tabular-nums">
               {String(i + 1).padStart(2, '0')}
             </span>
-            <h3 className="lg:col-span-6 font-display font-light text-navy text-3xl sm:text-5xl leading-tight">{e.titulo}</h3>
+            <h3 className="lg:col-span-6 font-display font-light text-navy text-2xl sm:text-3xl leading-tight">{e.titulo}</h3>
             <p className="lg:col-span-5 text-sm sm:text-base text-stone font-light leading-relaxed font-body max-w-md">{e.desc}</p>
             <span aria-hidden="true" className="agenda-fio" />
           </li>

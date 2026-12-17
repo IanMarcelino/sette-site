@@ -26,7 +26,7 @@ export default function PorQueSaibro() {
 
         <div className="lg:col-span-5 lg:pr-8 xl:pr-16">
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">O piso</span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">
             Por que aprender tênis no saibro
           </h2>
           <div className="w-12 h-[2px] bg-terracotta my-8" />

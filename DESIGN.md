@@ -281,6 +281,21 @@ Aparece na seção do app **só no desktop**, e essa condição é a regra: num 
 
 O selo mostrado é o `badge-*.svg` do próprio projeto, não a arte baixada da loja. O ícone do app já é o selo da marca, então a versão vetorial é a mesma imagem sem o peso de um PNG — e sem o canto arredondado que a loja aplica. Ele aparece dentro de uma moldura de 1px **reta**, e essa é a piada silenciosa do bloco: a loja arredonda, nós não.
 
+### Escala de tipo das seções
+Definida em 17/12/2026, depois que o redesenho deixou títulos de tamanhos diferentes de uma seção para outra. Vale para todas as páginas.
+
+| Papel | Tamanho (celular → computador) | Onde |
+|---|---|---|
+| Título de abertura (h1) | 48 → 96px | Só nas aberturas de página |
+| Nome de ambiente | 36 → 60px, itálico | Pranchas de O Clube |
+| Título de seção (h2) | 30 → 48px | Toda seção, sem exceção |
+| Título de item | 24 → 30px | Linhas de agenda, guia, públicos, passos, horários |
+| Pergunta | 20 → 24px | Perguntas frequentes |
+| Texto | 14 → 16px (18px em parágrafo de destaque) | Corpo |
+| Etiqueta | 10,4px, caixa alta | Acima do título |
+
+Nenhum título de item passa do título da seção em que está.
+
 ### O clube em quatro partes
 `Modalidades`, na Home: quatro portas de entrada numa faixa de borda a borda, sob etiqueta, título e filete centrados. Aprovada pelo cliente em 16/12/2026. É, com as aberturas de página e os carrosséis, uma das poucas composições que saem da grade contida.
 

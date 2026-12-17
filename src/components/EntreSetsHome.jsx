@@ -26,7 +26,7 @@ export default function EntreSetsHome() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
             Dicas e respostas
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">
             Guia do jogador
           </h2>
         </div>
@@ -55,7 +55,7 @@ export default function EntreSetsHome() {
                   {String(i + 1).padStart(2, '0')}
                 </span>
                 <span className="flex-1 min-w-0">
-                  <h3 className="guia-titulo font-display font-light text-2xl sm:text-4xl leading-tight text-balance">
+                  <h3 className="guia-titulo font-display font-light text-2xl sm:text-3xl leading-tight text-balance">
                     {a.titulo}
                   </h3>
                   <span className="guia-corpo">

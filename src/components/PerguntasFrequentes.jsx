@@ -37,7 +37,7 @@ export default function PerguntasFrequentes({
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             {eyebrow}
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">{titulo}</h2>
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">{titulo}</h2>
           <div className="w-12 h-[2px] bg-terracotta mt-8" />
         </motion.div>
 
@@ -49,8 +49,8 @@ export default function PerguntasFrequentes({
         >
           {perguntas.map(({ pergunta, resposta }) => (
             <details key={pergunta} className="group">
-              <summary className="group/pergunta flex items-center justify-between gap-6 py-7 cursor-pointer list-none [&::-webkit-details-marker]:hidden [-webkit-tap-highlight-color:transparent]">
-                <h3 className="font-display text-2xl sm:text-3xl font-light text-navy text-balance transition-colors duration-500 ease-out group-hover/pergunta:text-terracotta group-active/pergunta:text-terracotta">
+              <summary className="group/pergunta flex items-center justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden [-webkit-tap-highlight-color:transparent]">
+                <h3 className="font-display text-xl sm:text-2xl font-light text-navy text-balance transition-colors duration-500 ease-out group-hover/pergunta:text-terracotta group-active/pergunta:text-terracotta">
                   {pergunta}
                 </h3>
                 <span aria-hidden="true" className="relative w-4 h-4 flex-shrink-0">

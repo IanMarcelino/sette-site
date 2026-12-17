@@ -1,5 +1,4 @@
 import { motion, AnimatePresence } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../../hooks/useScrollReveal'
 import { useCarrossel } from '../../hooks/useCarrossel'
 import { elenco } from '../../data/elenco'
@@ -73,14 +72,12 @@ export default function Elenco() {
   const agendar = urlAgendarAula()
 
   return (
-    // `id="aulas"`: destino antigo do card de Tênis da Home, mantido para links
-    // externos. A venda da aula mora em /aulas-de-tenis; aqui o elenco apresenta
-    // o clube, e o parágrafo de abertura leva para lá.
+    // `id="professores"`: destino do botão "Ver os professores" da abertura.
     <section
-      id="aulas"
+      id="professores"
       className="relative bg-navy overflow-hidden py-20 sm:py-24 lg:py-28 px-6 sm:px-10 scroll-mt-20"
       aria-roledescription="carrossel"
-      aria-label="Aulas de tênis e elenco do Sette Racket Club"
+      aria-label="Professores de tênis do Sette Racket Club"
       onKeyDown={aoTeclar}
       ref={ref}
     >
@@ -96,24 +93,16 @@ export default function Elenco() {
         >
           <div className="lg:col-span-7">
             <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
-              Aulas de tênis
+              Elenco
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream leading-tight text-balance">
-              Quem ensina no Sette
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-cream leading-[1.08] text-balance">
+              Os professores de tênis do Sette
             </h2>
             <div className="w-12 h-[2px] bg-terracotta-on-dark/70 mt-8" />
           </div>
           <p className="lg:col-span-5 text-sm text-stone-light/85 font-light leading-relaxed font-body max-w-md">
-            Aulas de tênis no saibro, em Fortaleza. Cinco profissionais assinam
-            o trabalho de quadra no Sette, do primeiro contato com a raquete à
-            preparação de quem compete.{' '}
-            <Link
-              to="/aulas-de-tenis"
-              className="text-terracotta-on-dark underline underline-offset-4 decoration-1 hover:text-cream transition-colors duration-300"
-            >
-              Veja como são as aulas
-            </Link>
-            .
+            Quatro professores em quadra e um preparador físico. Três dos quatro professores têm certificação da
+            Confederação Brasileira de Tênis (CBT) ou da International Tennis Federation (ITF).
           </p>
         </motion.div>
 
@@ -194,6 +183,24 @@ export default function Elenco() {
                 </motion.div>
               </AnimatePresence>
             </div>
+
+            {/* As outras fichas ficam no HTML, fechadas: quem busca um professor
+                pelo nome encontra a página, e o carrossel segue mostrando uma
+                por vez. */}
+            {elenco
+              .filter((p) => p.id !== atual.id)
+              .map((p) => (
+                <div key={p.id} hidden>
+                  <h3>{p.nome}</h3>
+                  <p>{p.papel}</p>
+                  <p>{p.resumo}</p>
+                  <ul>
+                    {p.credenciais.map((c) => (
+                      <li key={c}>{c}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
           </div>
         </motion.div>
 

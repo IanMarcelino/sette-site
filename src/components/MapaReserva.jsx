@@ -69,7 +69,7 @@ export default function MapaReserva() {
             <span className="block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-5">
               {info.tipo}
             </span>
-            <p className="font-display font-light text-cream text-5xl sm:text-6xl leading-[1.02] text-balance">{info.nome}</p>
+            <p className="font-display font-light text-cream text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">{info.nome}</p>
             <div className="w-12 h-[2px] bg-terracotta-on-dark my-7" />
             <p className="text-sm sm:text-base text-stone-light font-light leading-relaxed font-body max-w-sm min-h-[4.5rem]">
               {info.texto}

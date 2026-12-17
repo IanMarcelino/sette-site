@@ -176,7 +176,7 @@ export default function Momentos() {
             <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
               Artigos
             </span>
-            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
+            <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-navy leading-[1.08] text-balance">
               Em que ponto do jogo você está?
             </h2>
             <div className="w-12 h-[2px] bg-terracotta mt-8" />

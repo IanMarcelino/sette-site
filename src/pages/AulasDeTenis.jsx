@@ -2,7 +2,7 @@ import AberturaPagina from '../components/AberturaPagina'
 import { jogador } from '../data/heroi'
 import { urlAgendarAula } from '../config/clube'
 import ParaQuem from '../components/aulas/ParaQuem'
-import Professores from '../components/aulas/Professores'
+import Elenco from '../components/aulas/Elenco'
 import PorQueSaibro from '../components/aulas/PorQueSaibro'
 import ComoAgendar from '../components/aulas/ComoAgendar'
 import PerguntasFrequentes from '../components/PerguntasFrequentes'
@@ -36,7 +36,7 @@ export default function AulasDeTenis() {
         </a>
       </AberturaPagina>
       <ParaQuem />
-      <Professores />
+      <Elenco />
       <PorQueSaibro />
       <ComoAgendar />
       <PerguntasFrequentes perguntas={PERGUNTAS_AULAS} eyebrow="Antes de agendar" titulo="Perguntas sobre as aulas" />

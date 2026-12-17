@@ -128,7 +128,7 @@ export default function AppSette({ campo = 'claro', id = 'app-sette' }) {
 
           <h2
             id={`${id}-titulo`}
-            className={`font-display text-3xl sm:text-4xl font-light leading-snug text-balance ${t.titulo}`}
+            className={`font-display text-3xl sm:text-4xl lg:text-5xl font-light leading-[1.08] text-balance ${t.titulo}`}
           >
             Reserve sua quadra pelo aplicativo
           </h2>

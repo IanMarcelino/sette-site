@@ -5,11 +5,10 @@ import PercursoEspacos from '../components/espaco/PercursoEspacos'
 import MapaReserva from '../components/MapaReserva'
 import TemposDoDia from '../components/experiencia/TemposDoDia'
 import Agenda from '../components/clube/Agenda'
-import Elenco from '../components/clube/Elenco'
 import AppSette from '../components/AppSette'
 
 // O Clube reúne o que antes eram três páginas (O Clube, O Espaço, Experiência):
-// o nome, os ambientes, a planta, o dia dentro do clube, a agenda e o elenco.
+// o nome, os ambientes, a planta, o dia dentro do clube, e a agenda. Os professores ficam em Aulas.
 // Os endereços antigos redirecionam para cá (vercel.json), e as âncoras
 // `#espaco` e `#experiencia` marcam onde cada página antiga começa.
 export default function OClube() {
@@ -36,7 +35,6 @@ export default function OClube() {
         <TemposDoDia />
       </div>
       <Agenda />
-      <Elenco />
       <AppSette campo="quente" />
     </>
   )

@@ -35,7 +35,7 @@ export default function Philosophy() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Por que Sette?
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05]">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08]">
             Sete, em italiano. <em className="text-terracotta">Set</em>, no tênis.
           </h2>
           <div className="w-12 h-[2px] bg-terracotta my-8" />

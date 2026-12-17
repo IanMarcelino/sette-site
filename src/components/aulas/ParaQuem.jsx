@@ -43,7 +43,7 @@ export default function ParaQuem() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Para quem é
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">
             Do primeiro contato à competição
           </h2>
           <div className="w-12 h-[2px] bg-terracotta mt-8" />
@@ -52,10 +52,10 @@ export default function ParaQuem() {
         <div className="lg:col-span-8 divide-y divide-sand border-t border-b border-sand">
           {PUBLICOS.map((p) => (
             <div key={p.titulo} className="py-10 sm:py-12 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-8">
-              <h3 className="sm:col-span-5 font-display text-3xl sm:text-4xl font-light text-navy leading-snug text-balance">
+              <h3 className="sm:col-span-5 font-display text-2xl sm:text-3xl font-light text-navy leading-snug text-balance">
                 {p.titulo}
               </h3>
-              <div className="sm:col-span-7 text-base sm:text-lg text-stone font-light leading-relaxed font-body">
+              <div className="sm:col-span-7 text-sm sm:text-base text-stone font-light leading-relaxed font-body">
                 <p>{p.texto}</p>
                 {p.link && (
                   <p className="mt-1">

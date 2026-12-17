@@ -26,7 +26,7 @@ export default function FechoEntreSets() {
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             De volta à quadra
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-navy leading-[1.08] text-balance">
             A pausa acabou. Qual é o próximo set?
           </h2>
           <div className="w-12 h-[2px] bg-terracotta my-8" />

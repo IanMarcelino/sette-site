@@ -75,7 +75,7 @@ export default function PorDentro() {
           <span className="block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-5">
             Por dentro
           </span>
-          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">
+          <h2 className="font-display font-light text-navy text-3xl sm:text-4xl lg:text-5xl leading-[1.08] text-balance">
             O clube continua fora da quadra
           </h2>
           <div className="w-12 h-[2px] bg-terracotta my-7" />

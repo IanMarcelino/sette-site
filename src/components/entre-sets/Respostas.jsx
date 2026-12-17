@@ -127,7 +127,7 @@ export default function Respostas() {
         <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
           Em duas linhas
         </span>
-        <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream leading-tight text-balance">
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-light text-cream leading-[1.08] text-balance">
           Respostas curtas
         </h2>
         <div className="w-12 h-[2px] bg-terracotta-on-dark mt-8 mb-12 lg:mb-16" />
