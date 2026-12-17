@@ -8,7 +8,7 @@
  * da Home, e crawlers de IA (que não executam JavaScript) não viam texto algum.
  *
  * Saída em dist/:
- *   index.html, o-clube.html, o-espaco.html, ...  (a Vercel serve sem o .html,
+ *   index.html, o-clube.html, aulas-de-tenis.html, ...  (a Vercel serve sem o .html,
  *   via `cleanUrls` no vercel.json), 404.html, sitemap.xml, robots.txt, llms.txt
  */
 import { build } from 'vite'
@@ -150,7 +150,7 @@ const lojas = [
 
 const llms = `# ${CLUBE.nome}
 
-> Clube de tênis e padel em Fortaleza (Ceará, Brasil), no bairro Papicu. Quadras de tênis no saibro e quadras de padel, lounge, bar e área social. Aberto ao público geral, com um número reduzido de membros com acesso privilegiado. A reserva de quadra é feita pelo app do clube.
+> Clube de tênis e padel em Fortaleza (Ceará, Brasil), no bairro Papicu. Quadras de tênis no saibro e quadras de padel, lounge, bar e área social. Aberto ao público geral, com um número reduzido de membros com acesso privilegiado. A reserva de quadra é feita pelo WhatsApp ou pelo app do clube.
 
 ## Fatos
 

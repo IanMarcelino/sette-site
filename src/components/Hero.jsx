@@ -96,14 +96,14 @@ export default function Hero() {
         </div>
 
         <h1 className="abre-nome font-display font-light text-cream">
-          {/* O nome inteiro é o que leitores de tela e buscadores leem; as letras
-              soltas são só o desenho. */}
-          <span className="sr-only">Sette Racket Club: clube de tênis e padel em Fortaleza </span>
           <span aria-hidden="true" className="abre-palavra">
             {'Sette'.split('').map((l, i) => (
               <span key={i} className="abre-letra">{l}</span>
             ))}
           </span>
+          {/* O nome inteiro é o que leitores de tela e buscadores leem; as letras
+              soltas são só o desenho. */}
+          <span className="sr-only"> Racket Club: clube de tênis e padel em Fortaleza</span>
         </h1>
         <p className="abre-sub text-[0.7rem] sm:text-xs tracking-ultra-wide uppercase text-cream/80 font-light font-body">
           Tênis e padel <span aria-hidden="true" className="mx-3 text-terracotta-on-photo">·</span> Fortaleza

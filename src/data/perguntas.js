@@ -29,11 +29,11 @@ export const horariosPorExtenso = `${horarios.slice(0, -1).join('; ')}; e ${hora
 export const PERGUNTAS = [
   {
     pergunta: 'Preciso ser membro para jogar no Sette?',
-    resposta: `Não. O ${CLUBE.nome} é aberto ao público: qualquer pessoa reserva quadra de tênis ou de padel pelo app do clube. Os membros, em número reduzido, têm acesso privilegiado.`,
+    resposta: `Não. O ${CLUBE.nome} é aberto ao público: qualquer pessoa reserva quadra de tênis ou de padel pelo WhatsApp ou pelo app do clube. Os membros, em número reduzido, têm acesso privilegiado.`,
   },
   {
     pergunta: 'Como reservo uma quadra?',
-    resposta: `Pelo app gratuito SETTE RACKET CLUB, para iPhone e Android. É nele que ficam os horários livres e a reserva. Se preferir falar com alguém, o WhatsApp ${CLUBE.telefone} atende.`,
+    resposta: `Pelo WhatsApp ${CLUBE.telefone}, numa conversa com o clube, ou pelo app gratuito SETTE RACKET CLUB, para iPhone e Android, onde ficam os horários livres.`,
   },
   {
     pergunta: 'Quais esportes posso jogar no clube?',
