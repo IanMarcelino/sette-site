@@ -1,6 +1,7 @@
 import { CLUBE, urlAppStore, urlPlayStore, urlInstagram } from '../config/clube.js'
 import { ORIGEM, IMAGEM_PADRAO, PAGINAS, PALAVRAS_CHAVE, urlDe } from './paginas.js'
-import { PERGUNTAS } from '../data/perguntas.js'
+import { PERGUNTAS, PERGUNTAS_AULAS } from '../data/perguntas.js'
+import { CAMINHO_ENTRE_SETS } from '../data/artigos.js'
 import { elenco } from '../data/elenco.js'
 
 /**
@@ -15,6 +16,7 @@ import { elenco } from '../data/elenco.js'
 /** Tags <meta> da página, como pares [atributo, chave, conteúdo]. */
 export function metasDaPagina(pagina) {
   const url = urlDe(pagina.caminho)
+  const imagem = pagina.imagem ?? IMAGEM_PADRAO
   const robots =
     pagina.indexar === false
       ? 'noindex, follow'
@@ -26,20 +28,20 @@ export function metasDaPagina(pagina) {
     metas: [
       ['name', 'description', pagina.descricao],
       ['name', 'robots', robots],
-      ['property', 'og:type', 'website'],
+      ['property', 'og:type', pagina.artigo ? 'article' : 'website'],
       ['property', 'og:site_name', CLUBE.nome],
       ['property', 'og:locale', 'pt_BR'],
       ['property', 'og:url', url],
       ['property', 'og:title', pagina.titulo],
       ['property', 'og:description', pagina.descricao],
-      ['property', 'og:image', IMAGEM_PADRAO.url],
-      ['property', 'og:image:width', String(IMAGEM_PADRAO.largura)],
-      ['property', 'og:image:height', String(IMAGEM_PADRAO.altura)],
-      ['property', 'og:image:alt', IMAGEM_PADRAO.alt],
+      ['property', 'og:image', imagem.url],
+      ['property', 'og:image:width', String(imagem.largura)],
+      ['property', 'og:image:height', String(imagem.altura)],
+      ['property', 'og:image:alt', imagem.alt],
       ['name', 'twitter:card', 'summary_large_image'],
       ['name', 'twitter:title', pagina.titulo],
       ['name', 'twitter:description', pagina.descricao],
-      ['name', 'twitter:image', IMAGEM_PADRAO.url],
+      ['name', 'twitter:image', imagem.url],
     ],
   }
 }
@@ -122,7 +124,7 @@ function clube() {
       oferta(
         'Aulas de tênis',
         'Aulas de tênis no saibro, individuais e em grupo, para crianças e adultos, da iniciação à competição. Agendamento pelo WhatsApp.',
-        `${ORIGEM}/o-clube#aulas`,
+        `${ORIGEM}/aulas-de-tenis`,
       ),
       oferta('Reserva de quadra de tênis', 'Quadras de tênis no saibro, reservadas pelo app do clube.', `${ORIGEM}/contato`),
       oferta('Reserva de quadra de padel', 'Quadras de padel, reservadas pelo app do clube.', `${ORIGEM}/contato`),
@@ -160,18 +162,24 @@ function app() {
 }
 
 /** Perguntas da página como `Question`, com o mesmo texto da seção visível. */
-const perguntas = () =>
-  PERGUNTAS.map(({ pergunta, resposta }) => ({
+const LISTAS = { perguntas: PERGUNTAS, 'perguntas-aulas': PERGUNTAS_AULAS }
+const listaDePerguntas = (blocos) => LISTAS[blocos.find((b) => LISTAS[b])]
+const perguntas = (lista) =>
+  lista.map(({ pergunta, resposta }) => ({
     '@type': 'Question',
     name: pergunta,
     acceptedAnswer: { '@type': 'Answer', text: resposta },
   }))
 
-/** O elenco de O Clube como pessoas ligadas ao clube. */
-const pessoas = (url) =>
+/**
+ * O elenco como pessoas ligadas ao clube. O `@id` é o mesmo em toda página que
+ * as mostra — aponta para a ficha completa em Aulas de tênis —, para que o
+ * buscador leia uma pessoa, e não uma por página.
+ */
+const pessoas = () =>
   elenco.map((p) => ({
     '@type': 'Person',
-    '@id': `${url}#${p.id}`,
+    '@id': `${ORIGEM}/aulas-de-tenis#${p.id}`,
     name: p.nome,
     jobTitle: p.papel,
     description: p.resumo,
@@ -182,7 +190,8 @@ const pessoas = (url) =>
 function paginaWeb(pagina) {
   const url = urlDe(pagina.caminho)
   const blocos = pagina.blocos ?? []
-  const tipos = ['WebPage', pagina.tipo, blocos.includes('perguntas') && 'FAQPage'].filter(Boolean)
+  const lista = listaDePerguntas(blocos)
+  const tipos = ['WebPage', pagina.tipo, lista && 'FAQPage'].filter(Boolean)
   const p = {
     '@type': tipos.length > 1 ? tipos : tipos[0],
     '@id': `${url}#pagina`,
@@ -192,21 +201,43 @@ function paginaWeb(pagina) {
     inLanguage: 'pt-BR',
     isPartOf: { '@id': ID_SITE },
     about: { '@id': ID_CLUBE },
-    primaryImageOfPage: { '@type': 'ImageObject', url: IMAGEM_PADRAO.url },
+    primaryImageOfPage: { '@type': 'ImageObject', url: (pagina.imagem ?? IMAGEM_PADRAO).url },
   }
   // Numa FAQPage, as perguntas são a entidade principal da página.
-  if (blocos.includes('perguntas')) p.mainEntity = perguntas()
+  if (lista) p.mainEntity = perguntas(lista)
   return p
+}
+
+/** O artigo em si. Autor e editor são o clube: nenhum texto é assinado por pessoa. */
+function artigoEntreSets(pagina) {
+  const url = urlDe(pagina.caminho)
+  const { titulo, descricao, data, atualizado = data } = pagina.artigo
+  return {
+    '@type': 'BlogPosting',
+    '@id': `${url}#artigo`,
+    headline: titulo,
+    description: descricao,
+    datePublished: data,
+    dateModified: atualizado,
+    inLanguage: 'pt-BR',
+    image: pagina.imagem.url,
+    author: { '@id': ID_CLUBE },
+    publisher: { '@id': ID_CLUBE },
+    mainEntityOfPage: { '@id': `${url}#pagina` },
+  }
 }
 
 function trilha(pagina) {
   const inicio = PAGINAS[0]
+  const passos = [inicio, pagina.artigo && PAGINAS.find((p) => p.caminho === CAMINHO_ENTRE_SETS), pagina].filter(Boolean)
   return {
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: inicio.nome, item: urlDe(inicio.caminho) },
-      { '@type': 'ListItem', position: 2, name: pagina.nome, item: urlDe(pagina.caminho) },
-    ],
+    itemListElement: passos.map((p, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: p.nome,
+      item: urlDe(p.caminho),
+    })),
   }
 }
 
@@ -216,7 +247,8 @@ export function dadosEstruturados(pagina) {
   const grafo = [clube(), site(), paginaWeb(pagina)]
   if (pagina.caminho === '/') grafo.push(app())
   else grafo.push(trilha(pagina))
-  if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas(urlDe(pagina.caminho)))
+  if (pagina.artigo) grafo.push(artigoEntreSets(pagina))
+  if (pagina.blocos?.includes('elenco')) grafo.push(...pessoas())
   return { '@context': 'https://schema.org', '@graph': grafo.filter(Boolean) }
 }
 

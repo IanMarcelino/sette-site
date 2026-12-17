@@ -13,16 +13,18 @@
  * Regras de escrita (o build avisa quando uma delas é violada):
  * - `titulo` até 60 caracteres, termo de busca antes da marca, único no site;
  * - `descricao` entre 120 e 160 caracteres, no presente, sem superlativo, única;
- * - cada página disputa um assunto próprio — Home o clube, O Clube os
- *   aulas de tênis e quem as dá, O Espaço as quadras, Contato a reserva —, para que duas
- *   páginas do site não concorram pela mesma busca.
+ * - cada página disputa um assunto próprio — Home o clube, Aulas de tênis as
+ *   aulas e quem as dá, O Clube a história e a marca, O Espaço as quadras,
+ *   Contato a reserva —, para que duas páginas do site não concorram pela
+ *   mesma busca.
  *
  * Campos de dados estruturados (lidos por `src/seo/cabecalho.js`):
  * - `tipo`: subtipo de WebPage do schema.org (`AboutPage`, `ContactPage`…);
- * - `blocos`: grafos extras da página — `perguntas` (FAQPage) e `elenco`
- *   (Person). Só entram onde o conteúdo correspondente está visível na página,
+ * - `blocos`: grafos extras da página — `perguntas` (FAQPage, as gerais),
+ *   `perguntas-aulas` (FAQPage, as de aula) e `elenco` (Person). Só entram onde o conteúdo correspondente está visível na página,
  *   como o Google exige.
  */
+import { ARTIGOS, CAMINHO_ENTRE_SETS, caminhoDoArtigo } from '../data/artigos.js'
 
 /**
  * Endereço público do site, sem barra no fim.
@@ -42,6 +44,23 @@ export const IMAGEM_PADRAO = {
   alt: 'Vista aérea da quadra de saibro com o brasão do Sette Racket Club gravado no piso',
 }
 
+/** Cada artigo de Entre Sets como página. Os metadados vêm de `src/data/artigos.js`. */
+const paginasDosArtigos = ARTIGOS.map((a) => ({
+  caminho: caminhoDoArtigo(a.slug),
+  nome: a.titulo,
+  titulo: a.tituloBusca,
+  descricao: a.descricao,
+  prioridade: 0.6,
+  fonte: [`src/artigos/${a.slug}.md`],
+  imagem: {
+    url: `${ORIGEM}/og/${a.capa}.jpg`,
+    largura: 1200,
+    altura: 630,
+    alt: `Aquarela do Sette Racket Club para o artigo "${a.titulo}"`,
+  },
+  artigo: a,
+}))
+
 export const PAGINAS = [
   {
     caminho: '/',
@@ -50,18 +69,32 @@ export const PAGINAS = [
     descricao:
       'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo app.',
     prioridade: 1.0,
-    fonte: ['src/pages/Home.jsx', 'src/components/Hero.jsx'],
+    fonte: [
+      'src/pages/Home.jsx',
+      'src/components/Hero.jsx',
+      'src/components/Concept.jsx',
+      'src/components/Modalidades.jsx',
+    ],
+  },
+  {
+    caminho: '/aulas-de-tenis',
+    nome: 'Aulas de tênis',
+    titulo: 'Aulas de tênis em Fortaleza | Sette Racket Club',
+    descricao:
+      'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos. Conheça os professores e suas credenciais e agende pelo WhatsApp.',
+    prioridade: 0.9,
+    fonte: ['src/pages/AulasDeTenis.jsx', 'src/components/aulas', 'src/data/elenco.js', 'src/data/perguntas.js'],
+    blocos: ['perguntas-aulas', 'elenco'],
   },
   {
     caminho: '/o-clube',
     nome: 'O Clube',
-    titulo: 'Aulas de tênis em Fortaleza | Sette Racket Club',
+    titulo: 'O clube e quem ensina | Sette Racket Club',
     descricao:
-      'Aulas de tênis no saibro em Fortaleza, individuais e em grupo, para crianças e adultos, com professores certificados pela CBT e ITF. Agende pelo WhatsApp.',
-    prioridade: 0.9,
+      'A origem do nome Sette, o símbolo gravado no saibro e os cinco profissionais do elenco. Conheça o clube de tênis e padel do Papicu, em Fortaleza.',
+    prioridade: 0.7,
     fonte: ['src/pages/OClube.jsx', 'src/data/elenco.js', 'src/components/clube/Elenco.jsx'],
     tipo: 'AboutPage',
-    blocos: ['elenco'],
   },
   {
     caminho: '/o-espaco',
@@ -70,7 +103,7 @@ export const PAGINAS = [
     descricao:
       'Oito quadras de tênis no saibro e de padel no Papicu, em Fortaleza, com lounge, bar, área VIP e 25 vagas de estacionamento. Conheça o projeto do Sette.',
     prioridade: 0.8,
-    fonte: ['src/pages/OEspaco.jsx'],
+    fonte: ['src/pages/OEspaco.jsx', 'src/components/espaco', 'src/data/espacos.js', 'src/config/clube.js'],
   },
   {
     caminho: '/experiencia',
@@ -79,7 +112,7 @@ export const PAGINAS = [
     descricao:
       'Torneios internos com ranking e premiação, clínicas e workshops com profissionais convidados e encontros no lounge. A rotina do Sette Racket Club.',
     prioridade: 0.7,
-    fonte: ['src/pages/Experiencia.jsx'],
+    fonte: ['src/pages/Experiencia.jsx', 'src/components/experiencia', 'src/data/tempos.js'],
   },
   {
     caminho: '/contato',
@@ -92,6 +125,17 @@ export const PAGINAS = [
     tipo: 'ContactPage',
     blocos: ['perguntas'],
   },
+  {
+    caminho: CAMINHO_ENTRE_SETS,
+    nome: 'Entre Sets',
+    titulo: 'Entre Sets: tênis e padel para quem joga | Sette',
+    descricao:
+      'A primeira aula, a primeira partida de padel, regras, pisos e tênis para crianças. Respostas diretas do Sette Racket Club, em Fortaleza.',
+    prioridade: 0.7,
+    fonte: ['src/pages/EntreSets.jsx', 'src/components/entre-sets', 'src/data/artigos.js', 'src/data/respostas.js'],
+    tipo: 'CollectionPage',
+  },
+  ...paginasDosArtigos,
   {
     // Rota do QR: só redireciona para a loja. Existe para gente, não para busca.
     caminho: '/app',

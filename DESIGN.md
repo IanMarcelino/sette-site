@@ -281,6 +281,16 @@ Aparece na seção do app **só no desktop**, e essa condição é a regra: num 
 
 O selo mostrado é o `badge-*.svg` do próprio projeto, não a arte baixada da loja. O ícone do app já é o selo da marca, então a versão vetorial é a mesma imagem sem o peso de um PNG — e sem o canto arredondado que a loja aplica. Ele aparece dentro de uma moldura de 1px **reta**, e essa é a piada silenciosa do bloco: a loja arredonda, nós não.
 
+### O clube em quatro partes
+`Modalidades`, na Home: quatro portas de entrada numa faixa de borda a borda, sob etiqueta, título e filete centrados. Aprovada pelo cliente em 16/12/2026. É, com as aberturas de página e os carrosséis, uma das poucas composições que saem da grade contida.
+
+- **Divisas:** linhas de 2px em Areia Lavada entre os painéis e nas bordas da faixa, como as linhas da quadra.
+- **Com cursor, a partir de 1024px:** um painel aberto por vez, valendo 2,4 vezes os outros. A faixa chega dividida em partes iguais e a primeira se abre. Título e faixa somam a altura da tela. O aberto leva moldura interna de 2px em Barro sobre Fotografia, a 8px da borda, seta e texto; os fechados mostram só o nome, sob um segundo véu.
+- **Sem cursor:** nada fica escondido. Empilhados no celular, dois a dois a partir de 640px, com os nomes na mesma altura.
+- **Foto:** tem lado fixo e não muda de escala; só a janela se move. O véu é sólido nos últimos 6rem, para o texto nunca cair sobre o assunto da foto.
+- **Movimento:** 700ms em `cubic-bezier(0.16, 1, 0.3, 1)`. A linha espera o nome passar antes de se desenhar. Sob movimento reduzido a troca é de uma vez.
+- **Foco do teclado:** a mesma moldura, em Cal e com 3px. O cursor parado não toma a faixa de quem está no teclado.
+
 ### Perguntas frequentes
 `PerguntasFrequentes`, na página Contato. Mesmo desenho da tabela de horários: lista entre filetes de 1px em Areia Lavada, pergunta em Title (Cormorant 300) e resposta em Body, em `max-w-3xl`, sempre em campo claro. Cada item é um `<details>` nativo — abre sem JavaScript e a resposta está no HTML desde o início. O sinal de abrir é um "+" desenhado em dois traços de 1px no barro do campo, nunca glifo; aberto, o traço vertical recolhe em 500ms e sobra o "−". O texto mora em `src/data/perguntas.js`, a mesma fonte do JSON-LD `FAQPage`.
 
@@ -304,6 +314,15 @@ Composição de item único, usada quando o conteúdo é uma sequência e não u
   Onde o trilho já mostra quantos são, quem é o ativo e leva a qualquer um em um toque, os dois saem: são o mesmo controle duas vezes, e ocupam altura que a seção não tem para gastar. O arrasto e as setas do teclado permanecem em qualquer caso.
 - **Movimento:** cruzamento de opacidade com deslocamento de 24px no sentido do salto, 500ms. Sem avanço automático: o sistema não pede atenção. Sob movimento reduzido a troca é corte seco e o arrasto sai.
 - **Acessibilidade:** `aria-roledescription="carrossel"` na seção, `aria-live="polite"` na região que troca, `aria-current` no item ativo do trilho, setas do teclado enquanto o foco estiver dentro da seção, e arrasto horizontal no toque.
+
+### Entre Sets
+A seção de conteúdo usa peças que o sistema já tem; três delas ganham um uso próprio.
+
+- **Trilho como escolha:** em "Em que ponto do jogo você está?" o trilho de 2px vem **acima** da composição. No Carousel ele mostra onde se está numa sequência; aqui ele responde à pergunta do título, e a resposta precisa estar na primeira tela.
+- **Figura que acompanha:** as aquarelas dos artigos ficam empilhadas no mesmo lugar (`Figuras`) e trocam com o artigo sob o cursor ou sob o foco, em 500ms. É apoio: sai da árvore de acessibilidade, e no celular não existe.
+- **Linha de artigo:** título em Title, etiqueta de assunto, seta em traço de 1px e o filete de 2px crescendo sob a linha (`LinhaArtigo`). É lista, nunca cartão.
+- **Resposta curta:** pergunta à esquerda, resposta em Cormorant à direita, sobre crepúsculo. A pergunta escolhida clareia e ganha o filete; não vira botão cheio. No celular é o mesmo `<details>` das perguntas frequentes, no par de cores do campo escuro.
+- **HTML do build:** sai sempre na versão do celular, com todos os artigos e todas as respostas no documento. A versão interativa entra depois que o navegador mede a tela.
 
 ## Do's and Don'ts
 

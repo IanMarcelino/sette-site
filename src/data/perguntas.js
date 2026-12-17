@@ -23,7 +23,8 @@ const faixaDeHorario = ({ dia, hora }) => {
 }
 
 const horarios = CLUBE.horarios.map(faixaDeHorario)
-const horariosPorExtenso = `${horarios.slice(0, -1).join('; ')}; e ${horarios.at(-1)}`
+/** A semana inteira numa frase. Também usado no fecho de O Espaço. */
+export const horariosPorExtenso = `${horarios.slice(0, -1).join('; ')}; e ${horarios.at(-1)}`
 
 export const PERGUNTAS = [
   {
@@ -71,5 +72,46 @@ export const PERGUNTAS = [
   {
     pergunta: 'Como faço para me tornar membro?',
     resposta: `As novas admissões de membros acontecem por processo seletivo ou por lista de prioridade. Para saber como participar, fale com o clube pelo WhatsApp ${CLUBE.telefone}.`,
+  },
+]
+
+/**
+ * Perguntas da página Aulas de tênis.
+ *
+ * Não repetem as de cima com as mesmas palavras: duas páginas com o mesmo par
+ * de pergunta e resposta concorrem entre si na busca. O que o clube ainda não
+ * informou (idade mínima, preço, grade de turmas) é dito como tal e mandado
+ * para o WhatsApp, nunca estimado.
+ */
+export const PERGUNTAS_AULAS = [
+  {
+    pergunta: 'Nunca joguei tênis. Posso começar no Sette?',
+    resposta:
+      'Pode. As aulas partem do primeiro contato com a raquete, e os professores têm experiência com todos os níveis. Ao agendar, avise que é a sua primeira vez.',
+  },
+  {
+    pergunta: 'As aulas são individuais ou em grupo?',
+    resposta:
+      'Os dois formatos existem. Na aula individual o professor trabalha só com você; na aula em grupo, você divide a quadra com outros alunos. Diga qual prefere ao agendar.',
+  },
+  {
+    pergunta: 'Tem aula de tênis para crianças?',
+    resposta: `Sim. O elenco tem professores com experiência em iniciação infantil. Para saber a partir de que idade e em quais horários, fale com o clube pelo WhatsApp ${CLUBE.telefone}.`,
+  },
+  {
+    pergunta: 'Preciso ser membro do clube para ter aula?',
+    resposta: `Não. O ${CLUBE.nome} atende o público em geral, e isso inclui as aulas.`,
+  },
+  {
+    pergunta: 'Quanto custa uma aula de tênis no Sette?',
+    resposta: `Os valores não são publicados no site. O clube informa pelo WhatsApp ${CLUBE.telefone}.`,
+  },
+  {
+    pergunta: 'Em quais dias e horários posso ter aula?',
+    resposta: `O horário é combinado no agendamento. O clube abre todos os dias: ${horariosPorExtenso}.`,
+  },
+  {
+    pergunta: 'Onde acontecem as aulas?',
+    resposta: `Nas quadras de saibro do clube, na ${CLUBE.endereco}, no ${CLUBE.bairro}, em Fortaleza. Há 25 vagas de estacionamento.`,
   },
 ]

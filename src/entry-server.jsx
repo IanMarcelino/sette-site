@@ -42,7 +42,12 @@ export async function render(caminho) {
         pronto()
       },
       final(pronto) {
-        resolve(Buffer.concat(pedacos).toString('utf8'))
+        // O React 18 completa com bytes nulos o pedaço em que uma letra acentuada
+        // não coube inteira. Eles não são texto: saem aqui. O que sobrar de
+        // quebrado (`\uFFFD`) para o build, em vez de ir para o ar.
+        const html = Buffer.concat(pedacos).toString('utf8').replaceAll('\0', '')
+        if (html.includes('\uFFFD')) reject(new Error(`HTML com caractere quebrado em ${caminho}`))
+        else resolve(html)
         pronto()
       },
     })

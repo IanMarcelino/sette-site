@@ -21,8 +21,13 @@ const reveal = {
  * carrossel; aberto, o traço vertical recolhe e sobra o de fechar.
  *
  * O texto vem de `src/data/perguntas.js`, a mesma fonte do JSON-LD `FAQPage`.
+ * Sem props, mostra as perguntas gerais do clube, como em Contato.
  */
-export default function PerguntasFrequentes() {
+export default function PerguntasFrequentes({
+  perguntas = PERGUNTAS,
+  eyebrow = 'Antes de reservar',
+  titulo = 'Perguntas frequentes',
+}) {
   const [ref, controls] = useScrollReveal(0.15)
 
   return (
@@ -30,9 +35,9 @@ export default function PerguntasFrequentes() {
       <div className="max-w-3xl mx-auto">
         <motion.div initial="hidden" animate={controls} variants={reveal} className="text-center mb-12">
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
-            Antes de reservar
+            {eyebrow}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-light text-navy">Perguntas frequentes</h2>
+          <h2 className="font-display text-3xl sm:text-4xl font-light text-navy">{titulo}</h2>
           <div className="w-12 h-[2px] bg-terracotta mx-auto mt-8" />
         </motion.div>
 
@@ -42,7 +47,7 @@ export default function PerguntasFrequentes() {
           variants={reveal}
           className="divide-y divide-sand/70 border-t border-b border-sand/70"
         >
-          {PERGUNTAS.map(({ pergunta, resposta }) => (
+          {perguntas.map(({ pergunta, resposta }) => (
             <details key={pergunta} className="group">
               <summary className="group/pergunta flex items-center justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden [-webkit-tap-highlight-color:transparent]">
                 <h3 className="font-display text-xl sm:text-2xl font-light text-navy text-balance transition-colors duration-500 ease-out group-hover/pergunta:text-terracotta group-active/pergunta:text-terracotta">

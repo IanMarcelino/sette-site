@@ -31,8 +31,9 @@ export default function Concept() {
 
             <div className="mx-auto my-10 w-10 h-[2px] bg-terracotta/40" />
 
-            <p className="text-sm sm:text-base text-stone font-light leading-relaxed max-w-lg mx-auto font-body">
-              Oito quadras, um bar, um lounge e um jardim, no mesmo quarteirão do Papicu.
+            <p className="text-sm sm:text-base text-stone font-light leading-relaxed max-w-lg mx-auto font-body text-balance">
+              Seis quadras de tênis no saibro, duas de padel, um bar, um lounge e um jardim, no mesmo
+              quarteirão do Papicu.
             </p>
           </motion.div>
       </div>

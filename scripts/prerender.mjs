@@ -12,7 +12,7 @@
  *   via `cleanUrls` no vercel.json), 404.html, sitemap.xml, robots.txt, llms.txt
  */
 import { build } from 'vite'
-import { readFile, writeFile, rm } from 'node:fs/promises'
+import { mkdir, readFile, writeFile, rm } from 'node:fs/promises'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import path from 'node:path'
@@ -65,6 +65,8 @@ async function gerar(pagina, caminhoRender = pagina.caminho) {
     .replace(BLOCO_SEO, () => htmlDoCabecalho(pagina).trimStart())
     .replace('<!--app-->', () => corpo)
   const arquivo = arquivoDe(pagina.caminho)
+  // Artigos moram em dist/entre-sets/: a pasta precisa existir antes do arquivo.
+  await mkdir(path.dirname(path.join(dist, arquivo)), { recursive: true })
   await writeFile(path.join(dist, arquivo), html)
   console.log(`  ${arquivo.padEnd(18)} ${pagina.titulo}`)
 }
@@ -168,7 +170,7 @@ const llms = `# ${CLUBE.nome}
 
 ${ssr.elenco.map((p) => `- ${p.nome} — ${p.papel}. ${p.resumo}`).join('\n')}
 
-Mais em ${urlDe('/o-clube')}
+Mais em ${urlDe('/aulas-de-tenis')}
 
 ## Perguntas frequentes
 

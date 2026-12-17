@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import AberturaPagina from '../components/AberturaPagina'
 import { lounge } from '../data/heroi'
 import TemposDoDia from '../components/experiencia/TemposDoDia'
@@ -45,6 +46,18 @@ function Eventos() {
             </motion.div>
           ))}
         </motion.div>
+
+        <p className="mt-12 text-center text-sm sm:text-base text-stone font-light leading-relaxed font-body">
+          Para chegar ao torneio, o caminho começa nas{' '}
+          <Link to="/aulas-de-tenis" className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300">
+            aulas de tênis
+          </Link>{' '}
+          ou numa{' '}
+          <Link to="/o-espaco" className="text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300">
+            quadra reservada
+          </Link>
+          .
+        </p>
       </div>
     </section>
   )

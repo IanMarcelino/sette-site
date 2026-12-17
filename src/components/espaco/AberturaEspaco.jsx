@@ -39,9 +39,10 @@ export default function AberturaEspaco() {
           <div className="w-16 h-[2px] bg-terracotta my-8 sm:my-10" />
 
           <p className="text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
-            Oito quadras, uma cozinha e um jardim coberto dividem o mesmo
-            terreno. O percurso abaixo mostra o clube peça por peça — o que
-            existe em cada uma e o que se faz ali.
+            Seis quadras de tênis no saibro, duas de padel, uma cozinha e um
+            jardim coberto dividem o mesmo terreno no Papicu, em Fortaleza. O
+            percurso abaixo mostra o clube peça por peça: o que existe em cada
+            uma e o que se faz ali.
           </p>
         </motion.div>
 

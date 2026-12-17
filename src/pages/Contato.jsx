@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { useScrollReveal } from '../hooks/useScrollReveal'
 import Grain from '../components/Grain'
 import AppSette from '../components/AppSette'
@@ -233,7 +234,14 @@ function Hero() {
                     className="underline underline-offset-4 decoration-1 text-terracotta-on-dark hover:text-cream transition-colors duration-300"
                   >
                     Agende pelo WhatsApp
-                  </a>
+                  </a>{' '}
+                  ou{' '}
+                  <Link
+                    to="/aulas-de-tenis"
+                    className="underline underline-offset-4 decoration-1 text-terracotta-on-dark hover:text-cream transition-colors duration-300"
+                  >
+                    veja como são as aulas
+                  </Link>
                   .
                 </span>
               </p>
