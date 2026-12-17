@@ -3,14 +3,12 @@ import { useScrollReveal } from '../hooks/useScrollReveal'
 import Grain from '../components/Grain'
 import AppSette from '../components/AppSette'
 import PerguntasFrequentes from '../components/PerguntasFrequentes'
-import { IconApp } from '../components/BotoesLoja'
 import {
   CLUBE,
   pendente,
   hrefSeguro,
   urlWhatsapp,
   urlAgendarAula,
-  urlInstagram,
   urlEmail,
   temApp,
   urlMapa,
@@ -52,23 +50,6 @@ function IconClock(props) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" {...props}>
       <circle cx="12" cy="12" r="9" />
       <path d="M12 7v5l3.5 2" />
-    </svg>
-  )
-}
-function IconInstagram(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" {...props}>
-      <rect x="3" y="3" width="18" height="18" rx="5" />
-      <circle cx="12" cy="12" r="4" />
-      <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  )
-}
-function IconWhatsapp(props) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.2" aria-hidden="true" {...props}>
-      <path d="M4 20l1.4-4A8 8 0 1 1 9 18.6L4 20Z" />
-      <path d="M9 9c0 3 3 6 6 6l1.5-1.5-2-1-1 1c-1-.4-2.1-1.5-2.5-2.5l1-1-1-2L9 9Z" fill="currentColor" stroke="none" />
     </svg>
   )
 }
@@ -117,25 +98,6 @@ const detalhes = [
   },
 ]
 
-const canais = [
-  // O app vem primeiro: é por ele que a reserva acontece.
-  ...(temApp()
-    ? [{ Icon: IconApp, label: 'App do clube', valor: 'iOS e Android', href: '#app-sette', interno: true }]
-    : []),
-  {
-    Icon: IconWhatsapp,
-    label: 'WhatsApp',
-    valor: pendente(CLUBE.telefone) ? AGUARDANDO : CLUBE.telefone,
-    href: urlWhatsapp(),
-  },
-  {
-    Icon: IconInstagram,
-    label: 'Instagram',
-    valor: pendente(CLUBE.instagram) ? AGUARDANDO : `@${CLUBE.instagram}`,
-    href: urlInstagram(),
-  },
-  { Icon: IconMail, label: 'E-mail', valor: CLUBE.email, href: urlEmail() },
-]
 
 /* ===================== ABERTURA ===================== */
 const social = {
@@ -188,14 +150,14 @@ function DetalhesEMapa() {
   const rota = urlComoChegar()
 
   return (
-    <section className="bg-cream py-20 sm:py-28 px-6" ref={ref}>
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
+    <section className="bg-cream py-20 sm:py-28 px-6 sm:px-10" ref={ref}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-stretch">
         {/* Lista editorial */}
         <motion.div initial="hidden" animate={controls} variants={reveal}>
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Onde nos encontrar
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-light text-navy leading-snug mb-10 text-balance">
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] mb-10 text-balance">
             Papicu, Fortaleza
           </h2>
 
@@ -306,82 +268,25 @@ function Horarios() {
   const [ref, controls] = useScrollReveal(0.2)
 
   return (
-    <section className="bg-warm py-20 sm:py-28 px-6" ref={ref}>
-      <div className="max-w-3xl mx-auto">
-        <motion.div initial="hidden" animate={controls} variants={reveal} className="text-center mb-12">
+    <section className="bg-warm py-20 sm:py-28 px-6 sm:px-10" ref={ref}>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <motion.div initial="hidden" animate={controls} variants={reveal} className="lg:col-span-4">
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             Funcionamento
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-light text-navy">Horários do clube</h2>
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">Horários do clube</h2>
         </motion.div>
 
-        <motion.div initial="hidden" animate={controls} variants={reveal} className="divide-y divide-sand/70 border-t border-b border-sand/70">
+        <motion.div initial="hidden" animate={controls} variants={reveal} className="lg:col-span-8 divide-y divide-sand/70 border-t border-b border-sand/70">
           {CLUBE.horarios.map((h) => (
-            <div key={h.dia} className="flex items-baseline justify-between gap-6 py-5">
-              <span className="font-display text-xl sm:text-2xl font-light text-navy">{h.dia}</span>
+            <div key={h.dia} className="flex items-baseline justify-between gap-6 py-7">
+              <span className="font-display text-3xl sm:text-4xl font-light text-navy">{h.dia}</span>
               <span aria-hidden="true" className="flex-1 mx-2 border-b border-dotted border-stone/70 translate-y-[-4px]" />
-              <span className="text-sm sm:text-base text-stone font-light font-body tabular-nums whitespace-nowrap">{h.hora}</span>
+              <span className="font-display text-2xl sm:text-3xl text-terracotta font-light tabular-nums whitespace-nowrap">{h.hora}</span>
             </div>
           ))}
         </motion.div>
       </div>
-    </section>
-  )
-}
-
-/* ===================== CANAIS ===================== */
-function Canais() {
-  const [ref, controls] = useScrollReveal(0.2)
-  const container = { hidden: {}, visible: { transition: { staggerChildren: 0.12 } } }
-
-  return (
-    <section className="relative bg-navy py-24 sm:py-32 px-6 overflow-hidden" ref={ref}>
-      <Grain />
-      <div className="absolute top-0 left-0 w-full h-[2px] bg-terracotta" />
-
-      <div className="relative z-10 max-w-5xl mx-auto">
-        <motion.div initial="hidden" animate={controls} variants={reveal} className="text-center mb-14">
-          <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
-            Fale com o Sette
-          </span>
-          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-cream">Escolha o seu canal</h2>
-        </motion.div>
-
-        <motion.div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-cream/15 border border-cream/15" variants={container} initial="hidden" animate={controls}>
-          {canais.map(({ Icon, label, valor, href, interno }) => {
-            const conteudo = (
-              <>
-                <span className="w-14 h-14 flex items-center justify-center border border-terracotta-on-dark/50 text-terracotta-on-dark group-hover:bg-terracotta-on-dark group-hover:text-navy-deep transition-all duration-500 mb-6">
-                  <Icon className="w-6 h-6" />
-                </span>
-                <p className="text-[0.65rem] tracking-ultra-wide uppercase text-stone-light/85 font-light font-body mb-2">{label}</p>
-                <p className="font-display text-lg text-cream font-light group-hover:text-terracotta-on-dark transition-colors duration-500">{valor}</p>
-              </>
-            )
-            const classe = 'group bg-navy transition-colors duration-500 p-10 flex flex-col items-center text-center'
-
-            // Canal sem dado real não vira link.
-            return href ? (
-              <motion.a
-                key={label}
-                href={href}
-                target={interno || href.startsWith('mailto:') ? undefined : '_blank'}
-                rel={interno ? undefined : 'noopener noreferrer'}
-                variants={reveal}
-                className={`${classe} hover:bg-navy-light`}
-              >
-                {conteudo}
-              </motion.a>
-            ) : (
-              <motion.div key={label} variants={reveal} className={classe}>
-                {conteudo}
-              </motion.div>
-            )
-          })}
-        </motion.div>
-      </div>
-
-      <div className="absolute bottom-0 left-0 w-full h-[2px] bg-terracotta" />
     </section>
   )
 }
@@ -396,11 +301,7 @@ export default function Contato() {
       <AppSette campo="quente" />
       <DetalhesEMapa />
       <Horarios />
-      {/* Horários é `warm` e Canais é `navy`: as perguntas entram em `cream`
-          e a alternância de campo continua. As respostas apontam para o
-          WhatsApp, e o bloco de canais vem logo abaixo. */}
       <PerguntasFrequentes />
-      <Canais />
     </>
   )
 }

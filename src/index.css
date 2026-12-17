@@ -787,3 +787,35 @@ html {
 .agenda-linha:hover .agenda-fio {
   transform: none;
 }
+
+/* Pranchas dos ambientes (PercursoEspacos, PorQueSaibro). A foto de detalhe
+   assenta sobre um bloco de cor deslocado, como nas pranchas de arquitetura. */
+.prancha-detalhe::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--cor);
+  transform: translate(14%, 14%);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .prancha-aquarela {
+      animation: prancha-sobe linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+    .prancha-detalhe {
+      animation: prancha-desce linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}
+@keyframes prancha-sobe {
+  from { transform: translateY(8%) rotate(-1.5deg); }
+  to { transform: translateY(-8%) rotate(1deg); }
+}
+@keyframes prancha-desce {
+  from { transform: translateY(-35%); }
+  to { transform: translateY(35%); }
+}

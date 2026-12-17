@@ -7,9 +7,10 @@
  * sobem uma a uma; tudo em CSS (`.topo`, no index.css), então funciona sem
  * JavaScript e some sob movimento reduzido.
  *
- * `titulo` recebe as quebras já postas. `children` são as ações, quando há.
+ * `foco` é o `object-position` da imagem, para quando o assunto não está no
+ * centro. `titulo` recebe as quebras já postas. `children` são as ações, quando há.
  */
-export default function AberturaPagina({ eyebrow, titulo, texto, imagem, children }) {
+export default function AberturaPagina({ eyebrow, titulo, texto, imagem, foco, children }) {
   return (
     <section className="topo bg-navy-deep">
       <div className="topo-imagem">
@@ -25,6 +26,7 @@ export default function AberturaPagina({ eyebrow, titulo, texto, imagem, childre
             height={imagem.h}
             fetchpriority="high"
             decoding="async"
+            style={foco ? { objectPosition: foco } : undefined}
           />
         </picture>
       </div>

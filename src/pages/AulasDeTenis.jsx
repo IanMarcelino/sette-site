@@ -1,5 +1,5 @@
 import AberturaPagina from '../components/AberturaPagina'
-import { anoitecer } from '../data/heroi'
+import { jogador } from '../data/heroi'
 import { urlAgendarAula } from '../config/clube'
 import ParaQuem from '../components/aulas/ParaQuem'
 import Professores from '../components/aulas/Professores'
@@ -25,7 +25,8 @@ export default function AulasDeTenis() {
           </>
         }
         texto="Aulas no Papicu, individuais e em grupo, para crianças e adultos. Quem nunca segurou uma raquete começa aqui, e quem já compete também treina aqui."
-        imagem={anoitecer}
+        imagem={jogador}
+        foco="50% 9%"
       >
         <a href={urlAgendarAula()} target="_blank" rel="noopener noreferrer" className="abre-acao">
           Agendar pelo WhatsApp

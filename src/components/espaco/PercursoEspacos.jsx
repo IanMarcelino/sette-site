@@ -1,55 +1,17 @@
-import { useEffect, useRef, useState } from 'react'
-import { motion, useInView, AnimatePresence } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { useMediaQuery } from '../../hooks/useMediaQuery'
 import { espacos } from '../../data/espacos'
-import { useMovimentoReduzido } from '../../hooks/useMovimentoReduzido'
+import { prancha } from '../../data/pranchas'
 
-const ease = [0.25, 0.1, 0.25, 1]
+const TAMANHOS = '(min-width: 1024px) 56vw, 100vw'
 
-// Larguras reais do slot, medidas: 640px na coluna do desktop, e a largura da
-// tela menos o padding lateral no empilhado. Sem isso o celular baixa a prancha
-// de desktop para um slot de 300px.
-const TAMANHOS = '(min-width: 1024px) 640px, (min-width: 640px) calc(100vw - 5rem), calc(100vw - 3rem)'
-
-function Prancha({ espaco, className = '', loading = 'lazy', priority }) {
-  return (
-    <picture className="contents">
-      <source srcSet={espaco.avif} sizes={TAMANHOS} type="image/avif" />
-      <source srcSet={espaco.webp} sizes={TAMANHOS} type="image/webp" />
-      <img
-        src={espaco.src}
-        srcSet={espaco.webp}
-        sizes={TAMANHOS}
-        alt={espaco.alt}
-        width={espaco.w}
-        height={espaco.h}
-        loading={loading}
-        decoding="async"
-        fetchpriority={priority}
-        className={className}
-      />
-    </picture>
-  )
+// Foto de detalhe de cada ambiente, com o bloco de cor que fica atrás dela.
+const DETALHE = {
+  tenis: { cor: '#b5532c', alt: 'Tênis de um jogador levantando saibro sobre a linha da quadra' },
+  padel: { cor: '#c7cf4a', alt: 'Bola de padel na grama sintética, ao lado da rede' },
+  'casa-sette-cafe': { cor: '#c96a3c', alt: 'Prato servido e um café gelado numa mesa do Casa Sette Café' },
+  giardino: { cor: '#6f8a3f', alt: 'Folhagens tropicais do jardim do clube' },
 }
-
-/** Cabeçalho comum às duas variantes: numeral, fio e etiqueta. */
-function Cabecalho({ espaco }) {
-  return (
-    <div className="flex items-baseline gap-4 mb-6">
-      <span
-        aria-hidden="true"
-        className="font-body text-[0.65rem] tracking-[0.2em] text-terracotta tabular-nums"
-      >
-        {espaco.numero}
-      </span>
-      <span className="h-px flex-1 bg-paper-ink/25" />
-      <span className="text-[0.65rem] tracking-[0.16em] uppercase text-paper-ink font-light font-body">
-        {espaco.meta}
-      </span>
-    </div>
-  )
-}
+const arquivo = { tenis: 'detalhe-tenis', padel: 'detalhe-padel', 'casa-sette-cafe': 'detalhe-cafe', giardino: 'detalhe-giardino' }
 
 /** Como se entra em quadra, e para onde ir depois. Só tênis e padel têm. */
 function Acesso({ espaco }) {
@@ -73,131 +35,65 @@ function Acesso({ espaco }) {
   )
 }
 
-/** Um bloco de texto do percurso. Avisa quando entra na faixa central da tela. */
-function Parada({ espaco, indice, onAtivar, ultimo }) {
-  const ref = useRef(null)
-  // A faixa é estreita de propósito: a prancha troca quando o texto chega ao
-  // meio da tela, não quando encosta na borda.
-  const naFaixa = useInView(ref, { margin: '-45% 0px -45% 0px' })
-
-  // Em efeito, não no corpo do render: mudar o estado do pai durante o render
-  // de um filho é o caminho curto para um laço de atualização.
-  useEffect(() => {
-    if (naFaixa) onAtivar(indice)
-  }, [naFaixa, indice, onAtivar])
-
-  return (
-    <div
-      ref={ref}
-      id={espaco.id}
-      className={`scroll-mt-28 ${ultimo ? 'min-h-[70svh]' : 'min-h-[85svh]'} flex flex-col justify-center`}
-    >
-      <Cabecalho espaco={espaco} />
-
-      <h3 className="font-display text-3xl sm:text-4xl md:text-5xl font-light text-navy leading-tight text-balance">
-        {espaco.nome}
-      </h3>
-
-      <p className="mt-6 text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">
-        {espaco.texto}
-      </p>
-
-      <Acesso espaco={espaco} />
-    </div>
-  )
-}
-
-/** Desktop: a prancha fica parada e o texto avança por cima do percurso. */
-function PercursoFixo() {
-  const [ativo, setAtivo] = useState(0)
-  const semMovimento = useMovimentoReduzido()
-  const atual = espacos[ativo]
-
-  return (
-    <div className="max-w-7xl mx-auto px-10 xl:px-16 py-24">
-      <div className="grid grid-cols-12 gap-16">
-        <div className="col-span-7">
-          <div className="sticky top-24 h-[76svh] flex items-center justify-center">
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={atual.id}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: semMovimento ? 0 : 0.55, ease }}
-                className="w-full h-full flex items-center justify-center"
-              >
-                <Prancha
-                  espaco={atual}
-                  loading="eager"
-                  className="w-full h-full object-contain object-center"
-                />
-              </motion.div>
-            </AnimatePresence>
-          </div>
-        </div>
-
-        {/* Texto. O numeral de cada parada já diz onde se está no percurso —
-            um trilho de progresso separado seria ornamento repetindo isso. */}
-        <div className="col-span-5">
-          {espacos.map((e, i) => (
-            <Parada
-              key={e.id}
-              espaco={e}
-              indice={i}
-              onAtivar={setAtivo}
-              ultimo={i === espacos.length - 1}
-            />
-          ))}
-        </div>
-      </div>
-    </div>
-  )
-}
-
-/** Mobile e tablet: sem prancha fixa, cada ambiente é um bloco na sequência. */
-function PercursoEmpilhado() {
-  return (
-    <div className="px-6 sm:px-10 py-16 sm:py-20">
-      {espacos.map((e, i) => (
-        <article
-          key={e.id}
-          id={e.id}
-          className={`scroll-mt-24 ${i > 0 ? 'mt-20 sm:mt-24 pt-20 sm:pt-24 border-t border-paper-ink/15' : ''}`}
-        >
-          <Cabecalho espaco={e} />
-
-          <Prancha
-            espaco={e}
-            loading={i === 0 ? 'eager' : 'lazy'}
-            priority={i === 0 ? 'high' : undefined}
-            className="w-full h-auto"
-          />
-
-          <h3 className="mt-6 font-display text-3xl sm:text-4xl font-light text-navy leading-tight text-balance">
-            {e.nome}
-          </h3>
-          <p className="mt-4 text-base text-paper-ink font-light leading-relaxed font-body">
-            {e.texto}
-          </p>
-          <Acesso espaco={e} />
-        </article>
-      ))}
-    </div>
-  )
-}
-
-// As duas variantes carregam os mesmos `id` — são os destinos do índice na
-// planta. Por isso elas não podem coexistir no DOM sob `hidden lg:block`:
-// o navegador resolve `#tenis` para a primeira ocorrência mesmo quando ela
-// está dentro de um `display:none`, e no celular todo link do índice levava
-// ao topo da página. Aqui só uma das duas é montada.
+/**
+ * Os quatro ambientes do clube, cada um como uma prancha.
+ *
+ * A composição vem das pranchas do material de arquitetura: a aquarela grande,
+ * solta no papel, uma foto de detalhe sobre um bloco de cor e o nome em itálico.
+ * O lado alterna de um ambiente para o outro. Ao rolar, a aquarela e a foto
+ * andam em velocidades diferentes (`.prancha`, no index.css), onde o navegador
+ * permite; onde não, ficam paradas.
+ */
 export default function PercursoEspacos() {
-  const noDesktop = useMediaQuery('(min-width: 1024px)')
-
   return (
-    <section aria-label="Percurso pelos ambientes do clube" className="bg-paper">
-      {noDesktop ? <PercursoFixo /> : <PercursoEmpilhado />}
+    <section aria-label="Os ambientes do clube" className="bg-paper px-6 sm:px-10 py-16 sm:py-24 overflow-hidden">
+      {espacos.map((e, i) => {
+        const d = prancha(arquivo[e.id])
+        return (
+          <article
+            key={e.id}
+            id={e.id}
+            className={`prancha scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center ${i > 0 ? 'mt-24 lg:mt-36' : ''}`}
+          >
+            <div className={`prancha-cena relative lg:col-span-7 ${i % 2 ? 'lg:order-2' : ''}`}>
+              <picture className="contents">
+                <source srcSet={e.avif} sizes={TAMANHOS} type="image/avif" />
+                <img
+                  src={e.src}
+                  srcSet={e.webp}
+                  sizes={TAMANHOS}
+                  alt={e.alt}
+                  width={e.w}
+                  height={e.h}
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  decoding="async"
+                  className="prancha-aquarela w-full h-auto"
+                />
+              </picture>
+              <div
+                className={`prancha-detalhe absolute w-[30%] max-w-[15rem] ${i % 2 ? 'left-0 bottom-0' : 'right-0 top-0'}`}
+                style={{ '--cor': DETALHE[e.id].cor }}
+              >
+                <picture className="contents">
+                  <source srcSet={d.avif} type="image/avif" />
+                  <img src={d.src} alt={DETALHE[e.id].alt} width={480} height={480} loading="lazy" decoding="async" className="relative block w-full h-auto" />
+                </picture>
+              </div>
+            </div>
+
+            <div className={`lg:col-span-5 ${i % 2 ? 'lg:order-1 lg:pl-8 xl:pl-16' : 'lg:pr-8 xl:pr-16'}`}>
+              <div className="flex items-baseline gap-4 mb-6">
+                <span aria-hidden="true" className="font-display font-light text-terracotta text-2xl tabular-nums">{e.numero}</span>
+                <span className="h-px flex-1 bg-paper-ink/25" />
+                <span className="text-[0.65rem] tracking-[0.16em] uppercase text-paper-ink font-light font-body">{e.meta}</span>
+              </div>
+              <h3 className="font-display italic font-light text-navy text-5xl sm:text-6xl lg:text-7xl leading-[1] text-balance">{e.nome}</h3>
+              <p className="mt-7 text-base sm:text-lg text-paper-ink font-light leading-relaxed font-body max-w-md">{e.texto}</p>
+              <Acesso espaco={e} />
+            </div>
+          </article>
+        )
+      })}
     </section>
   )
 }

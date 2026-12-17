@@ -24,7 +24,7 @@ export default function Professores() {
       <Grain />
       <div className="absolute top-0 left-0 w-full h-[2px] bg-terracotta" />
 
-      <div className="relative z-10 max-w-6xl mx-auto">
+      <div className="relative z-10">
         <div className="max-w-2xl mb-12 sm:mb-16">
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta-on-dark font-light font-body mb-6">
             Elenco

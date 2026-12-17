@@ -31,26 +31,26 @@ export default function PerguntasFrequentes({
   const [ref, controls] = useScrollReveal(0.15)
 
   return (
-    <section id="perguntas" className="bg-cream py-20 sm:py-28 px-6" ref={ref}>
-      <div className="max-w-3xl mx-auto">
-        <motion.div initial="hidden" animate={controls} variants={reveal} className="text-center mb-12">
+    <section id="perguntas" className="bg-cream py-20 sm:py-28 px-6 sm:px-10" ref={ref}>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <motion.div initial="hidden" animate={controls} variants={reveal} className="lg:col-span-4 lg:sticky lg:top-28">
           <span className="inline-block text-[0.65rem] tracking-ultra-wide uppercase text-terracotta font-light font-body mb-6">
             {eyebrow}
           </span>
-          <h2 className="font-display text-3xl sm:text-4xl font-light text-navy">{titulo}</h2>
-          <div className="w-12 h-[2px] bg-terracotta mx-auto mt-8" />
+          <h2 className="font-display font-light text-navy text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-balance">{titulo}</h2>
+          <div className="w-12 h-[2px] bg-terracotta mt-8" />
         </motion.div>
 
         <motion.div
           initial="hidden"
           animate={controls}
           variants={reveal}
-          className="divide-y divide-sand/70 border-t border-b border-sand/70"
+          className="lg:col-span-8 divide-y divide-sand/70 border-t border-b border-sand/70"
         >
           {perguntas.map(({ pergunta, resposta }) => (
             <details key={pergunta} className="group">
-              <summary className="group/pergunta flex items-center justify-between gap-6 py-6 cursor-pointer list-none [&::-webkit-details-marker]:hidden [-webkit-tap-highlight-color:transparent]">
-                <h3 className="font-display text-xl sm:text-2xl font-light text-navy text-balance transition-colors duration-500 ease-out group-hover/pergunta:text-terracotta group-active/pergunta:text-terracotta">
+              <summary className="group/pergunta flex items-center justify-between gap-6 py-7 cursor-pointer list-none [&::-webkit-details-marker]:hidden [-webkit-tap-highlight-color:transparent]">
+                <h3 className="font-display text-2xl sm:text-3xl font-light text-navy text-balance transition-colors duration-500 ease-out group-hover/pergunta:text-terracotta group-active/pergunta:text-terracotta">
                   {pergunta}
                 </h3>
                 <span aria-hidden="true" className="relative w-4 h-4 flex-shrink-0">

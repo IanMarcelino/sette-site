@@ -47,3 +47,10 @@ export const anoitecer = {
   h: 1340,
   alt: 'Projeto da quadra de saibro do Sette ao anoitecer, vazia, com a cobertura e as luzes acesas',
 }
+
+export const jogador = {
+  ...heroi('jogador'),
+  w: 1777,
+  h: 2369,
+  alt: 'Pintura de um jogador de tênis visto de cima, esticando-se para a bola numa quadra de saibro',
+}
