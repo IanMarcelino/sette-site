@@ -31,7 +31,7 @@ No fim da tarde o calor de Fortaleza dá uma trégua. Os horários livres aparec
 4. Só pode quicar uma vez de cada lado.
 5. A contagem é a do tênis: 15, 30, 40 e game.
 
-O resto se aprende jogando. Quando surgir a dúvida do 40 a 40, veja [como funciona a pontuação do padel](/entre-sets/como-funciona-o-padel).
+O resto se aprende jogando. Quando surgir a dúvida do 40 a 40, veja [como funciona a pontuação do padel](/guia-do-jogador/como-funciona-o-padel).
 
 ## Três coisas que ajudam no primeiro dia
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import gsap from 'gsap'
+import { urlWhatsapp } from '../config/clube'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 // A quadra de saibro ao anoitecer, na imagem do projeto de arquitetura: é a que
 // melhor mostra o clube inteiro, da cobertura ao bar.
@@ -113,8 +114,9 @@ export default function Hero() {
             Onde esporte, arquitetura e experiência se encontram.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-10 gap-y-5">
-            <a href="#app" className="abre-acao">
-              Reserve no app
+            <a href={urlWhatsapp('Olá! Quero reservar uma quadra no Sette.')} target="_blank" rel="noopener noreferrer" className="abre-acao">
+              Reserve pelo WhatsApp
+              <span className="sr-only"> (abre em nova aba)</span>
             </a>
             <Link to="/o-clube" className="abre-acao abre-acao-2">
               Conheça o clube

@@ -3,6 +3,10 @@ import { NavLink, Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion'
 import badgeWhite from '../assets/badge-white.svg'
 import { useMovimentoReduzido } from '../hooks/useMovimentoReduzido'
+import { urlWhatsapp } from '../config/clube'
+
+// O botão do menu abre a conversa de reserva no WhatsApp do clube.
+const RESERVAR = urlWhatsapp('Olá! Quero reservar uma quadra no Sette.')
 
 const links = [
   { to: '/aulas-de-tenis', label: 'Aulas' },
@@ -82,12 +86,15 @@ export default function Navbar() {
             {l.label}
           </NavLink>
         ))}
-        <Link
-          to="/app"
+        <a
+          href={RESERVAR}
+          target="_blank"
+          rel="noopener noreferrer"
           className="ml-2 px-6 py-3 bg-terracotta border border-terracotta text-cream text-[0.65rem] tracking-ultra-wide uppercase font-light font-body hover:bg-terracotta-light hover:border-terracotta-light transition-colors duration-500 ease-out"
         >
           Reservar
-        </Link>
+          <span className="sr-only"> pelo WhatsApp (abre em nova aba)</span>
+        </a>
       </div>
 
       {/* Botão mobile. O padding negativo amplia a área de toque para 44×44
@@ -143,13 +150,16 @@ export default function Navbar() {
                 {l.label}
               </NavLink>
             ))}
-            <Link
-              to="/app"
+            <a
+              href={RESERVAR}
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setOpen(false)}
               className="mt-4 py-4 text-center bg-terracotta text-cream text-xs tracking-ultra-wide uppercase font-light font-body"
             >
               Reservar
-            </Link>
+              <span className="sr-only"> pelo WhatsApp (abre em nova aba)</span>
+            </a>
           </motion.div>
         )}
       </AnimatePresence>

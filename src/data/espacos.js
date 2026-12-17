@@ -22,9 +22,9 @@ export const espacos = [
     meta: 'Seis quadras · saibro',
     texto:
       'O saibro é a superfície mais lenta do jogo: a bola sobe, o ponto se alonga e a partida vira exercício de leitura e consistência. Aqui o ponto se constrói — raramente se encerra num golpe só.',
-    acesso: 'A quadra de tênis se reserva pelo app, sem precisar ser membro.',
+    acesso: 'A quadra de tênis se reserva pelo WhatsApp ou pelo app, sem precisar ser membro.',
     links: [
-      { to: '/contato#app-sette', rotulo: 'Reservar uma quadra de tênis' },
+      { to: '/o-clube#reserva', rotulo: 'Reservar uma quadra de tênis' },
       { to: '/aulas-de-tenis', rotulo: 'Ver as aulas de tênis' },
     ],
     ...prancha('tenis'),
@@ -39,10 +39,10 @@ export const espacos = [
     meta: 'Duas quadras · vidro',
     texto:
       'As paredes de vidro fazem parte da quadra. A bola segue viva depois do fundo, o ponto se prolonga e a leitura de ângulo pesa mais que a potência. Jogo de duplas, ritmo curto.',
-    acesso: 'São duas quadras de padel, abertas ao público. Junte quatro pessoas e reserve pelo app.',
+    acesso: 'São duas quadras de padel, abertas ao público. Junte quatro pessoas e reserve pelo WhatsApp ou pelo app.',
     links: [
-      { to: '/contato#app-sette', rotulo: 'Reservar uma quadra de padel' },
-      { to: '/entre-sets/como-funciona-o-padel', rotulo: 'Entender as regras do padel' },
+      { to: '/o-clube#reserva', rotulo: 'Reservar uma quadra de padel' },
+      { to: '/guia-do-jogador/como-funciona-o-padel', rotulo: 'Entender as regras do padel' },
     ],
     ...prancha('padel'),
     w: 1359,

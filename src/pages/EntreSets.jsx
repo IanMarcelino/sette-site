@@ -19,14 +19,12 @@ export default function EntreSets() {
     <>
       <AberturaPagina
         campo="escuro"
-        eyebrow="Entre Sets"
+        eyebrow="Dicas e respostas"
         titulo={
           <>
-            Entre
+            Guia
             <br />
-            um set
-            <br />
-            e outro
+            do jogador
           </>
         }
         texto="A pausa do jogo é quando se conversa sobre ele. Aqui está essa conversa por escrito: tênis e padel para quem vai entrar em quadra e para quem acabou de sair dela."

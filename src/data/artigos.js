@@ -115,7 +115,7 @@ export const MOMENTOS = [
   },
 ]
 
-export const CAMINHO_ENTRE_SETS = '/entre-sets'
+export const CAMINHO_ENTRE_SETS = '/guia-do-jogador'
 export const caminhoDoArtigo = (slug) => `${CAMINHO_ENTRE_SETS}/${slug}`
 
 const MESES = [

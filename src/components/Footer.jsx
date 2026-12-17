@@ -13,7 +13,7 @@ const lojas = [
 const navLinks = [
   { to: '/aulas-de-tenis', label: 'Aulas de tênis' },
   { to: '/o-clube', label: 'O Clube' },
-  { to: '/entre-sets', label: 'Entre Sets' },
+  { to: '/guia-do-jogador', label: 'Guia do jogador' },
   { to: '/contato', label: 'Contato' },
 ]
 

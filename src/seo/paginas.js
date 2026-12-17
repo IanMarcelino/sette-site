@@ -109,8 +109,8 @@ export const PAGINAS = [
   },
   {
     caminho: CAMINHO_ENTRE_SETS,
-    nome: 'Entre Sets',
-    titulo: 'Entre Sets: tênis e padel para quem joga | Sette',
+    nome: 'Guia do jogador',
+    titulo: 'Guia do jogador: tênis e padel em Fortaleza | Sette',
     descricao:
       'A primeira aula, a primeira partida de padel, regras, pisos e tênis para crianças. Respostas diretas do Sette Racket Club, em Fortaleza.',
     prioridade: 0.7,

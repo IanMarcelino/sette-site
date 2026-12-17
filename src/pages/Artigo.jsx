@@ -17,7 +17,7 @@ const ACOES = {
   quadra: {
     titulo: 'Agora falta a quadra',
     texto: 'O Sette atende o público em geral. Os horários livres e a reserva ficam no app do clube.',
-    principal: { rotulo: 'Reservar no app', to: '/contato#app-sette' },
+    principal: { rotulo: 'Reservar uma quadra', to: '/o-clube#reserva' },
     segunda: { rotulo: 'Conhecer o espaço', to: '/o-clube#espaco' },
   },
 }
@@ -48,7 +48,7 @@ export default function Artigo({ slug, texto }) {
                   to={CAMINHO_ENTRE_SETS}
                   className="inline-block py-3 text-terracotta underline underline-offset-4 decoration-1 hover:text-navy transition-colors duration-300"
                 >
-                  Entre Sets
+                  Guia do jogador
                 </Link>
                 <span aria-hidden="true"> · </span>
                 {artigo.tema}
