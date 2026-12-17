@@ -67,7 +67,7 @@ export const PAGINAS = [
     nome: 'Início',
     titulo: 'Clube de tênis e padel em Fortaleza | Sette Racket Club',
     descricao:
-      'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo WhatsApp ou pelo app.',
+      'Clube de tênis e padel no Papicu, em Fortaleza, com aulas de tênis, quadras de saibro e de padel, lounge e bar. Aberto ao público: reserve pelo WhatsApp.',
     prioridade: 1.0,
     fonte: [
       'src/pages/Home.jsx',
