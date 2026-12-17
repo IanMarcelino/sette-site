@@ -27,7 +27,7 @@ O modelo de acesso é o que um clube vizinho não copia de graça: **aberto ao p
 ## Operating Context
 
 - **Endereço:** Rua Valdetário Mota, 1058 — Papicu, Fortaleza — CE, CEP 60175-740 (conferido com a ficha do Google em 17/12/2026)
-- **Funcionamento:** Segunda a sexta 06h00–23h00 · Sábado 07h00–22h00 · Domingo e feriados 07h00–20h00
+- **Funcionamento:** Segunda a sexta 05h00–23h00 · Sábado 06h00–19h00 · Domingo 06h00–14h00 (a ficha do clube no Google é a referência para horário e endereço; decisão do Ian em 17/12/2026)
 - **Canal de reserva:** o app **SETTE RACKET CLUB** (App Store `id6796340153` · Google Play `es.tpc.matchpoint.appclient.setteracketclub`), white-label da TPC Matchpoint Brasil, publicado em 4 de setembro de 2026. Gratuito, iOS 12+.
 - **Link curto do app:** `setteclub.com/app` — rota do próprio site que detecta o aparelho e redireciona para a loja certa. É o destino do QR e serve para bio de rede social, mensagem e material impresso.
 - **Canal de apoio:** WhatsApp (85) 98557-5252, para quem prefere atendimento humano.
@@ -40,6 +40,7 @@ O modelo de acesso é o que um clube vizinho não copia de graça: **aberto ao p
 **Decisões do dono em 16 e 17/12/2026 (valem sobre o que este documento diz em contrário):**
 - **Reserva:** os botões principais do site (menu, abertura da Home, planta do clube) levam ao **WhatsApp** do clube. O app continua existindo e é oferecido nas seções próprias dele. Onde este documento diz que "a reserva é no app e o WhatsApp é a segunda porta", leia-se: as duas portas valem, e a principal no site é o WhatsApp.
 - **Páginas:** o site tem Home, Aulas de tênis, O Clube, Contato e Guia do jogador. O Espaço e Experiência foram absorvidas por O Clube (`/o-espaco` e `/experiencia` redirecionam). Os professores ficam só em Aulas.
+- **Aula de padel existe** (confirmado pelo Ian em 17/12/2026). Tênis infantil: há turmas por idade (7, 8, 9 anos); idade de início e horários se confirmam com o atendimento. **Preços continuam fora do site.** Empréstimo de raquete: sem resposta do clube.
 - **Ambientes nomeados no material de arquitetura:** Casa Sette Café (bar e gastronomia) e Giardino (jardim coberto). A planta em aquarela mostra seis quadras de tênis, duas de padel, área social, lounge, jardim e estacionamento.
 
 **Aulas de tênis são parte central da oferta** (confirmado pelo clube em novembro de 2026): o clube vende aulas de tênis em Fortaleza, dadas pelo elenco de `src/data/elenco.js`. **A aula se agenda pelo WhatsApp** (também confirmado), com mensagem já preenchida (`urlAgendarAula` em `src/config/clube.js`). No site, as aulas têm página própria (`/aulas-de-tenis`, desde dezembro de 2026), com a ficha completa dos professores; aparecem também na seção do elenco em O Clube (`/o-clube#aulas`), no fecho dessa página, no card de Tênis da Home, numa linha própria em Contato, nas perguntas frequentes e no SEO. Os formatos citados — individuais e em grupo, crianças e adultos, da iniciação à competição — vêm das fichas do elenco; turmas, pacotes e preços não estão registrados.

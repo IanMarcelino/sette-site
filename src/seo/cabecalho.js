@@ -62,7 +62,7 @@ const DIAS = {
 const faixa = (texto) => texto.match(/\d{2}h\d{2}/g).map((h) => h.replace('h', ':'))
 
 function horarios() {
-  // A ordem de CLUBE.horarios é dias úteis, sábado, domingo e feriados.
+  // A ordem de CLUBE.horarios é dias úteis, sábado, domingo.
   const grupos = [DIAS.util, DIAS.sabado, DIAS.domingo]
   return CLUBE.horarios.map((h, i) => {
     const [abre, fecha] = faixa(h.hora)

@@ -43,10 +43,12 @@ export const CLUBE = {
   lat: -3.7390024,
   lng: -38.4820922,
 
+  // Horários da ficha do clube no Google, que é a referência (decisão do Ian em
+  // 17/12/2026). Mudou lá, muda aqui. A ficha não fala de feriados.
   horarios: [
-    { dia: 'Segunda — Sexta', hora: '06h00 — 23h00' },
-    { dia: 'Sábado', hora: '07h00 — 22h00' },
-    { dia: 'Domingo & feriados', hora: '07h00 — 20h00' },
+    { dia: 'Segunda — Sexta', hora: '05h00 — 23h00' },
+    { dia: 'Sábado', hora: '06h00 — 19h00' },
+    { dia: 'Domingo', hora: '06h00 — 14h00' },
   ],
 }
 

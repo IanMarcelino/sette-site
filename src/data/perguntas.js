@@ -49,6 +49,10 @@ export const PERGUNTAS = [
     resposta: `Sim. O Sette dá aulas de tênis no saibro, individuais e em grupo, para crianças e adultos, da iniciação à competição. Quem ensina é o elenco do clube: professores e treinadores com certificações da CBT e da ITF, além de preparação física.`,
   },
   {
+    pergunta: 'O clube tem aula de padel?',
+    resposta: `Tem. O Sette dá aula de padel, além das aulas de tênis. Dias, horários e formato se combinam com o atendimento pelo WhatsApp ${CLUBE.telefone}.`,
+  },
+  {
     pergunta: 'Como agendo uma aula de tênis?',
     resposta: `Pelo WhatsApp do clube, ${CLUBE.telefone}. Diga se a aula é para você ou para uma criança e qual o seu nível de jogo, e o clube combina o horário com você.`,
   },
@@ -101,7 +105,7 @@ export const PERGUNTAS_AULAS = [
   },
   {
     pergunta: 'Tem aula de tênis infantil?',
-    resposta: `Sim, o Sette dá aula de tênis para crianças. O elenco tem professores com experiência em iniciação infantil. Para saber a partir de que idade e em quais horários, fale com o clube pelo WhatsApp ${CLUBE.telefone}.`,
+    resposta: `Sim, o Sette dá aula de tênis para crianças, e há turmas por idade, como as de 7, 8 e 9 anos. A idade para começar e os horários variam: confirme com o atendimento do clube pelo WhatsApp ${CLUBE.telefone}.`,
   },
   {
     pergunta: 'Preciso ser membro do clube para ter aula?',
@@ -114,6 +118,10 @@ export const PERGUNTAS_AULAS = [
   {
     pergunta: 'Em quais dias e horários posso ter aula?',
     resposta: `O horário é combinado no agendamento. O clube abre todos os dias: ${horariosPorExtenso}.`,
+  },
+  {
+    pergunta: 'O Sette também tem aula de padel?',
+    resposta: `Tem. Além das aulas de tênis, o clube dá aula de padel. Para saber dias, horários e formato, fale com o atendimento pelo WhatsApp ${CLUBE.telefone}.`,
   },
   {
     pergunta: 'Preciso levar raquete para a primeira aula?',

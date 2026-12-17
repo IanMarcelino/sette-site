@@ -39,7 +39,7 @@ export const espacos = [
     meta: 'Duas quadras · vidro',
     texto:
       'As paredes de vidro fazem parte da quadra. A bola segue viva depois do fundo, o ponto se prolonga e a leitura de ângulo pesa mais que a potência. Jogo de duplas, ritmo curto.',
-    acesso: 'São duas quadras de padel, abertas ao público. Junte quatro pessoas e reserve pelo WhatsApp ou pelo app.',
+    acesso: 'São duas quadras de padel, abertas ao público. Junte quatro pessoas e reserve pelo WhatsApp ou pelo app. O clube também dá aula de padel.',
     links: [
       { to: '/o-clube#reserva', rotulo: 'Reservar uma quadra de padel' },
       { to: '/guia-do-jogador/como-funciona-o-padel', rotulo: 'Entender as regras do padel' },
